@@ -1,0 +1,193 @@
+/* Cymraeg · Translation (Dec 2026).
+   A daily ~100-word Welsh passage, written live by Claude (Peter's Snap key) from the words he has started.
+   About 90% of the content words are his, deliberately in changed forms (mutated, conjugated, plural).
+   He dictates his English with the iPhone keyboard mic; Claude marks it sentence by sentence on meaning,
+   and missed words link back to Words. State: localStorage 'cymraeg-trans', included in backups as "trans". */
+const TKEY = 'cymraeg-trans', TCOL = '#6B4FA8';
+let TX = tLoad(), TS = null, TGEN = null;   // TS = the session on screen, TGEN = a passage being written
+function tBlank(){ return {next: null, log: [], secs: {}, topics: []}; }
+function tClean(d){
+  const b = tBlank(); if(!d || typeof d !== 'object' || Array.isArray(d)) return b;
+  if(d.next && Array.isArray(d.next.sentences)) b.next = d.next;
+  if(Array.isArray(d.log)) b.log = d.log.filter(x => x && x.at).slice(-200);
+  if(d.secs && typeof d.secs === 'object') b.secs = d.secs;
+  if(Array.isArray(d.topics)) b.topics = d.topics.filter(x => typeof x === 'string').slice(-30);
+  return b;
+}
+function tLoad(){ try{ return tClean(JSON.parse(localStorage.getItem(TKEY))); }catch(e){ return tBlank(); } }
+function tSave(){ try{ localStorage.setItem(TKEY, JSON.stringify(TX)); }catch(e){} }
+const tSecs = day => (TX.secs && TX.secs[day]) || 0;
+const tToday = () => TX.log.filter(x => x.day === today());
+
+/* ---------------- which words he knows ---------------- */
+function tKnown(){ return (typeof WORDS !== 'undefined' ? WORDS : []).filter(w => w.status !== 'Dropped' && cs(w.id + ':f').st > 0); }
+function tWordLine(w){ return `${w.id} ${w.cy}${w.n ? ' ~ ' + w.n : ''}${w.s ? ' ~ ' + w.s : ''} = ${w.en}${w.sense ? ' (' + w.sense + ')' : ''}`; }
+
+/* ---------------- writing a passage ---------------- */
+const T_WRITE = `You write Welsh reading passages for Peter, an adult learner between Sylfaen and Canolradd level who is working towards the Canolradd exam. He reads the Welsh and dictates an English translation, so the passage is recognition practice.
+
+Rules:
+- About 100 words of Welsh (90 to 115), 7 to 10 sentences, one coherent piece: a short story, a diary entry, a message or email, a short conversation, or a light local-news item about everyday life. Vary topics and formats.
+- Register: natural, standard modern Welsh as heard on Radio Cymru or read in a learners' magazine. Not formal or literary, and not slangy or full of English.
+- Mix northern and southern forms across the passage, as real Welsh does (for example gyda fi / gen i, moyn / isio, nawr / rŵan, dw i / dwi). Keep each sentence internally consistent.
+- Vocabulary: at least 90% of the content words (nouns, verbs, adjectives, adverbs) must come from KNOWN, in any form. The rest should be guessable. Function words (articles, pronouns, prepositions, conjunctions, forms of bod, particles, numbers) do not count.
+- Use known words in changed forms on purpose: soft, nasal and aspirate mutations, plurals, conjugated and short-form verbs, contractions ('n, i'r, o'r, mae'n), adjectives after feminine nouns. Recognising known words in disguise is the point.
+- Include several FOCUS words if you can.
+- Grammar up to Canolradd level: present, short-form past, imperfect, future, conditional, perfect, possessives, prepositions with pronouns.
+- Accuracy matters most. Only write Welsh you are confident is correct.
+
+Give each sentence a natural British English translation. Then list every content word in order of appearance (skip function words): the form as written, its dictionary headword, its KNOWN id if it is in KNOWN (otherwise null), the English, and a short note on how the written form differs from the headword (the mutation and what triggers it, a plural, a verb form), or an empty string if it is unchanged.
+
+Always reply by calling the passage tool.`;
+const T_TOOL = {name: 'passage', description: 'Return the Welsh passage.', input_schema: {type: 'object', properties: {
+  title: {type: 'string', description: 'A short Welsh title.'},
+  title_en: {type: 'string', description: 'The title in English.'},
+  topic: {type: 'string', description: 'Two or three English words naming the topic, e.g. "dentist visit".'},
+  sentences: {type: 'array', items: {type: 'object', properties: {cy: {type: 'string'}, en: {type: 'string'}}, required: ['cy', 'en']}},
+  words: {type: 'array', items: {type: 'object', properties: {
+    seen: {type: 'string', description: 'The word as written in the passage.'},
+    cy: {type: 'string', description: 'Dictionary headword (unmutated; verbs as the verb-noun).'},
+    id: {type: ['string', 'null'], description: 'The KNOWN id (e.g. V0123), or null if not in KNOWN.'},
+    en: {type: 'string'}, note: {type: 'string'}}, required: ['seen', 'cy', 'id', 'en', 'note']}}},
+  required: ['title', 'title_en', 'topic', 'sentences', 'words']}};
+function tCoverage(p){
+  const known = new Set(tKnown().map(w => w.id)), ws = (p.words || []).filter(w => w && w.cy);
+  if(!ws.length) return 0;
+  return ws.filter(w => w.id && known.has(w.id)).length / ws.length;
+}
+async function tWrite(){
+  const known = tKnown();
+  if(known.length < 60) throw new Error('Translation needs at least 60 started words. Keep going with Words first.');
+  const focus = known.slice().sort((a, b) => (cs(b.id + ':f').last || 0) - (cs(a.id + ':f').last || 0)).slice(0, 30);
+  const user = `KNOWN (${known.length} words; id headword ~ other forms = English):\n${known.map(tWordLine).join('\n')}\n\nFOCUS (recently practised): ${focus.map(w => w.cy).join(', ')}\n\nRecent topics to avoid: ${TX.topics.slice(-12).join('; ') || 'none yet'}\n\nWrite today's passage.`;
+  let best = null;
+  for(let n = 0; n < 2; n++){
+    const j = await aiCall({max_tokens: 5000, system: T_WRITE, tools: [T_TOOL], tool_choice: {type: 'tool', name: 'passage'}, messages: [{role: 'user', content: user}]});
+    const t = (j.content || []).find(c => c.type === 'tool_use');
+    if(!t || !t.input || !Array.isArray(t.input.sentences) || !t.input.sentences.length) continue;
+    const p = Object.assign(t.input, {cov: tCoverage(t.input), made: new Date().toISOString()});
+    if(!best || p.cov > best.cov) best = p;
+    if(p.cov >= 0.85) break;   // close enough to 90%: the gloss may miss a few of his words
+  }
+  if(!best) throw new Error('Could not write a passage. Try again.');
+  return best;
+}
+// Write the next passage in the background so Start is instant.
+function tPrefetch(){
+  if(TX.next || TGEN || !aiKey() || typeof V === 'undefined' || !V || tKnown().length < 60 || navigator.onLine === false) return;
+  TGEN = tWrite().then(p => { TX.next = p; tSave(); }).catch(() => {}).finally(() => { TGEN = null; if(typeof TAB !== 'undefined' && TAB === 'today' && document.querySelector('#home.on')) renderTab(); });
+}
+
+/* ---------------- Today card ---------------- */
+function transToday(){
+  const done = tToday(), last = done[done.length - 1], mins = Math.round(tSecs(today()) / 60);
+  let line, btn;
+  if(!aiKey()){ line = 'Uses your Snap key. Set it up in Settings first.'; btn = `<button class="btn ghost" onclick="openSettings()">Open Settings</button>`; }
+  else if(typeof V === 'undefined' || !V){ line = 'Loading your words…'; btn = ''; }
+  else if(tKnown().length < 60){ line = `Starts once you've begun 60 words (${tKnown().length} so far).`; btn = ''; }
+  else if(last){ line = `Done today · ${last.score}%${mins ? ` · ${mins} min` : ''}`; btn = `<button class="btn ghost" onclick="tStart()">${icon('play')}Another passage</button>`; }
+  else { line = TX.next ? `Today: ${esc(TX.next.title_en || TX.next.title)} · about 100 words · ${Math.round((TX.next.cov || 0) * 100)}% your words` : (TGEN ? 'Writing today\'s passage…' : 'About 100 words from your vocab · ~10 min');
+    btn = `<button class="btn" style="background:${TCOL}" onclick="tStart()">${icon('play')}Start translation</button>`; }
+  const ringFrac = last ? 1 : 0;
+  return `<div class="hub-card t"><div class="hc-top"><div class="hc-ring">${ring(ringFrac, TCOL, 54, 6)}<b>${last ? icon('check') : icon('quote')}</b></div>
+    <div><h3>Translation</h3><p>${line}</p></div></div>${btn}</div>`;
+}
+
+/* ---------------- the session ---------------- */
+async function tStart(){
+  if(!aiKey()){ openSettings(); return; }
+  show('trans'); try{ history.pushState({layer: 'trans'}, ''); }catch(e){}
+  TS = {p: null, txt: '', res: null, t0: performance.now(), hid: 0, counted: 0};
+  tTick();
+  if(TX.next){ TS.p = TX.next; TX.next = null; tSave(); tDraw(); tPrefetch(); return; }
+  $('tbody').innerHTML = `<div class="xload"><div class="spin"></div><p>Writing a passage from your words…</p><p class="w-dim">Takes about half a minute.</p></div>`; $('tfoot').innerHTML = '';
+  try{ TS.p = TGEN ? (await TGEN, TX.next) : await tWrite(); if(TX.next === TS.p){ TX.next = null; tSave(); } if(!TS.p) TS.p = await tWrite(); tDraw(); tPrefetch(); }
+  catch(err){ $('tbody').innerHTML = `<div class="xload"><p>${esc(err.message || 'Something went wrong')}</p></div>`; $('tfoot').innerHTML = `<button class="btn" style="background:${TCOL}" onclick="tStart()">Try again</button><button class="btn ghost" onclick="tLeave()">Back</button>`; }
+}
+function tPassageHtml(p, marked){
+  return `<div class="t-pass"><div class="t-title">${esc(p.title)}</div>${p.sentences.map((s, i) => `<span class="t-s${marked ? ' v-' + ((marked[i] || {}).verdict || 'none') : ''}">${esc(s.cy)}</span>`).join(' ')}</div>`;
+}
+function tDraw(){
+  const p = TS.p;
+  $('tbody').innerHTML = `<div class="qkicker" style="color:${TCOL}">${icon('quote')} Translation · ${Math.round((p.cov || 0) * 100)}% your words</div>
+    ${tPassageHtml(p)}
+    <label class="t-lab" for="tin">Your English</label>
+    <textarea id="tin" class="typein t-in" placeholder="Tap here, then the mic on the keyboard, and say your English. Fix any slips before marking." autocapitalize="sentences">${esc(TS.txt)}</textarea>`;
+  $('tin').addEventListener('input', e => { TS.txt = e.target.value; });
+  $('tfoot').innerHTML = `<button class="btn" style="background:${TCOL}" onclick="tMark()">Mark it</button>`;
+}
+const T_MARK = `You mark Peter's English translation of a Welsh passage. He is an adult learner between Sylfaen and Canolradd. He dictated his English, so ignore punctuation, capitals, filler words and slips that are clearly the phone mishearing English.
+
+Mark meaning, not style: any natural English that carries the same meaning is right, and close paraphrase is fine. What matters: who is doing what, tense and time, negatives and questions, numbers, and the meaning of each content word.
+
+For each Welsh sentence give a verdict: "right" (meaning fully there), "mostly" (one small slip), "wrong" (a key meaning missed or changed) or "missing" (he skipped it). Quote the part of his English that matches it, and say in a few words what he missed (empty if right). Then list the passage words he got wrong or left out, using the forms and ids from the word list, with a short reason. Score out of 100 for meaning overall. One-sentence summary, encouraging but honest. British English.
+
+Always reply by calling the mark tool.`;
+const T_MTOOL = {name: 'mark', description: 'Return the marking.', input_schema: {type: 'object', properties: {
+  score: {type: 'integer', minimum: 0, maximum: 100},
+  summary: {type: 'string'},
+  sentences: {type: 'array', items: {type: 'object', properties: {n: {type: 'integer', description: 'Sentence number, from 1.'},
+    verdict: {type: 'string', enum: ['right', 'mostly', 'wrong', 'missing']}, his: {type: 'string'}, fix: {type: 'string'}}, required: ['n', 'verdict', 'his', 'fix']}},
+  missed: {type: 'array', items: {type: 'object', properties: {seen: {type: 'string'}, cy: {type: 'string'}, id: {type: ['string', 'null']}, why: {type: 'string'}}, required: ['seen', 'cy', 'id', 'why']}}},
+  required: ['score', 'summary', 'sentences', 'missed']}};
+async function tMark(){
+  const txt = (TS.txt || '').trim();
+  if(txt.split(/\s+/).length < 8){ toast('Say or type your English translation first'); return; }
+  const p = TS.p, body = `PASSAGE (numbered, with a reference translation):\n${p.sentences.map((s, i) => `${i + 1}. ${s.cy}\n   ${s.en}`).join('\n')}\n\nWORDS:\n${(p.words || []).map(w => `${w.seen} = ${w.cy} (${w.id || 'new'}) ${w.en}`).join('\n')}\n\nPETER'S TRANSLATION:\n${txt}`;
+  $('tfoot').innerHTML = `<button class="btn" style="background:${TCOL}" disabled>Marking…</button>`;
+  try{
+    const j = await aiCall({max_tokens: 3000, system: T_MARK, tools: [T_MTOOL], tool_choice: {type: 'tool', name: 'mark'}, messages: [{role: 'user', content: body}]});
+    const t = (j.content || []).find(c => c.type === 'tool_use'); if(!t || !t.input) throw new Error('The marking did not come back. Try again.');
+    TS.res = t.input; tCount();
+    const byN = {}; (TS.res.sentences || []).forEach(s => byN[s.n - 1] = s);
+    TS.byN = byN;
+    TX.log.push({at: new Date().toISOString(), day: today(), title: p.title_en || p.title, topic: p.topic, score: Math.max(0, Math.min(100, TS.res.score | 0)),
+      cov: p.cov, secs: Math.round(TS.counted), missed: (TS.res.missed || []).map(m => m.id).filter(Boolean)});
+    TX.topics.push(p.topic || p.title); TX.topics = TX.topics.slice(-30); TX.log = TX.log.slice(-200); tSave();
+    try{ cloudSave(); }catch(e){}
+    tResults();
+  }catch(err){ toast(err.message || 'Marking failed'); $('tfoot').innerHTML = `<button class="btn" style="background:${TCOL}" onclick="tMark()">Mark it</button>`; }
+}
+const T_VERD = {right: 'Right', mostly: 'Nearly', wrong: 'Missed', missing: 'Skipped'};
+function tResults(){
+  const p = TS.p, r = TS.res, byN = TS.byN, known = new Set(tKnown().map(w => w.id));
+  const recent = TX.log.slice(-6, -1).map(x => x.score);
+  const missed = (r.missed || []).map((m, i) => { const w = m.id && typeof wordOf === 'function' ? wordOf(m.id) : null, k = w && known.has(w.id);
+    const c = w ? cs(w.id + ':f') : null;
+    const act = !w ? '<span class="w-st">new word</span>'
+      : k ? (c.st === 2 ? `<button class="w-st n" onclick="tReview('${w.id}',this)">review today</button>` : '<span class="w-st">learning</span>')
+      : `<button class="w-st n" onclick="tNext('${w.id}',this)">learn next</button>`;
+    return `<div class="snap-w"><div><b>${esc(m.seen)}</b>${norm(m.seen) !== norm(m.cy) ? ` <i>→ ${esc(m.cy)}</i>` : ''}${w ? ` · ${esc(w.en)}` : ''}<small>${esc(m.why)}</small></div>${act}</div>`; }).join('');
+  $('tbody').innerHTML = `<div class="t-score"><b>${r.score}%</b><span>${esc(r.summary)}</span>${recent.length ? `<small>Last few: ${recent.join(' · ')}</small>` : ''}</div>
+    ${p.sentences.map((s, i) => { const m = byN[i] || {verdict: 'missing', his: '', fix: ''};
+      return `<div class="t-row v-${esc(m.verdict)}"><div class="t-v">${T_VERD[m.verdict] || ''}</div><div class="t-cy">${esc(s.cy)}</div>
+        ${m.his ? `<div class="t-his"><span>You</span>${esc(m.his)}</div>` : ''}${m.fix ? `<div class="t-fix">${esc(m.fix)}</div>` : ''}
+        <div class="t-en"><span>Model</span>${esc(s.en)}</div></div>`; }).join('')}
+    ${missed ? `<div class="sec-h">Words to look at</div><div class="card">${missed}</div>` : ''}
+    <details class="acc t-all"><summary><b>Every word in the passage</b><span class="chev">${icon('chev')}</span></summary><div class="body">
+      ${(p.words || []).map(w => `<div class="snap-w"><div><b>${esc(w.seen)}</b>${norm(w.seen) !== norm(w.cy) ? ` <i>→ ${esc(w.cy)}</i>` : ''} · ${esc(w.en)}${w.note ? `<small>${esc(w.note)}</small>` : ''}</div>${w.id && known.has(w.id) ? '<span class="w-st">yours</span>' : '<span class="w-st n">new</span>'}</div>`).join('')}</div></details>`;
+  $('tfoot').innerHTML = `<button class="btn" style="background:${TCOL}" onclick="tLeave()">Done</button>`;
+  window.scrollTo(0, 0); $('tbody').scrollTop = 0;
+}
+function tReview(id, el){ const k = id + ':f', c = W.c[k]; if(c && c.st === 2){ c.due = dnum(); wSave(); rebuildWords(); wBadge(); } el.outerHTML = '<span class="w-st">in today\'s reviews</span>'; }
+function tNext(id, el){ W.pri = (W.pri || []).filter(x => x !== id).concat(id); wSave(); rebuildWords(); wBadge(); el.outerHTML = '<span class="w-st">learning next</span>'; }
+
+/* ---------------- time on task (only while on screen and visible) ---------------- */
+function tCount(){ if(!TS || !TS.t0) return; const now = performance.now(), s = Math.max(0, (now - TS.t0 - TS.hid) / 1000); TS.t0 = now; TS.hid = 0;
+  const add = Math.min(s, 15 * 60); TS.counted += add; const d = today(); TX.secs[d] = (TX.secs[d] || 0) + add; tSave(); }
+let T_TICK = null;
+function tTick(){ clearInterval(T_TICK); T_TICK = setInterval(() => { if(!TS || !$('trans').classList.contains('on')){ clearInterval(T_TICK); return; } tCount();
+  const m = Math.floor(TS.counted / 60), s = Math.floor(TS.counted % 60); $('ttimer').textContent = m + ':' + String(s).padStart(2, '0'); }, 1000); }
+document.addEventListener('visibilitychange', () => { if(!TS) return; if(document.hidden){ tCount(); TS._h = performance.now(); } else if(TS._h){ TS.hid += performance.now() - TS._h; TS._h = 0; } });
+function tLeave(){
+  if(TS && !TS.res && TS.txt && !confirm('Leave this passage? Your translation so far will be lost.')) return;
+  tCount(); TS = null; clearInterval(T_TICK); show('home'); renderTab();
+  if(history.state && history.state.layer === 'trans'){ SKIP_POP = true; history.back(); }
+}
+window.addEventListener('popstate', () => { const on = document.querySelector('.screen.on'); if(on && on.id === 'trans' && !$('overlay').classList.contains('on')){ if(TS && !TS.res && TS.txt && !confirm('Leave this passage? Your translation so far will be lost.')){ try{ history.pushState({layer: 'trans'}, ''); }catch(e){} return; } tCount(); TS = null; show('home'); renderTab(); } });
+
+document.body.insertAdjacentHTML('beforeend', `<section class="screen" id="trans">
+  <div class="lbar"><button class="iconbtn" onclick="tLeave()" aria-label="Stop">${icon('x')}</button><div class="t-head">Translation</div><span class="timer" id="ttimer">0:00</span></div>
+  <div class="qwrap" id="tbody"></div><div class="lfoot" id="tfoot"></div></section>`);
+setTimeout(tPrefetch, 4000);
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') setTimeout(tPrefetch, 2000); });

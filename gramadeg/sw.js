@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gramadeg-v34';
+const CACHE_NAME = 'gramadeg-v35';
 const APP_SHELL = [
   './',
   './index.html',
@@ -7,6 +7,7 @@ const APP_SHELL = [
   './vocab.json',
   './words.js',
   './words.css',
+  './trans.js',
   './manifest.json',
   './theme.css',
   './icons/icon-192.png',

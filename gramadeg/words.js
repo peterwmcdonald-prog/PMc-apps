@@ -243,7 +243,7 @@ function wLeave(){
   if(history.state && history.state.layer === 'wreview'){ SKIP_POP = true; history.back(); }
 }
 function wQuit(){ if(!WR || !WR.done || confirm('Stop for now? Answers so far are saved.')) wLeave(); }
-const welshMinsToday = () => Math.floor((secsOn(today()) + wSecs(today())) / 60);
+const welshMinsToday = () => Math.floor((secsOn(today()) + wSecs(today()) + (typeof tSecs === 'function' ? tSecs(today()) : 0)) / 60);
 
 /* ---------------- card faces ---------------- */
 function pinkWrap(w, html, allow){ return allow && w.g === 'f' ? `<div class="w-card w-fem"><div class="w-ribbon">♀ feminine · benywaidd</div>${html}</div>` : `<div class="w-card">${html}</div>`; }
@@ -298,7 +298,7 @@ function paceLine(st){
 }
 function forecastSvg(fc){
   const mx = Math.max(10, ...fc), W_ = 320, H = 92, bw = W_ / fc.length;
-  return `<svg class="w-fc" viewBox="0 0 ${W_} ${H + 18}">${fc.map((v, i) => { const h = Math.round(v / mx * H); return `<rect x="${i * bw + 3}" y="${H - h}" width="${bw - 6}" height="${Math.max(h, 1)}" rx="3" fill="${i ? '#84D8FF' : '#1CB0F6'}"/>${v ? `<text x="${i * bw + bw / 2}" y="${H - h - 3}" text-anchor="middle">${v}</text>` : ''}<text x="${i * bw + bw / 2}" y="${H + 14}" text-anchor="middle" class="w-ax${i ? '' : ' w-ax0'}">${new Date((dnum() + i) * DAY).toLocaleDateString('en-GB', {weekday:'narrow', timeZone:'UTC'})}</text>`; }).join('')}</svg>`;
+  return `<svg class="w-fc" viewBox="0 0 ${W_} ${H + 18}">${fc.map((v, i) => { const h = Math.round(v / mx * H); return `<rect x="${i * bw + 3}" y="${H - h}" width="${bw - 6}" height="${Math.max(h, 1)}" rx="3" fill="${i ? '#A9C8EC' : '#0A66C2'}"/>${v ? `<text x="${i * bw + bw / 2}" y="${H - h - 3}" text-anchor="middle">${v}</text>` : ''}<text x="${i * bw + bw / 2}" y="${H + 14}" text-anchor="middle" class="w-ax${i ? '' : ' w-ax0'}">${new Date((dnum() + i) * DAY).toLocaleDateString('en-GB', {weekday:'narrow', timeZone:'UTC'})}</text>`; }).join('')}</svg>`;
 }
 function wTodayNums(){
   const q = counts(), t = dnum(), rec = W.day[t] || {n:0, r:0}, later = laterLearning();
@@ -313,7 +313,7 @@ function wordsToday(){
   const x = wTodayNums(), mins = Math.round(wSecs(today()) / 60);
   const line = x.any ? [x.r ? x.r + ' to review' : '', x.l ? x.l + ' learning' : '', x.n ? x.n + ' new' : ''].filter(Boolean).join(' · ') + ` · ~${x.est} min`
     : x.later.length ? `Done for now · ${x.later.length} back at ${new Date(x.later[0]).toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'})}` : `Done for today${mins ? ` · ${mins} min` : ''}`;
-  return `<div class="hub-card w"><div class="hc-top"><div class="hc-ring">${ring(x.any ? x.frac : 1, '#1CB0F6', 54, 6)}<b>${x.any ? x.r + x.n + x.lNow : icon('check')}</b></div>
+  return `<div class="hub-card w"><div class="hc-top"><div class="hc-ring">${ring(x.any ? x.frac : 1, '#0A66C2', 54, 6)}<b>${x.any ? x.r + x.n + x.lNow : icon('check')}</b></div>
     <div><h3>Words</h3><p>${line}</p></div></div>
     ${x.any ? `<button class="btn blue" onclick="wStart()">${icon('play')}${x.answered ? 'Continue words' : 'Start words'}</button>` : `<button class="btn ghost" onclick="wMore()">${icon('plus')}Learn 10 more words</button>`}</div>`;
 }

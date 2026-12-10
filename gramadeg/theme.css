@@ -123,3 +123,26 @@ svg.i{stroke-width:2}
 .bk-line svg.i{width:15px;height:15px;stroke-width:2.4;color:var(--green)}
 .bk-line.late{color:var(--orange-d)} .bk-line.late svg.i{color:var(--orange)}
 .bk-line.off{color:var(--red-d)} .bk-line.off svg.i{color:var(--red)}
+
+/* Translation (purple) */
+.hub-card.t .hc-ring b svg.i{color:#6B4FA8}
+.t-head{flex:1;text-align:center;font-weight:600;color:var(--ink)}
+.t-pass{background:#fff;border-radius:14px;padding:16px;font-size:19px;line-height:1.6;color:var(--ink);margin:8px 0 18px}
+.t-title{font-weight:700;font-size:20px;line-height:1.25;margin-bottom:8px}
+.t-lab{display:block;font-size:13px;color:var(--dim);text-transform:uppercase;letter-spacing:.02em;margin:0 4px 6px}
+.t-in{min-height:180px;font-size:17px;line-height:1.45;resize:vertical}
+.t-score{background:#fff;border-radius:14px;padding:16px;margin:4px 0 14px;text-align:center}
+.t-score b{display:block;font-size:44px;font-weight:700;color:#6B4FA8;letter-spacing:-.02em;line-height:1.1}
+.t-score span{display:block;font-size:15px;color:var(--ink2);margin-top:4px;line-height:1.4}
+.t-score small{display:block;font-size:12.5px;color:var(--dim);margin-top:6px}
+.t-row{background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.t-v{display:inline-block;font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;padding:2px 8px;border-radius:6px;margin-bottom:6px;background:var(--soft);color:var(--dim)}
+.v-right .t-v{background:#E3F2EC;color:#075C41} .v-mostly .t-v{background:#FCEEDD;color:#9E4D00} .v-wrong .t-v,.v-missing .t-v{background:#FBEAE8;color:#A12A21}
+.t-cy{font-size:17px;font-weight:600;color:var(--ink);line-height:1.4}
+.t-his,.t-en{font-size:14.5px;color:var(--ink2);margin-top:6px;line-height:1.4}
+.t-his span,.t-en span{display:inline-block;min-width:48px;font-size:11.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.03em}
+.t-fix{font-size:14px;color:#A12A21;margin-top:4px;line-height:1.35} .v-mostly .t-fix{color:#9E4D00}
+.t-all{margin-top:12px;background:#fff}
+#trans.on{height:calc(100vh - env(safe-area-inset-top));height:calc(100dvh - env(safe-area-inset-top));min-height:0}
+#trans .qwrap{min-height:0;-webkit-overflow-scrolling:touch}
+#trans .lfoot{position:static}

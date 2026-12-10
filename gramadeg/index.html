@@ -899,6 +899,7 @@ function renderToday(){
   let h=`<div class="today-h"><h2>${esc(d)}</h2><span>${mins} min of Welsh today</span></div>`;
   h+= (typeof wordsToday==='function') ? wordsToday() : '';
   h+= grammarToday();
+  h+= (typeof transToday==='function') ? transToday() : '';
   if(mins) h+=`<button class="btn ghost" onclick="logToStreaks(${mins})">${icon('flame')}Log ${mins} min Welsh in Streaks</button>`;
   h+=`<button class="mode snapmode" onclick="shotStart()"><div class="ic" style="background:#0A66C2;box-shadow:0 4px 0 #08519B">${icon('camera')}</div><div class="tx"><b>Snap some Welsh</b><span>Photo or screenshot: get the grammar explained and pick out new words to learn.</span></div></button>`;
   if(S.explains.length) h+=`<div class="sec-h">Recent snaps</div><div class="card">${S.explains.slice().reverse().slice(0,5).map((e,k)=>`<button class="xhist" onclick="openExplain(${S.explains.length-1-k})"><b>${esc(e.r.welsh||'(photo)')}</b><span>${esc(e.r.english||'')} · ${esc(fmtWhen(e.at))}</span></button>`).join('')}${S.explains.length>5?`<button class="btn sm ghost" style="margin-top:8px" onclick="allSnaps()">All ${S.explains.length} snaps</button>`:''}</div>`;
@@ -1792,8 +1793,8 @@ async function driveSave(manual){
   }finally{ DRIVE_BUSY=false; if(settingsOpen()) openSettings(); }
 }
 // Word progress (Words tab) rides along in the same backup, under "words".
-const withWords = () => (typeof W==='object' && W) ? Object.assign({}, S, {words:W}) : S;
-function takeWords(d){ if(d && d.words && typeof wClean==='function'){ W=wClean(d.words); wSave(); rebuildWords(); } }
+const withWords = () => Object.assign({}, S, (typeof W==='object' && W) ? {words:W} : {}, (typeof TX==='object' && TX) ? {trans:TX} : {});
+function takeWords(d){ if(d && d.words && typeof wClean==='function'){ W=wClean(d.words); wSave(); rebuildWords(); } if(d && d.trans && typeof tClean==='function'){ TX=tClean(d.trans); tSave(); } }
 async function driveLoad(url){ const r=await timed(url+'?app=gramadeg'); const j=await r.json(); if(!j||!j.ok) throw 0; return j.data; }
 const seenCount = st => Object.values((st&&st.items)||{}).filter(x=>x&&x.seen).length;
 async function driveConnect(){
@@ -1999,7 +2000,7 @@ function resetAll(){ if(confirm('Delete all progress? This cannot be undone.')){
 /* ================= Explain a screenshot ================= */
 // Tap camera → pick screenshot → explanation. Calls the Claude API straight from the phone with the
 // owner's own key. The key lives only in this phone's storage (not in progress backups).
-const AIKEY='gramadeg-ai', BUILD='10 Dec v3';
+const AIKEY='gramadeg-ai', BUILD='10 Dec v4';
 const aiKey = () => { try{ return localStorage.getItem(AIKEY)||''; }catch(e){ return ''; } };
 let SHOT=null; // {url, b64, idx}
 function shotStart(){ if(!aiKey()) return aiSetup(); $('shotFile').click(); }
@@ -2149,5 +2150,6 @@ loadContent();
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 <script src="words.js"></script>
+<script src="trans.js"></script>
 </body>
 </html>
