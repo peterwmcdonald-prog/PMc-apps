@@ -13,6 +13,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/favicon.png">
 <link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="words.css">
 <style>
 :root{
   --bg:#FFFFFF; --ink:#3C3C3C; --ink2:#4B4B4B; --dim:#777777; --dimmer:#AFAFAF; --line:#E5E5E5; --soft:#F7F7F7;
@@ -517,6 +518,7 @@ dl.gloss{margin:0} dl.gloss dt{font-weight:900;color:var(--ink2);margin-top:10px
     </div>
   </div>
   <div class="tab on" id="tab-learn"></div>
+  <div class="tab" id="tab-words"></div>
   <div class="tab" id="tab-practice"></div>
   <div class="tab" id="tab-insights"></div>
   <div class="tab" id="tab-map"></div>
@@ -626,7 +628,8 @@ const P = {
   pencil:'<path d="M15.5 4.5l4 4L8.5 19.5H4.5v-4zM13 7l4 4"/>',
   puzzle:'<path d="M5 8h3.5a2 2 0 1 1 4 0H16v3.5a2 2 0 1 1 0 4V19H5v-3.5a2 2 0 1 0 0-4z"/>',
   pointer:'<path d="M9 11V4.5a1.6 1.6 0 0 1 3.2 0V10m0-1a1.6 1.6 0 0 1 3.2 0v2m0-1a1.6 1.6 0 0 1 3.2 0V15c0 3.6-2.4 6-5.8 6-2.6 0-4-1.1-5.4-3.2L5 14.6a1.6 1.6 0 0 1 2.6-1.8L9 14.5"/>',
-  search:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>'
+  search:'<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/>',
+  cards:'<rect x="3.5" y="7" width="13" height="13" rx="2.5"/><path d="M8 4h10a2.5 2.5 0 0 1 2.5 2.5V16"/>'
 };
 const icon = (n, extra='') => `<svg class="i" viewBox="0 0 24 24" ${extra}>${P[n]||''}</svg>`;
 
@@ -837,8 +840,8 @@ addEventListener('pageshow',e=>{ if(e.persisted) AWAY=true; });
 addEventListener('click', e=>{ const b=e.target.closest&&e.target.closest('.opt,.chip,.tile,.nav button,.mode,.node button,.acc summary'); if(b&&!b.disabled&&(!L||!document.getElementById('lesson').classList.contains('on')||L.state==='answer')) sfx('tap'); }, true);
 
 /* ================= chrome ================= */
-const TABS = [['learn','Learn','home'],['practice','Practice','dumbbell'],['insights','Insights','chart'],['map','Map','map'],['rules','Rules','book']];
-function renderNav(){ $('nav').innerHTML = TABS.map(([id,l,ic])=>`<button class="${TAB===id?'on':''}" onclick="go('${id}')">${icon(ic)}${l}</button>`).join(''); placePill(); }
+const TABS = [['learn','Learn','home'],['words','Words','cards'],['practice','Practice','dumbbell'],['insights','Insights','chart'],['map','Map','map'],['rules','Rules','book']];
+function renderNav(){ $('nav').innerHTML = TABS.map(([id,l,ic])=>`<button class="${TAB===id?'on':''}" data-tab="${id}" onclick="go('${id}')">${icon(ic)}${l}</button>`).join(''); placePill(); if(typeof wBadge==='function') wBadge(); }
 function placePill(){ const n=$('nav'), b=n.querySelector('.on'); if(!b||!b.offsetWidth) return; n.style.setProperty('--px',b.offsetLeft+'px'); n.style.setProperty('--pw',b.offsetWidth+'px'); n.classList.add('pill'); }
 addEventListener('resize',placePill);
 function go(tab){ TAB=tab; document.querySelectorAll('.tab').forEach(t=>{ const on=t.id==='tab-'+tab; t.classList.remove('enter'); t.classList.toggle('on',on); if(on){ void t.offsetWidth; t.classList.add('enter'); } }); renderNav(); renderTab(); window.scrollTo(0,0); }
@@ -850,7 +853,7 @@ function renderTop(){
   const g=Math.min(1,secsOn(today())/DAILY_SECS);
   $('goalRing').innerHTML = ring(g, g>=1?'#FFC800':'#00A63D', 30, 4)+`<b>${g>=1?'✓':Math.floor(secsOn(today())/60)+'m'}</b>`;
 }
-function renderTab(){ renderTop(); if(!C) return; ensureSnap(); ({learn:renderLearn, practice:renderPractice, insights:renderInsights, map:renderMap, rules:renderRules})[TAB](); }
+function renderTab(){ renderTop(); if(TAB==='words'){ if(typeof renderWords==='function') renderWords(); return; } if(!C) return; ensureSnap(); ({learn:renderLearn, practice:renderPractice, insights:renderInsights, map:renderMap, rules:renderRules})[TAB](); }
 
 /* ================= daily card and exam countdown ================= */
 function dailyCard(){
@@ -950,6 +953,7 @@ window.addEventListener('popstate', ()=>{
   const on=document.querySelector('.screen.on'); if(!on) return;
   if(on.id==='lesson'){ if(confirm('Quit this lesson? Answers so far are kept.')){ show('home'); renderTab(); } else { try{ history.pushState({layer:'lesson'},''); }catch(e){} } }
   else if(on.id==='done'){ $('doneBtn').click(); }
+  else if(on.id==='wreview'){ if(!WR || !WR.done || confirm('Stop for now? Answers so far are saved.')){ WR=null; show('home'); renderTab(); } else { try{ history.pushState({layer:'wreview'},''); }catch(e){} } }
 });
 document.addEventListener('keydown', e=>{ if(e.key==='Escape' && $('overlay').classList.contains('on')) closeSheet(); });
 function openUnit(uid){
@@ -1680,7 +1684,8 @@ function finish(){
   $('sessMix').innerHTML = (L.mode==='place'||L.mode==='testout') ? '' : `<div class="sm-card"><h3>This session</h3>${mixBar(tl)}<p>${sessionVerdict(tl, L.pace)}</p></div>
     <div class="sm-card"><h3>Today${st.sess>1?` · ${st.sess} sessions`:''} · ${st.mins} min</h3><p>${esc(todayLine(st))}${st.gained.length?`<br><span class="gain">Now secure: ${st.gained.slice(0,4).map(id=>esc(skillInfo(id).title)).join(', ')}${st.gained.length>4?` and ${st.gained.length-4} more`:''}</span>`:''}</p>
     ${(()=>{ const at=courseAt(); return at.u?`<p class="dimp">Course: unit ${at.i+1} of ${at.n}, ${esc(at.u.title)}.</p>`:''; })()}</div>`;
-  const sb=$('streaksBtn'); sb.style.display = dm ? '' : 'none'; sb.innerHTML=icon('flame')+`Log ${dm} min in Streaks`; sb.onclick=()=>logToStreaks(dm);
+  const wm=(typeof welshMinsToday==='function')?welshMinsToday():dm;
+  const sb=$('streaksBtn'); sb.style.display = wm ? '' : 'none'; sb.innerHTML=icon('flame')+`Log ${wm} min Welsh in Streaks`; sb.onclick=()=>logToStreaks(wm);
   countUp($('dXp'), L.xp, icon('bolt'));
   countUp($('dAcc'), acc, '', '%');
   $('dStreak').innerHTML=icon('flame')+S.streak.n;
@@ -1731,7 +1736,7 @@ async function driveSave(manual){
   if(DRIVE_BUSY) return false; DRIVE_BUSY=true;
   if(manual) toast('Saving…');
   try{
-    const r=await timed(d.url+'?app=gramadeg',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(S)});
+    const r=await timed(d.url+'?app=gramadeg',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(withWords())});
     const j=await r.json(); if(!j||!j.ok) throw 0;
     setDrive({last:new Date().toISOString(), lastDay:today(), err:null});
     if(manual) toast('Saved to Google Drive');
@@ -1742,6 +1747,9 @@ async function driveSave(manual){
     return false;
   }finally{ DRIVE_BUSY=false; if(settingsOpen()) openSettings(); }
 }
+// Word progress (Words tab) rides along in the same backup, under "words".
+const withWords = () => (typeof W==='object' && W) ? Object.assign({}, S, {words:W}) : S;
+function takeWords(d){ if(d && d.words && typeof wClean==='function'){ W=wClean(d.words); wSave(); rebuildWords(); } }
 async function driveLoad(url){ const r=await timed(url+'?app=gramadeg'); const j=await r.json(); if(!j||!j.ok) throw 0; return j.data; }
 const seenCount = st => Object.values((st&&st.items)||{}).filter(x=>x&&x.seen).length;
 async function driveConnect(){
@@ -1751,7 +1759,7 @@ async function driveConnect(){
   let remote=null; try{ remote=await driveLoad(url); }catch(e){ toast('Could not reach the script – check step 4'); return; }
   setDrive({url});
   if(remote && remote.items && seenCount(remote)>seenCount(S) && confirm('Drive has more progress than this phone ('+seenCount(remote)+' vs '+seenCount(S)+' questions seen). Restore it?')){
-    S=clean(remote); save(); renderTab(); toast('Restored from Drive');
+    S=clean(remote); save(); takeWords(remote); renderTab(); toast('Restored from Drive');
   } else if(await driveSave(false)) toast('Connected – first backup saved');
   else toast('Connected, but first save failed');
   if(settingsOpen()) openSettings();
@@ -1760,7 +1768,7 @@ async function driveRestore(){
   const d=driveCfg(); if(!d.url) return;
   try{ const remote=await driveLoad(d.url); if(!remote||!remote.items){ toast('No backup on Drive yet'); return; }
     if(!confirm('Replace progress on this phone with the Drive copy ('+seenCount(remote)+' questions seen)?')) return;
-    S=clean(remote); save(); closeSheet(); renderTab(); toast('Restored from Drive');
+    S=clean(remote); save(); takeWords(remote); closeSheet(); renderTab(); toast('Restored from Drive');
   }catch(e){ toast('Could not reach Drive'); }
 }
 function driveDisconnect(){ if(confirm('Stop saving to Google Drive? Files already in Drive are kept.')){ try{localStorage.removeItem(DKEY);}catch(e){} openSettings(); } }
@@ -1817,7 +1825,7 @@ $('setBtn').innerHTML=icon('gear'); $('setBtn').onclick=openSettings;
 function copyFlags(){ const t=flagText(); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Copied'),()=>toast('Copy failed – select and copy the text')); }
 function clearFlags(){ if(confirm('Clear all flags?')){ S.flags=[]; save(); openSettings(); } }
 async function exportData(){
-  const name='gramadeg-backup-'+today()+'.json', text=JSON.stringify(S,null,1);
+  const name='gramadeg-backup-'+today()+'.json', text=JSON.stringify(withWords(),null,1);
   // On a phone, use the share sheet (Save to Files / Drive). Opening the file directly can strand you outside the app.
   try{
     const file=new File([text],name,{type:'application/json'});
@@ -1828,7 +1836,7 @@ async function exportData(){
 $('importFile').onchange=e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return;
   f.text().then(t=>{ const d=JSON.parse(t); if(!d||typeof d!=='object'||!d.items||typeof d.items!=='object') throw 0;
     const n=seenCount(d); if(!confirm('Replace progress on this phone with this file ('+n+' questions seen)?')) return;
-    S=clean(d); save(); closeSheet(); renderTab(); toast('Backup restored'); driveSave(false);
+    S=clean(d); save(); takeWords(d); closeSheet(); renderTab(); toast('Backup restored'); driveSave(false);
   }).catch(()=>toast('Not a valid Gramadeg backup')); };
 function resetAll(){ if(confirm('Delete all progress? This cannot be undone.')){ S=blank(); save(); closeSheet(); renderTab(); } }
 
@@ -1968,5 +1976,6 @@ function loadContent(){
 loadContent();
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
+<script src="words.js"></script>
 </body>
 </html>

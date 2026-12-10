@@ -1,9 +1,12 @@
-const CACHE_NAME = 'gramadeg-v31';
+const CACHE_NAME = 'gramadeg-v32';
 const APP_SHELL = [
   './',
   './index.html',
   './review.html',
   './content.json',
+  './vocab.json',
+  './words.js',
+  './words.css',
   './manifest.json',
   './fonts/fonts.css',
   './icons/icon-192.png',
