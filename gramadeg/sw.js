@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gramadeg-v33';
+const CACHE_NAME = 'gramadeg-v34';
 const APP_SHELL = [
   './',
   './index.html',
@@ -8,7 +8,7 @@ const APP_SHELL = [
   './words.js',
   './words.css',
   './manifest.json',
-  './fonts/fonts.css',
+  './theme.css',
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/apple-touch-icon.png'

@@ -7,7 +7,7 @@
    always win over vocab.json, so a new vocab.json only ever ADDS words.
    Scheduler: FSRS-6 (same algorithm as Anki's FSRS), with Anki-style learning steps,
    4am day rollover, fuzz, daily new/review limits and Hard<Good<Easy ordering.
-   Progress: localStorage 'gramadeg-words' (+ in the Drive backup and backup file).
+   Progress: localStorage 'gramadeg-words' (+ in the GitHub / Drive backup and backup file).
    Anki history: anki-history.json (built by tools/anki_import.py), applied once.
    ===================================================================== */
 const WKEY = 'gramadeg-words', ROLL_H = 4, DAY = 864e5, LEARN_AHEAD = 20 * 60e3, ANS_CAP = 60, WLOG_MAX = 30000;
@@ -228,7 +228,7 @@ function wUndo(){
 }
 function wFlip(){ if(!WR || WR.flipped) return; WR.flipped = true; wDraw(); }
 function wFinish(){
-  wSave(); try{ driveSave(false); }catch(e){}
+  wSave(); try{ cloudSave(); }catch(e){}
   const mins = Math.round(WR.secs / 60), pct = WR.done ? Math.round(WR.ok / WR.done * 100) : 0, later = laterLearning();
   const tot = welshMinsToday();
   $('wbody').innerHTML = `<div class="w-done">${mascot('cheer', 'm')}<h1 class="h-title">${WR.done ? 'Da iawn!' : 'All done'}</h1>

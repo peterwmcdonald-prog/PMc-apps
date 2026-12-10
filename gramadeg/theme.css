@@ -1,0 +1,125 @@
+/* Cymraeg · clean iOS theme (Dec 2026). Loaded last, so it wins over the older styles.
+   Flat surfaces, system font, grey grouped background, white cards, colour by area:
+   Words = blue, Grammar = green, each grammar section its own muted colour (set in index.html). */
+:root{
+  --bg:#F2F2F7; --ink:#1C1C1E; --ink2:#3A3A3C; --dim:#6C6C70; --dimmer:#8E8E93; --line:#E5E5EA; --soft:#F2F2F7;
+  --fd:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --fb:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --r:14px; --hair:rgba(60,60,67,.14);
+}
+html,body{background:var(--bg);color:var(--ink)}
+b,strong{font-weight:600}
+
+/* no raised 3D edges anywhere */
+[style*="box-shadow"],.btn,.btn:active,.btn:disabled,.btn.red,.btn.blue,.btn.ghost,.daily,.hero-cta,.daily .btn,.hero-cta .btn,
+.w-card,.w-gr,.w-gr1,.w-gr2,.w-gr3,.w-gr4,.w-fem,.w-ribbon,.soon-row .lk,.seg button.on,.node button{box-shadow:none!important}
+.unit-banner::after,.hero-cta::after,.node button::before,.prog i::after{display:none!important}
+
+/* buttons */
+.btn{border-radius:12px;padding:14px 16px;font-weight:600;font-size:17px}
+.btn:active,.w-gr:active,.mode:active,.opt:active,.tile:active,.chip:active{transform:none!important;opacity:.72}
+.mode:active{margin-bottom:12px;border-bottom-width:1px}
+.mode.sm:active{margin-bottom:9px}
+.btn:disabled{background:#E5E5EA;color:#8E8E93}
+.btn.ghost{background:#fff;color:var(--blue);border:1px solid #D1D1D6}
+.btn.sm{border-radius:10px;padding:8px 14px;font-weight:600}
+.iconbtn{color:var(--dim)}
+
+/* top bar and tab bar */
+.top{background:rgba(242,242,247,.9);border-bottom:1px solid var(--hair);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+.brand{color:var(--ink);font-family:var(--fd);font-weight:700;letter-spacing:-.02em}
+.shotbtn{color:var(--blue)!important}
+.nav{background:rgba(249,249,249,.94);border-top:1px solid var(--hair);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+.nav button{color:var(--dim);font-weight:500;border:0!important;background:none!important}
+.nav button.on{color:var(--ink);font-weight:600}
+.nav-in.pill::before{display:none}
+.nav button svg.i{stroke-width:1.8}
+.nav button.on svg.i{stroke-width:2.2}
+
+/* type */
+.h-title,.qtitle,.fb-title,.sheet h2,.today-h h2,.hc-top h3,.daily h3,.hero-cta h3,.unit-banner .t{font-family:var(--fd);font-weight:700;letter-spacing:-.015em}
+svg.i{stroke-width:2}
+
+/* cards: white on grey, no outline */
+.card,.hub-card,.acc,.mode,.sm-card,.xbox,.recap div,.w-card{background:#fff;border-color:transparent!important;border-radius:14px}
+.hub-card.w,.hub-card.g{background:#fff;border-color:transparent!important}
+.mode .ic{border-radius:10px}
+.sec-h{color:var(--dim);font-weight:500;text-transform:uppercase;letter-spacing:.02em;font-size:13px;margin-left:4px}
+.weak,.missed,.conf,.sk,.setrow,.shead{border-color:var(--line)}
+
+/* Today */
+.today-h h2{font-size:28px;letter-spacing:-.02em}
+.today-h span{font-size:15px}
+.hc-top h3{font-size:20px}
+.hc-top p{color:var(--dim)}
+.hub-card.w .btn{background:var(--blue)}
+.hub-card.g .btn{background:var(--green)}
+
+/* coloured hero blocks become flat area colour */
+.daily{background:var(--green)}
+.daily.w-hero{background:var(--blue)}
+.hero-cta{background:var(--green)}
+.daily .btn,.hero-cta .btn{background:#fff}
+.unit-banner{border-radius:14px}
+.unit-banner .guide{border:1px solid rgba(255,255,255,.45)!important;border-bottom-width:1px!important;border-radius:10px}
+.node button.gold{background:#D4A017!important}
+
+/* lesson */
+.lbar{padding:12px 16px 6px}
+.prog{height:6px!important;background:#E5E5EA}
+.prog.hot i{background:var(--green)}
+.qkicker{font-weight:600;text-transform:uppercase;letter-spacing:.03em;font-size:12.5px}
+.qtitle{font-size:24px;color:var(--ink)}
+.sb{background:#fff;border-color:transparent;font-weight:500;color:var(--ink)}
+.sb::before{display:none}
+.sb small{font-weight:400}
+.opt,.tile,.chip{border-color:#E5E5EA;font-weight:500;color:var(--ink)}
+.opt .k{border-radius:7px;font-weight:600}
+.opt.sel,.chip.sel{border-color:var(--blue)}
+.opt.right,.chip.right,.typein.right{border-color:var(--green)}
+.opt.wrongsel,.chip.wrongsel,.typein.wrong{border-color:var(--red)}
+.typein{background:#fff;font-weight:500;color:var(--ink)}
+.typein:focus{border-color:var(--blue)}
+.blank{border-bottom-width:2px}
+.hint{background:#fff}
+.lfoot{border-top:1px solid var(--hair);background:#fff}
+.lfoot.right{background:#EEF7F2}
+.lfoot.wrong{background:#FBEDEB}
+.fb .badge{box-shadow:none}
+.fb-exp{font-weight:400;color:var(--ink2)}
+.fb-ans{font-weight:600}
+.timer{font-family:var(--fb);font-weight:600;color:var(--dim)}
+.answer-line{background:repeating-linear-gradient(to bottom,transparent 0 59px,var(--line) 59px 60px)}
+
+/* rules and term boxes */
+.termbox{background:#fff;border:0!important;border-left:0;padding:12px 14px}
+.termbox span{font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.rule table,.ref table{background:#fff}
+.rule th,.ref th{font-weight:600;background:#F7F7FA}
+.rule i,.ref i{font-weight:600}
+.tsec .kids{border-left-width:2px}
+.leaf::before{border-top-width:2px}
+.chip-s,.vchip{font-weight:600}
+
+/* words flashcards */
+.w-card{border-radius:18px}
+.w-fem{background:#FCEFF5}
+.w-ribbon{background:#B4356F}
+.w-gr{border-radius:12px;font-weight:600}
+.w-gr2{background:#8E8E93}
+.w-search input,.w-form input,.w-form textarea,.w-form select{background:#fff}
+.seg{background:#E3E3E8;border:0;border-radius:9px;padding:2px}
+.seg button{border-radius:7px;font-weight:500;color:var(--ink)}
+.seg button.on{background:#fff;color:var(--ink);font-weight:600}
+
+/* sheets and toasts */
+.sheet{background:#F2F2F7}
+.shead{background:#F2F2F7}
+.setrow{border-top:0;background:#fff;border-radius:12px;padding:14px;margin-bottom:10px}
+.toast{font-weight:500;background:rgba(28,28,30,.92)}
+
+/* backup status line on Today */
+.bk-line{display:flex;align-items:center;justify-content:center;gap:6px;margin:14px 0 4px;font-size:13px;color:var(--dim);background:none;border:0;width:100%;font-family:inherit}
+.bk-line svg.i{width:15px;height:15px;stroke-width:2.4;color:var(--green)}
+.bk-line.late{color:var(--orange-d)} .bk-line.late svg.i{color:var(--orange)}
+.bk-line.off{color:var(--red-d)} .bk-line.off svg.i{color:var(--red)}
