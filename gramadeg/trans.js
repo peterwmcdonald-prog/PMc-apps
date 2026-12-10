@@ -12,6 +12,7 @@ function tClean(d){
   if(Array.isArray(d.log)) b.log = d.log.filter(x => x && x.at).slice(-200);
   if(d.secs && typeof d.secs === 'object') b.secs = d.secs;
   if(Array.isArray(d.topics)) b.topics = d.topics.filter(x => typeof x === 'string').slice(-30);
+  if(typeof d.voice === 'string') b.voice = d.voice;
   return b;
 }
 function tLoad(){ try{ return tClean(JSON.parse(localStorage.getItem(TKEY))); }catch(e){ return tBlank(); } }
@@ -29,14 +30,15 @@ const T_WRITE = `You write Welsh reading passages for Peter, an adult learner be
 Rules:
 - About 100 words of Welsh (90 to 115), 7 to 10 sentences, one coherent piece: a short story, a diary entry, a message or email, a short conversation, or a light local-news item about everyday life. Vary topics and formats.
 - Register: natural, standard modern Welsh as heard on Radio Cymru or read in a learners' magazine. Not formal or literary, and not slangy or full of English.
-- Mix northern and southern forms across the passage, as real Welsh does (for example gyda fi / gen i, moyn / isio, nawr / rŵan, dw i / dwi). Keep each sentence internally consistent.
+- VOICE (given below) says whether this passage is in southern Welsh, northern Welsh, or a conversation between a southern and a northern speaker. Keep each speaker consistent: a southern speaker uses forms like gyda fi, moyn, nawr, mas, mam-gu, o'n i; a northern speaker uses gen i, isio, rŵan, allan, nain, ro'n i, efo.
+- Spelling: standard written forms with the everyday contractions learners see in course books (dw i, mae'n, i'r, o'r); no phonetic dialect spellings.
 - Vocabulary: at least 90% of the content words (nouns, verbs, adjectives, adverbs) must come from KNOWN, in any form. The rest should be guessable. Function words (articles, pronouns, prepositions, conjunctions, forms of bod, particles, numbers) do not count.
 - Use known words in changed forms on purpose: soft, nasal and aspirate mutations, plurals, conjugated and short-form verbs, contractions ('n, i'r, o'r, mae'n), adjectives after feminine nouns. Recognising known words in disguise is the point.
 - Include several FOCUS words if you can.
 - Grammar up to Canolradd level: present, short-form past, imperfect, future, conditional, perfect, possessives, prepositions with pronouns.
 - Accuracy matters most. Only write Welsh you are confident is correct.
 
-Give each sentence a natural British English translation. Then list every content word in order of appearance (skip function words): the form as written, its dictionary headword, its KNOWN id if it is in KNOWN (otherwise null), the English, and a short note on how the written form differs from the headword (the mutation and what triggers it, a plural, a verb form), or an empty string if it is unchanged.
+Give each sentence a natural British English translation. Then list every content word in order of appearance (skip function words): the form as written, its dictionary headword, its KNOWN id if it is in KNOWN (otherwise an empty string), the English, and a short note on how the written form differs from the headword (the mutation and what triggers it, a plural, a verb form), or an empty string if it is unchanged.
 
 Always reply by calling the passage tool.`;
 const T_TOOL = {name: 'passage', description: 'Return the Welsh passage.', input_schema: {type: 'object', properties: {
@@ -47,9 +49,17 @@ const T_TOOL = {name: 'passage', description: 'Return the Welsh passage.', input
   words: {type: 'array', items: {type: 'object', properties: {
     seen: {type: 'string', description: 'The word as written in the passage.'},
     cy: {type: 'string', description: 'Dictionary headword (unmutated; verbs as the verb-noun).'},
-    id: {type: ['string', 'null'], description: 'The KNOWN id (e.g. V0123), or null if not in KNOWN.'},
+    id: {type: 'string', description: 'The KNOWN id (e.g. V0123), or an empty string if not in KNOWN.'},
     en: {type: 'string'}, note: {type: 'string'}}, required: ['seen', 'cy', 'id', 'en', 'note']}}},
   required: ['title', 'title_en', 'topic', 'sentences', 'words']}};
+// Only count a word as his if the id is one he has started AND its headword really matches (guards against a wrong id).
+const tForms = w => [w.cy, w.n, w.s].filter(Boolean).flatMap(x => String(x).split('/')).map(norm);
+function tCheckIds(p){
+  const known = new Map(tKnown().map(w => [w.id, w]));
+  (p.words || []).forEach(x => { if(!x) return; const w = x.id && (known.get(x.id) || (typeof wordOf === 'function' && wordOf(x.id)));
+    if(x.id && (!w || !tForms(w).includes(norm(x.cy)))) x.id = ''; });
+  return p;
+}
 function tCoverage(p){
   const known = new Set(tKnown().map(w => w.id)), ws = (p.words || []).filter(w => w && w.cy);
   if(!ws.length) return 0;
@@ -59,17 +69,20 @@ async function tWrite(){
   const known = tKnown();
   if(known.length < 60) throw new Error('Translation needs at least 60 started words. Keep going with Words first.');
   const focus = known.slice().sort((a, b) => (cs(b.id + ':f').last || 0) - (cs(a.id + ':f').last || 0)).slice(0, 30);
-  const user = `KNOWN (${known.length} words; id headword ~ other forms = English):\n${known.map(tWordLine).join('\n')}\n\nFOCUS (recently practised): ${focus.map(w => w.cy).join(', ')}\n\nRecent topics to avoid: ${TX.topics.slice(-12).join('; ') || 'none yet'}\n\nWrite today's passage.`;
+  const VOICES = ['southern', 'northern', 'a conversation between a southern and a northern speaker'];
+  const voice = VOICES[(VOICES.indexOf(TX.voice) + 1) % VOICES.length];
+  const user = `VOICE: ${voice}\n\nKNOWN (${known.length} words; id headword ~ other forms = English):\n${known.map(tWordLine).join('\n')}\n\nFOCUS (recently practised): ${focus.map(w => w.cy).join(', ')}\n\nRecent topics to avoid: ${TX.topics.slice(-12).join('; ') || 'none yet'}\n\nWrite today's passage.`;
   let best = null;
   for(let n = 0; n < 2; n++){
     const j = await aiCall({max_tokens: 5000, system: T_WRITE, tools: [T_TOOL], tool_choice: {type: 'tool', name: 'passage'}, messages: [{role: 'user', content: user}]});
     const t = (j.content || []).find(c => c.type === 'tool_use');
     if(!t || !t.input || !Array.isArray(t.input.sentences) || !t.input.sentences.length) continue;
-    const p = Object.assign(t.input, {cov: tCoverage(t.input), made: new Date().toISOString()});
+    const p = tCheckIds(Object.assign(t.input, {voice, made: new Date().toISOString()})); p.cov = tCoverage(p);
     if(!best || p.cov > best.cov) best = p;
     if(p.cov >= 0.85) break;   // close enough to 90%: the gloss may miss a few of his words
   }
   if(!best) throw new Error('Could not write a passage. Try again.');
+  TX.voice = best.voice; tSave();
   return best;
 }
 // Write the next passage in the background so Start is instant.
@@ -101,8 +114,11 @@ async function tStart(){
   tTick();
   if(TX.next){ TS.p = TX.next; TX.next = null; tSave(); tDraw(); tPrefetch(); return; }
   $('tbody').innerHTML = `<div class="xload"><div class="spin"></div><p>Writing a passage from your words…</p><p class="w-dim">Takes about half a minute.</p></div>`; $('tfoot').innerHTML = '';
-  try{ TS.p = TGEN ? (await TGEN, TX.next) : await tWrite(); if(TX.next === TS.p){ TX.next = null; tSave(); } if(!TS.p) TS.p = await tWrite(); tDraw(); tPrefetch(); }
-  catch(err){ $('tbody').innerHTML = `<div class="xload"><p>${esc(err.message || 'Something went wrong')}</p></div>`; $('tfoot').innerHTML = `<button class="btn" style="background:${TCOL}" onclick="tStart()">Try again</button><button class="btn ghost" onclick="tLeave()">Back</button>`; }
+  const me = TS;
+  try{ let p = TGEN ? (await TGEN, TX.next) : null; if(!p) p = await tWrite();
+    if(TS !== me){ if(!TX.next){ TX.next = p; tSave(); } return; }   // he left while it was being written: keep it for next time
+    if(TX.next === p){ TX.next = null; tSave(); } TS.p = p; tDraw(); tPrefetch(); }
+  catch(err){ if(TS !== me) return; $('tbody').innerHTML = `<div class="xload"><p>${esc(err.message || 'Something went wrong')}</p></div>`; $('tfoot').innerHTML = `<button class="btn" style="background:${TCOL}" onclick="tStart()">Try again</button><button class="btn ghost" onclick="tLeave()">Back</button>`; }
 }
 function tPassageHtml(p, marked){
   return `<div class="t-pass"><div class="t-title">${esc(p.title)}</div>${p.sentences.map((s, i) => `<span class="t-s${marked ? ' v-' + ((marked[i] || {}).verdict || 'none') : ''}">${esc(s.cy)}</span>`).join(' ')}</div>`;
@@ -128,7 +144,7 @@ const T_MTOOL = {name: 'mark', description: 'Return the marking.', input_schema:
   summary: {type: 'string'},
   sentences: {type: 'array', items: {type: 'object', properties: {n: {type: 'integer', description: 'Sentence number, from 1.'},
     verdict: {type: 'string', enum: ['right', 'mostly', 'wrong', 'missing']}, his: {type: 'string'}, fix: {type: 'string'}}, required: ['n', 'verdict', 'his', 'fix']}},
-  missed: {type: 'array', items: {type: 'object', properties: {seen: {type: 'string'}, cy: {type: 'string'}, id: {type: ['string', 'null']}, why: {type: 'string'}}, required: ['seen', 'cy', 'id', 'why']}}},
+  missed: {type: 'array', items: {type: 'object', properties: {seen: {type: 'string'}, cy: {type: 'string'}, id: {type: 'string', description: 'Id from the word list, or an empty string.'}, why: {type: 'string'}}, required: ['seen', 'cy', 'id', 'why']}}},
   required: ['score', 'summary', 'sentences', 'missed']}};
 async function tMark(){
   const txt = (TS.txt || '').trim();
@@ -138,6 +154,7 @@ async function tMark(){
   try{
     const j = await aiCall({max_tokens: 3000, system: T_MARK, tools: [T_MTOOL], tool_choice: {type: 'tool', name: 'mark'}, messages: [{role: 'user', content: body}]});
     const t = (j.content || []).find(c => c.type === 'tool_use'); if(!t || !t.input) throw new Error('The marking did not come back. Try again.');
+    if(!TS || TS.p !== p) return;   // he left while it was marking
     TS.res = t.input; tCount();
     const byN = {}; (TS.res.sentences || []).forEach(s => byN[s.n - 1] = s);
     TS.byN = byN;
@@ -146,7 +163,7 @@ async function tMark(){
     TX.topics.push(p.topic || p.title); TX.topics = TX.topics.slice(-30); TX.log = TX.log.slice(-200); tSave();
     try{ cloudSave(); }catch(e){}
     tResults();
-  }catch(err){ toast(err.message || 'Marking failed'); $('tfoot').innerHTML = `<button class="btn" style="background:${TCOL}" onclick="tMark()">Mark it</button>`; }
+  }catch(err){ if(!TS) return; toast(err.message || 'Marking failed'); $('tfoot').innerHTML = `<button class="btn" style="background:${TCOL}" onclick="tMark()">Mark it</button>`; }
 }
 const T_VERD = {right: 'Right', mostly: 'Nearly', wrong: 'Missed', missing: 'Skipped'};
 function tResults(){
@@ -166,9 +183,13 @@ function tResults(){
     ${missed ? `<div class="sec-h">Words to look at</div><div class="card">${missed}</div>` : ''}
     <details class="acc t-all"><summary><b>Every word in the passage</b><span class="chev">${icon('chev')}</span></summary><div class="body">
       ${(p.words || []).map(w => `<div class="snap-w"><div><b>${esc(w.seen)}</b>${norm(w.seen) !== norm(w.cy) ? ` <i>→ ${esc(w.cy)}</i>` : ''} · ${esc(w.en)}${w.note ? `<small>${esc(w.note)}</small>` : ''}</div>${w.id && known.has(w.id) ? '<span class="w-st">yours</span>' : '<span class="w-st n">new</span>'}</div>`).join('')}</div></details>`;
+  $('tbody').insertAdjacentHTML('beforeend', `<button class="btn ghost" style="margin-top:12px" onclick="tFlag()">${icon('flag')}Flag odd Welsh in this passage</button>`);
   $('tfoot').innerHTML = `<button class="btn" style="background:${TCOL}" onclick="tLeave()">Done</button>`;
   window.scrollTo(0, 0); $('tbody').scrollTop = 0;
 }
+// Written live, so not checked in advance: flags go into the same list as grammar flags (Settings → Flagged questions → Copy).
+function tFlag(){ if(!TS || !TS.p) return; const note = prompt('What looks wrong? (optional)', ''); if(note === null) return;
+  S.flags.push({id: 'Translation: ' + (TS.p.title_en || TS.p.title), note: (note.trim() ? note.trim() + ' | ' : '') + 'Passage: ' + TS.p.sentences.map(s => s.cy).join(' '), given: '', at: today()}); save(); toast('Flagged – copy it from Settings'); }
 function tReview(id, el){ const k = id + ':f', c = W.c[k]; if(c && c.st === 2){ c.due = dnum(); wSave(); rebuildWords(); wBadge(); } el.outerHTML = '<span class="w-st">in today\'s reviews</span>'; }
 function tNext(id, el){ W.pri = (W.pri || []).filter(x => x !== id).concat(id); wSave(); rebuildWords(); wBadge(); el.outerHTML = '<span class="w-st">learning next</span>'; }
 

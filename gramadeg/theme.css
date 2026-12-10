@@ -62,7 +62,7 @@ svg.i{stroke-width:2}
 .daily .btn,.hero-cta .btn{background:#fff}
 .unit-banner{border-radius:14px}
 .unit-banner .guide{border:1px solid rgba(255,255,255,.45)!important;border-bottom-width:1px!important;border-radius:10px}
-.node button.gold{background:#D4A017!important}
+.node button.gold{background:#A87E0C!important}
 
 /* lesson */
 .lbar{padding:12px 16px 6px}
@@ -146,3 +146,8 @@ svg.i{stroke-width:2}
 #trans.on{height:calc(100vh - env(safe-area-inset-top));height:calc(100dvh - env(safe-area-inset-top));min-height:0}
 #trans .qwrap{min-height:0;-webkit-overflow-scrolling:touch}
 #trans .lfoot{position:static}
+
+/* lesson screen: fixed height so Check / Continue is always on screen (sticky can't work with overflow-x on html and body) */
+#lesson.on{height:calc(100vh - env(safe-area-inset-top));height:calc(100dvh - env(safe-area-inset-top));min-height:0}
+#lesson .qwrap{min-height:0;-webkit-overflow-scrolling:touch}
+#lesson .lfoot{position:static}

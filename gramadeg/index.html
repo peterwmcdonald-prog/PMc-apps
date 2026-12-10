@@ -19,7 +19,7 @@
   --green:#0B7A57; --green-d:#075C41; --green-bg:#E3F2EC;
   --red:#C9372C; --red-d:#A12A21; --red-bg:#FBEAE8;
   --blue:#0A66C2; --blue-d:#08519B; --blue-bg:#E8F1FB; --blue-line:#A9C8EC;
-  --orange:#C25E00; --orange-d:#9E4D00; --gold:#D4A017; --gold-d:#A87E0C; --purple:#7E57C2;
+  --orange:#B35500; --orange-d:#9E4D00; --gold:#D4A017; --gold-d:#A87E0C; --purple:#7E57C2;
   --dragon:#1C1C1E;
   --fd:'Baloo 2',ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold',system-ui,sans-serif;
   --fb:'Nunito',ui-rounded,'SF Pro Rounded',system-ui,-apple-system,sans-serif;
@@ -321,7 +321,7 @@ svg.i{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.4;stro
 .sm-card p{margin:8px 0 0;font-size:14.5px;line-height:1.35} .sm-card p.dimp{color:var(--dim);font-size:13px}
 .sm-card .gain{color:var(--green-d);font-weight:600}
 .mixbar{display:flex;height:14px;border-radius:99px;overflow:hidden;background:var(--line)}
-.mixbar i{display:block;height:100%} .mn{background:#0B7A57} .mf{background:#C25E00} .mv{background:#0A66C2}
+.mixbar i{display:block;height:100%} .mn{background:#0B7A57} .mf{background:#B35500} .mv{background:#0A66C2}
 .mixkey{display:flex;gap:14px;margin-top:7px;font-size:12.5px;color:var(--dim);flex-wrap:wrap}
 .mixkey b{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:0}
 .mixkey strong{color:var(--ink);margin-left:3px}
@@ -932,7 +932,7 @@ function dailyCard(){
 function renderLearn(){
   const wave=[0,55,80,55,0,-25];
   let h=dailyCard(), foundCurrent=false;
-  if(false) h+=`<button class="mode" style="margin-bottom:18px" onclick="startLesson('place')"><div class="ic" style="background:#C25E00;box-shadow:0 4px 0 #9E4D00">${icon('bolt')}</div><div class="tx"><b>Already know some Welsh? Placement test</b><span>3 hard questions per unit. Units you get fully right are fast-tracked.</span></div></button>`;
+  if(false) h+=`<button class="mode" style="margin-bottom:18px" onclick="startLesson('place')"><div class="ic" style="background:#B35500;box-shadow:0 4px 0 #9E4D00">${icon('bolt')}</div><div class="tx"><b>Already know some Welsh? Placement test</b><span>3 hard questions per unit. Units you get fully right are fast-tracked.</span></div></button>`;
   built().forEach((u,ui)=>{
     const sec=C.sections.findIndex(s=>s.id===u.section)+1;
     const dark=shade(u.colour,.8), p=strength(u);
@@ -1007,7 +1007,7 @@ function openUnit(uid){
     ${(()=>{ const K=model().K, ids=[...new Set(u.questions.flatMap(skillsOf))].filter(id=>K[id]&&skillInfo(id).group==='point'); return ids.length?`<div class="solidwrap" style="margin:4px 0 10px">${ids.map(id=>`<span class="vchip ${K[id].verdict}" title="${esc(VLABEL[K[id].verdict])}">${esc(K[id].info.title)}${K[id].mastery!=null?' '+pct(K[id].mastery):''}</span>`).join('')}</div>`:''; })()}
     ${termBox(u)}<div class="rule">${u.rule}</div>
     <button class="btn" onclick="startLesson('unit','${u.id}')">${icon('play')}Lesson</button>
-    ${s.strength<.75?`<button class="btn" style="background:#C25E00;box-shadow:0 4px 0 #9E4D00" onclick="startLesson('testout','${u.id}')">${icon('bolt')}Test out (${Math.min(8,s.total)} hard questions)</button>`:''}
+    ${s.strength<.75?`<button class="btn" style="background:#B35500;box-shadow:0 4px 0 #9E4D00" onclick="startLesson('testout','${u.id}')">${icon('bolt')}Test out (${Math.min(8,s.total)} hard questions)</button>`:''}
     <button class="btn blue" onclick="startLesson('test','${u.id}')">${icon('trophy')}Unit test (all ${s.total})</button>
     ${s.fix?`<button class="btn red" onclick="startLesson('mistakes','${u.id}')">${icon('target')}Fix ${s.fix} mistake${s.fix>1?'s':''}</button>`:''}
     <button class="btn ghost" onclick="closeSheet()">Close</button>`, u.subtitle||'');
@@ -1032,13 +1032,13 @@ function renderPractice(){
   h+=mode('shuffle','#A560F0','Mixed review','Synoptic: interleaved questions from every unit you have started.',null,"startLesson('mixed')", started.length?'':'Start a unit first');
   h+=mode('bolt','#0B7A57','Quick-fire drills','20 short, fresh questions: mutations, verb forms, prepositions. '+drillQs().filter(q=>!it(q.id).seen).length+' not yet seen.',null,"startLesson('drill')");
   h+=mode('target','#C9372C','Fix mistakes','Only questions you have got wrong, worst first.',fix,"startLesson('mistakes')", fix?'':'No mistakes to fix');
-  h+=mode('layers','#C25E00','Full test','20 questions across all units, seen or not.',null,"startLesson('all')");
+  h+=mode('layers','#B35500','Full test','20 questions across all units, seen or not.',null,"startLesson('all')");
 
   h+=`<div class="sec-h">Weak spots by unit</div><div class="card">`;
   const rows=built().map(u=>({u,s:uStats(u)})).sort((a,b)=>(a.s.acc==null?2:a.s.acc)-(b.s.acc==null?2:b.s.acc));
   rows.forEach(({u,s})=>{
     const pct=s.acc==null?0:Math.round(s.acc*100);
-    const col= s.acc==null?'#D0D0D0' : pct>=85?'#0B7A57': pct>=65?'#C25E00':'#C9372C';
+    const col= s.acc==null?'#D0D0D0' : pct>=85?'#0B7A57': pct>=65?'#B35500':'#C9372C';
     h+=`<div class="weak"><div class="dot" style="background:${u.colour}">${icon(u.icon)}</div><div class="mid"><b>${esc(u.title)}</b><div class="bar"><i style="width:${s.acc==null?0:pct}%;background:${col}"></i></div><div class="num">${s.acc==null?'Not started':pct+'% accuracy · '+(s.right+s.wrong)+' answers'}${s.fix?' · <span style="color:var(--red-d)">'+s.fix+' to fix</span>':''}</div></div>
       <button class="btn sm ${s.fix?'red':'ghost'}" onclick="startLesson('${s.fix?'mistakes':'unit'}','${u.id}')">${s.fix?'Fix':'Drill'}</button></div>`;
   });
@@ -1059,7 +1059,7 @@ const TLABEL={mc:'Multiple choice', tiles:'Build the sentence', type:'Type the w
 const pct = v => v==null?'–':Math.round(v*100)+'%';
 const secs = ms => ms==null?'–':(ms/1000).toFixed(1)+'s';
 function skRow(k){
-  const col = {weak:'#C9372C',shaky:'#C25E00',solid:'#0B7A57',nodata:'#D0D0D0'}[k.verdict];
+  const col = {weak:'#C9372C',shaky:'#B35500',solid:'#0B7A57',nodata:'#D0D0D0'}[k.verdict];
   const bits=[]; if(k.n) bits.push(pct(k.acc)+' right of '+k.n); bits.push(k.seen+'/'+k.total+' questions seen');
   if(k.speed&&k.speed>1.6) bits.push('slow'); if(k.speed&&k.speed<0.7&&k.verdict==='solid') bits.push('quick');
   if(k.trend!=null&&Math.abs(k.trend)>=0.15) bits.push(k.trend>0?'improving ↑':'slipping ↓');
@@ -1105,7 +1105,7 @@ function activitySvg(days){
   const W=340,H=90,n=28,bw=W/n; let mx=1; const ds=[];
   for(let i=n-1;i>=0;i--){ const k=dayKey(Date.now()-i*DAY_MS); const d=days[k]||{n:0,ok:0}; ds.push(d); mx=Math.max(mx,d.n); }
   return `<svg viewBox="0 0 ${W} ${H+16}" style="width:100%;height:auto" role="img" aria-label="Answers per day, last 28 days">`+ds.map((d,i)=>{
-    const h=d.n?Math.max(4,d.n/mx*H):2, a=d.n?d.ok/d.n:0, c=!d.n?'#E5E5E5':a>=.85?'#0B7A57':a>=.65?'#C25E00':'#C9372C';
+    const h=d.n?Math.max(4,d.n/mx*H):2, a=d.n?d.ok/d.n:0, c=!d.n?'#E5E5E5':a>=.85?'#0B7A57':a>=.65?'#B35500':'#C9372C';
     return `<rect x="${i*bw+1.5}" y="${H-h}" width="${bw-3}" height="${h}" rx="2.5" fill="${c}"><title>${d.n} answers${d.n?', '+Math.round(a*100)+'% right':''}</title></rect>`;
   }).join('')+`<text x="0" y="${H+14}" font-size="10" fill="#777">4 weeks ago</text><text x="${W}" y="${H+14}" font-size="10" fill="#777" text-anchor="end">today</text></svg>`;
 }
@@ -1843,7 +1843,7 @@ async function ghSave(manual){
     const put = sha => timed(ghUrl(g),{method:'PUT',headers:ghHead(g.tok),cache:'no-store',body:JSON.stringify(Object.assign({message:msg,content},sha?{sha}:{}))},45000);
     let r=await put(g.sha||await ghSha(g));
     if(r.status===409||r.status===422) r=await put(await ghSha(g));   // someone else saved: fetch the latest and try once more
-    if(r.status===401||r.status===403){ setGh({err:new Date().toISOString(), errKind:'key'}); if(manual) toast('GitHub refused the key – it may have expired'); return false; }
+    if(r.status===401||(r.status===403 && r.headers.get('x-ratelimit-remaining')!=='0')){ setGh({err:new Date().toISOString(), errKind:'key'}); if(manual) toast('GitHub refused the key – it may have expired'); return false; }
     if(!r.ok) throw r.status;
     const j=await r.json();
     setGh({sha:(j.content&&j.content.sha)||null, last:new Date().toISOString(), lastDay:today(), err:null, errKind:null});
@@ -1928,7 +1928,7 @@ function bkLine(){
   const last=[g.tok?g.last:null, d.url?d.last:null].filter(Boolean).sort().pop();
   if(!last) return `<button class="bk-line late" onclick="openSettings()">${icon('cloud')}Not backed up yet</button>`;
   const dt=new Date(last), days=(Date.now()-dt.getTime())/864e5;
-  const when = today()===last.slice(0,10) && dt.toDateString()===new Date().toDateString() ? 'today, '+dt.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}) : fmtWhen(last);
+  const when = dt.toDateString()===new Date().toDateString() ? 'today, '+dt.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}) : fmtWhen(last);
   return `<button class="bk-line${days>2?' late':''}" onclick="openSettings()">${icon(days>2?'cloud':'check')}Backed up ${esc(when)}${g.tok?'':' (Drive)'}</button>`;
 }
 function renderBk(){ const el=document.querySelector('#tab-today .bk-line'); if(el) el.outerHTML=bkLine(); }
@@ -2000,7 +2000,7 @@ function resetAll(){ if(confirm('Delete all progress? This cannot be undone.')){
 /* ================= Explain a screenshot ================= */
 // Tap camera → pick screenshot → explanation. Calls the Claude API straight from the phone with the
 // owner's own key. The key lives only in this phone's storage (not in progress backups).
-const AIKEY='gramadeg-ai', BUILD='10 Dec v4';
+const AIKEY='gramadeg-ai', BUILD='10 Dec v5';
 const aiKey = () => { try{ return localStorage.getItem(AIKEY)||''; }catch(e){ return ''; } };
 let SHOT=null; // {url, b64, idx}
 function shotStart(){ if(!aiKey()) return aiSetup(); $('shotFile').click(); }
