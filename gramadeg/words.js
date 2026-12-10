@@ -31,7 +31,7 @@ const dNice = n => new Date(n * DAY).toLocaleDateString('en-GB', {day:'numeric',
 
 /* ---------------- state ---------------- */
 let V = null, W = wLoad(), WR = null, WQ = '';
-function wBlank(){ return {v:1, c:{}, ed:{}, add:[], log:[], day:{}, secs:{}, cfg:Object.assign({}, WDEF), extra:{}, anki:null, nextA:1}; }
+function wBlank(){ return {v:1, c:{}, ed:{}, add:[], log:[], day:{}, secs:{}, cfg:Object.assign({}, WDEF), extra:{}, anki:null, nextA:1, pri:[]}; }
 function wClean(d){
   const b = wBlank(); if(!d || typeof d !== 'object' || Array.isArray(d)) return b;
   const obj = x => x && typeof x === 'object' && !Array.isArray(x);
@@ -46,6 +46,7 @@ function wClean(d){
   if(obj(d.cfg)) b.cfg = Object.assign({}, WDEF, d.cfg);
   if(obj(d.extra)) b.extra = d.extra;
   b.anki = d.anki || null; b.ankiAt = d.ankiAt || null; b.nextA = Math.max(1, d.nextA|0);
+  if(Array.isArray(d.pri)) b.pri = d.pri.filter(x => typeof x === 'string');
   return b;
 }
 function wLoad(){ try{ return wClean(JSON.parse(localStorage.getItem(WKEY))); }catch(e){ return wBlank(); } }
@@ -61,9 +62,10 @@ function rebuildWords(){
   const base = (V && V.cards) || [];
   WORDS = base.concat(W.add).map(b => { const e = W.ed[b.id]; const w = Object.assign({}, b, e || {}); w._edited = !!e; w._added = b.id[0] === 'A'; return w; });
   BYID = {}; WORDS.forEach(w => BYID[w.id] = w);
-  const all = WORDS.filter(w => w.status !== 'Dropped'), live = all.filter(w => w._added).concat(all.filter(w => !w._added));
-  // New-card order is the list order (words added on the phone first); all English→Welsh cards come
-  // before any Welsh→English card, as in Anki.
+  const all = WORDS.filter(w => w.status !== 'Dropped'), pri = new Set(W.pri || []);
+  const first = w => w._added || pri.has(w.id), live = all.filter(first).concat(all.filter(w => !first(w)));
+  // New-card order is the list order, with words added on the phone and words marked 'learn next' first.
+  // All English→Welsh cards come before any Welsh→English card, as in Anki.
   KEYS = live.map(w => w.id + ':f').concat(W.cfg.rev ? live.filter(w => w.rev).map(w => w.id + ':r') : []);
   KSET = new Set(KEYS);
 }
@@ -233,7 +235,7 @@ function wFinish(){
     <p>${WR.done} card${WR.done === 1 ? '' : 's'} · ${WR.nNew} new · ${mins} min · ${pct}% not forgotten</p>
     ${later.length ? `<p class="w-dim">${later.length} learning card${later.length > 1 ? 's' : ''} come back at ${new Date(later[0]).toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'})}. Open Words again then.</p>` : `<p class="w-dim">Nothing else due today.</p>`}
     ${tot ? `<button class="btn ghost" onclick="logToStreaks(${tot})">${icon('flame')}Log ${tot} min Welsh in Streaks</button>` : ''}
-    <button class="btn" onclick="wLeave()">Continue</button></div>`;
+    <button class="btn" onclick="wLeave()">Done</button></div>`;
   $('wfoot').innerHTML = ''; $('wcounts').innerHTML = ''; WR.cur = null;
 }
 function wLeave(){
@@ -298,36 +300,106 @@ function forecastSvg(fc){
   const mx = Math.max(10, ...fc), W_ = 320, H = 92, bw = W_ / fc.length;
   return `<svg class="w-fc" viewBox="0 0 ${W_} ${H + 18}">${fc.map((v, i) => { const h = Math.round(v / mx * H); return `<rect x="${i * bw + 3}" y="${H - h}" width="${bw - 6}" height="${Math.max(h, 1)}" rx="3" fill="${i ? '#84D8FF' : '#1CB0F6'}"/>${v ? `<text x="${i * bw + bw / 2}" y="${H - h - 3}" text-anchor="middle">${v}</text>` : ''}<text x="${i * bw + bw / 2}" y="${H + 14}" text-anchor="middle" class="w-ax${i ? '' : ' w-ax0'}">${new Date((dnum() + i) * DAY).toLocaleDateString('en-GB', {weekday:'narrow', timeZone:'UTC'})}</text>`; }).join('')}</svg>`;
 }
+function wTodayNums(){
+  const q = counts(), t = dnum(), rec = W.day[t] || {n:0, r:0}, later = laterLearning();
+  const n = q.fresh.length, lNow = q.learn.length, l = lNow + q.later.length, r = q.rev.length;
+  let answered = 0; for(let i = W.log.length - 1; i >= 0 && dnum(W.log[i][0]) === t; i--) answered++;
+  const est = Math.max(1, Math.round((n * 25 + l * 10 + r * 9) / 60));
+  return {n, l, lNow, r, any: n + lNow + r, later, answered, est, frac: answered + n + l + r ? answered / (answered + n * 2 + l + r) : 1};
+}
+// Today hub card
+function wordsToday(){
+  if(!V) return `<div class="hub-card w"><div class="hc-top"><div class="hc-ic">${icon('cards')}</div><div><h3>Words</h3><p>Loading…</p></div></div></div>`;
+  const x = wTodayNums(), mins = Math.round(wSecs(today()) / 60);
+  const line = x.any ? [x.r ? x.r + ' to review' : '', x.l ? x.l + ' learning' : '', x.n ? x.n + ' new' : ''].filter(Boolean).join(' · ') + ` · ~${x.est} min`
+    : x.later.length ? `Done for now · ${x.later.length} back at ${new Date(x.later[0]).toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'})}` : `Done for today${mins ? ` · ${mins} min` : ''}`;
+  return `<div class="hub-card w"><div class="hc-top"><div class="hc-ring">${ring(x.any ? x.frac : 1, '#1CB0F6', 54, 6)}<b>${x.any ? x.r + x.n + x.lNow : icon('check')}</b></div>
+    <div><h3>Words</h3><p>${line}</p></div></div>
+    ${x.any ? `<button class="btn blue" onclick="wStart()">${icon('play')}${x.answered ? 'Continue words' : 'Start words'}</button>` : `<button class="btn ghost" onclick="wMore()">${icon('plus')}Learn 10 more words</button>`}</div>`;
+}
 function renderWords(){
   const el = $('tab-words'); if(!el) return;
   if(!V){ el.innerHTML = '<p style="text-align:center;color:var(--dim);margin-top:40px">Loading words…</p>'; return; }
   if(WQ) return renderWordSearch(el);
-  const q = counts(), st = wStats(), pl = paceLine(st), later = laterLearning(), t = today();
-  const n = q.fresh.length, l = q.learn.length + q.later.length, r = q.rev.length, any = n + q.learn.length + r;
-  const mins = Math.round(wSecs(t) / 60), pctS = st.liveF ? st.started / st.liveF * 100 : 0, pctM = st.liveF ? st.mature / st.liveF * 100 : 0;
+  const x = wTodayNums(), st = wStats(), later = x.later, mins = Math.round(wSecs(today()) / 60);
+  const check = WORDS.filter(w => w.status === 'CHECK');
   el.innerHTML = `
   <div class="daily w-hero">
-    <div class="w-hcounts"><div><b class="wn">${n}</b><small>new</small></div><div><b class="wl">${l}</b><small>learning</small></div><div><b class="wr">${r}</b><small>to review</small></div></div>
-    <p>${any ? `About ${Math.max(1, Math.round((n * 25 + l * 10 + r * 9) / 60))} min.` : (later.length ? `Done for now. ${later.length} learning card${later.length > 1 ? 's' : ''} back at ${new Date(later[0]).toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'})}.` : 'All done for today.')}${mins ? ` ${mins} min of words today.` : ''}</p>
-    ${any ? `<button class="btn" onclick="wStart()">${icon('play')}Start</button>` : `<button class="btn" onclick="wMore()">${icon('plus')}Learn 10 more new words today</button>`}
+    <div class="w-hcounts"><div><b class="wn">${x.n}</b><small>new</small></div><div><b class="wl">${x.l}</b><small>learning</small></div><div><b class="wr">${x.r}</b><small>to review</small></div></div>
+    <p>${x.any ? `About ${x.est} min.` : (later.length ? `Done for now. ${later.length} learning card${later.length > 1 ? 's' : ''} back at ${new Date(later[0]).toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'})}.` : 'All done for today.')}${mins ? ` ${mins} min of words today.` : ''}</p>
+    ${x.any ? `<button class="btn" onclick="wStart()">${icon('play')}Start</button>` : `<button class="btn" onclick="wMore()">${icon('plus')}Learn 10 more new words today</button>`}
   </div>
   <div class="w-search"><input id="wq" type="search" placeholder="Find a word (English or Welsh)" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="WQ=this.value;renderWords()" value="">
     <button class="btn sm blue" onclick="wEdit(null)" aria-label="Add a word">${icon('plus')}Add</button></div>
-  <div class="card w-prog">
-    <h3>Progress</h3>
-    <div class="w-bar"><s style="width:${pctM}%"></s><i style="width:${pctS}%"></i></div>
-    <div class="w-legend"><span><u class="m"></u>${st.mature} known well</span><span><u class="y"></u>${st.young} learning</span><span><u></u>${st.newF} not started</span></div>
-    <p>${pl.html}</p>
-    ${pl.need && !pl.ok ? `<button class="btn sm blue" onclick="wSetCfg({newDay:${pl.need}})">Set ${pl.need} new a day</button>` : ''}
-  </div>
-  <div class="card"><h3>Reviews coming up</h3>${forecastSvg(st.fc)}
-    <p class="w-dim">${st.ret == null ? 'Remembered: no reviews in the last 30 days yet.' : `Remembered ${Math.round(st.ret * 100)}% of ${st.rv} reviews in the last 30 days (target ${Math.round(W.cfg.ret * 100)}%).`}</p>
-    <div class="w-week">${st.wk.map(x => `<div><i><u style="height:${Math.min(100, x.m / 15 * 100)}%"></u></i>${new Date(x.d + 'T12:00').toLocaleDateString('en-GB', {weekday:'narrow'})}<br>${x.m}m</div>`).join('')}</div>
-  </div>
+  ${check.length ? `<div class="card"><h3>To check (${check.length})</h3><p class="w-dim">Drafted from your snaps. Open one to fix it, or tick it off on the card.</p><div class="w-list">${check.slice(0, 12).map(w => `<button onclick="wEdit('${w.id}')"><span><b>${esc(w.cy)}</b> ${esc(w.en)}</span>${wStateLabel(w.id + ':f')}</button>`).join('')}</div></div>` : ''}
+  <button class="card w-mini" onclick="TAB='progress';PSUB='words';go('progress')">
+    <div class="w-bar"><s style="width:${st.liveF ? st.mature / st.liveF * 100 : 0}%"></s><i style="width:${st.liveF ? st.started / st.liveF * 100 : 0}%"></i></div>
+    <span><b>${st.started.toLocaleString()}</b> of ${st.liveF.toLocaleString()} words started · ${st.mature.toLocaleString()} known well</span><em>Path to 2,000 ${icon('chev')}</em></button>
   <button class="btn ghost" onclick="wSettings()">${icon('gear')}Words settings</button>
-  <p class="w-dim" style="text-align:center;margin-top:14px">${WORDS.length} words · ${KEYS.length} cards${W.anki ? ` · Anki history imported ${esc(fmtWhen(W.ankiAt))}` : ' · Anki history not imported yet'}</p>`;
+  <p class="w-dim" style="text-align:center;margin-top:14px">${WORDS.length.toLocaleString()} words · ${KEYS.length.toLocaleString()} cards${W.anki ? ` · Anki history imported ${esc(fmtWhen(W.ankiAt))}` : ' · Anki history not imported yet'}</p>`;
 }
-function wMore(){ const t = dnum(); W.extra[t] = (W.extra[t] || 0) + 10; wSave(); renderWords(); wStart(); }
+/* ---------------- Progress → Words: the path to 1,000 / 1,500 / 2,000 ---------------- */
+const MILESTONES = [1000, 1500, 2000];
+function wHistory(){
+  // Day by day: words started (first answer on the English→Welsh card) and words known well (interval 21+ days).
+  const started = new Set(), ivl = {}, out = []; let mature = 0, day = null;
+  const push = () => { if(day != null) out.push({d: day, s: started.size, m: mature}); };
+  W.log.forEach(e => { const k = e[1]; if(!k || !k.endsWith(':f')) return; const d = dnum(e[0]);
+    if(d !== day){ push(); day = d; }
+    started.add(k); const was = (ivl[k] || 0) >= 21, now = (e[5] || 0) >= 21; ivl[k] = e[5] || 0; mature += (now ? 1 : 0) - (was ? 1 : 0); });
+  push(); return out;
+}
+function wordsAtExam(date){
+  if(!V) return null; const st = wStats(), t = dnum(), ex = isoD(date), days = Math.max(0, ex - t);
+  const at = Math.min(2000, st.started + W.cfg.newDay * days), r10 = Math.round(at / 10) * 10;
+  return {now: st.started, goal: 2000, line: `At ${W.cfg.newDay} new a day you'll have started about <b>${r10.toLocaleString()}</b> words by the exam${at > st.liveF ? ` (your list has ${st.liveF.toLocaleString()} so far)` : ''}.`};
+}
+function pathwaySvg(st){
+  const t = dnum(), hist = wHistory(), nd = Math.max(1, W.cfg.newDay);
+  const ex = C && C.goal && C.goal.date ? isoD(C.goal.date) : null;
+  const t0 = hist.length ? Math.min(hist[0].d, t) : t - 14;
+  const reach = m => t + Math.max(0, Math.ceil((m - st.started) / nd));
+  const t1 = Math.min(t + 900, Math.max(reach(2000) + 10, ex ? ex + 21 : 0, t + 30));
+  const Wd = 340, H = 230, L = 40, R = 12, T = 14, B = 26, X = d => L + (d - t0) / (t1 - t0) * (Wd - L - R), Y = v => T + (1 - v / 2000) * (H - T - B);
+  const fmt = d => { const x = new Date(d * DAY); return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][x.getUTCMonth()] + " '" + String(x.getUTCFullYear()).slice(2); };
+  let g = '';
+  [0, 500, 1000, 1500, 2000].forEach(v => { g += `<line x1="${L}" x2="${Wd - R}" y1="${Y(v)}" y2="${Y(v)}" class="${MILESTONES.includes(v) ? 'pw-ms' : 'pw-grid'}"/><text x="${L - 5}" y="${Y(v) + 4}" text-anchor="end" class="pw-ax${MILESTONES.includes(v) ? ' b' : ''}">${v ? v.toLocaleString() : 0}</text>`; });
+  // month ticks
+  for(let d = t0; d <= t1; d++){ const dt = new Date(d * DAY); if(dt.getUTCDate() === 1 && (dt.getUTCMonth() % 2 === 0)) g += `<text x="${X(d)}" y="${H - 8}" text-anchor="middle" class="pw-ax">${fmt(d)}</text><line x1="${X(d)}" x2="${X(d)}" y1="${H - B}" y2="${H - B + 4}" class="pw-grid"/>`; }
+  // list end
+  if(st.liveF < 2000) g += `<rect x="${L}" y="${Y(2000)}" width="${Wd - R - L}" height="${Y(st.liveF) - Y(2000)}" class="pw-gap"/><text x="${Wd - R - 4}" y="${Y(st.liveF) - 5}" text-anchor="end" class="pw-ax">beyond your list: words not added yet</text>`;
+  if(ex && ex <= t1) g += `<line x1="${X(ex)}" x2="${X(ex)}" y1="${T}" y2="${H - B}" class="pw-exam"/><text x="${X(ex) - 4}" y="${T + 10}" text-anchor="end" class="pw-ax b">Exam</text>`;
+  // history
+  const pts = hist.concat([{d: t, s: st.started, m: st.mature}]);
+  const line = k => pts.map((p, i) => `${i ? 'L' : 'M'}${X(p.d).toFixed(1)},${Y(p[k]).toFixed(1)}`).join('');
+  if(pts.length > 1){ g += `<path d="${line('s')}" class="pw-s"/><path d="${line('m')}" class="pw-m"/>`; }
+  // projection at the current pace
+  const end = reach(2000);
+  g += `<path d="M${X(t)},${Y(st.started)}L${X(Math.min(end, t1))},${Y(Math.min(2000, st.started + (Math.min(end, t1) - t) * nd))}" class="pw-proj"/>`;
+  MILESTONES.forEach(m => { if(st.started >= m) return; const d = reach(m); if(d > t1) return;
+    g += `<circle cx="${X(d)}" cy="${Y(m)}" r="4.5" class="pw-dot${m > st.liveF ? ' off' : ''}"/>`; });
+  g += `<circle cx="${X(t)}" cy="${Y(st.started)}" r="5" class="pw-now"/>`;
+  return `<svg class="pw" viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Words started over time, with the path to 1,000, 1,500 and 2,000">${g}</svg>`;
+}
+function renderWordsProgress(el){
+  if(!el) return; if(!V){ el.innerHTML = '<p style="text-align:center;color:var(--dim);margin-top:40px">Loading words…</p>'; return; }
+  const st = wStats(), pl = paceLine(st), t = dnum(), nd = Math.max(1, W.cfg.newDay);
+  const ex = C && C.goal && C.goal.date ? isoD(C.goal.date) : null;
+  const rows = MILESTONES.map(m => { const done = st.started >= m, d = t + Math.max(0, Math.ceil((m - st.started) / nd));
+    return `<div class="ms-row${done ? ' done' : ''}"><div class="ms-n">${m.toLocaleString()}</div><div class="ms-bar"><s style="width:${Math.min(100, st.mature / m * 100)}%"></s><i style="width:${Math.min(100, st.started / m * 100)}%"></i></div>
+      <div class="ms-d">${done ? 'Reached' : dNice(d)}${!done && ex ? `<small class="${d <= ex ? 'ok' : 'late'}">${d <= ex ? 'before the exam' : 'after the exam'}</small>` : ''}${!done && m > st.liveF ? '<small>needs new words added</small>' : ''}</div></div>`; }).join('');
+  el.innerHTML = `
+  <div class="card"><h3>Path to 2,000 words</h3>${pathwaySvg(st)}
+    <div class="w-legend"><span><u class="s"></u>started</span><span><u class="m"></u>known well (21+ days)</span><span><u class="p"></u>at ${nd} new a day</span></div></div>
+  <div class="card"><h3>Milestones</h3>${rows}<p class="w-dim">Dates are when the last word of each milestone gets started at ${nd} new a day. Pale bar: started · dark bar: known well.</p>
+    <p>${pl.html}</p>${pl.need && !pl.ok ? `<button class="btn sm blue" onclick="wSetCfg({newDay:${pl.need}});renderTab()">Set ${pl.need} new a day</button>` : ''}</div>
+  <div class="card sumgrid"><div><b>${st.mature.toLocaleString()}</b><span>Known well</span></div><div><b>${st.young.toLocaleString()}</b><span>Learning</span></div>
+    <div><b>${st.newF.toLocaleString()}</b><span>Not started</span></div><div><b>${st.ret == null ? '–' : Math.round(st.ret * 100) + '%'}</b><span>Remembered (30 days)</span></div></div>
+  <div class="card"><h3>Reviews coming up</h3>${forecastSvg(st.fc)}
+    <div class="w-week">${st.wk.map(x => `<div><i><u style="height:${Math.min(100, x.m / 15 * 100)}%"></u></i>${new Date(x.d + 'T12:00').toLocaleDateString('en-GB', {weekday:'narrow'})}<br>${x.m}m</div>`).join('')}</div>
+    <p class="w-dim">Bars: minutes on words each day this week.</p></div>`;
+}
+function wMore(){ const t = dnum(); W.extra[t] = (W.extra[t] || 0) + 10; wSave(); renderTab(); wStart(); }
 function wStateLabel(k){
   const c = cs(k), t = dnum();
   if(c.sus) return '<span class="w-st">paused</span>';
@@ -394,15 +466,49 @@ function wSaveEdit(id){
     W.front = (W.front || []).concat(nid);
     wSave(); rebuildWords(); toast('Added');
   }
-  closeSheet(); if(WR && WR.cur) wDraw(); else renderWords();
+  closeSheet(); if(WR && WR.cur) wDraw(); else renderTab();
 }
-function wRevert(id){ if(!confirm('Go back to the original version of this word?')) return; if(id[0] !== 'A'){ delete W.ed[id]; wSave(); rebuildWords(); } closeSheet(); if(WR && WR.cur) wDraw(); else renderWords(); }
-function wForget(id){ if(!confirm('Reset this word to new? Its review history is kept in the log.')) return; delete W.c[id + ':f']; delete W.c[id + ':r']; wSave(); closeSheet(); renderWords(); toast('Word reset to new'); }
-function wDrop(id){ const w = wordOf(id); wSetEdit(id, {status: w.status === 'Dropped' ? 'Draft' : 'Dropped'}); closeSheet(); if(WR && WR.cur && WR.cur.slice(0, 5) === id){ if(!wPick()) return wFinish(); } if(WR && WR.cur) wDraw(); else renderWords(); toast(w.status === 'Dropped' ? 'Back in reviews' : 'Removed from reviews'); }
+function wRevert(id){ if(!confirm('Go back to the original version of this word?')) return; if(id[0] !== 'A'){ delete W.ed[id]; wSave(); rebuildWords(); } closeSheet(); if(WR && WR.cur) wDraw(); else renderTab(); }
+function wForget(id){ if(!confirm('Reset this word to new? Its review history is kept in the log.')) return; delete W.c[id + ':f']; delete W.c[id + ':r']; wSave(); closeSheet(); renderTab(); toast('Word reset to new'); }
+function wDrop(id){ const w = wordOf(id); wSetEdit(id, {status: w.status === 'Dropped' ? 'Draft' : 'Dropped'}); closeSheet(); if(WR && WR.cur && WR.cur.slice(0, 5) === id){ if(!wPick()) return wFinish(); } if(WR && WR.cur) wDraw(); else renderTab(); toast(w.status === 'Dropped' ? 'Back in reviews' : 'Removed from reviews'); }
 function wEditCur(){ if(WR && WR.cur) wEdit(WR.cur.slice(0, 5)); }
 
+/* ---------------- Snap: words found in a photo ---------------- */
+function findWord(cy){
+  const n = norm(cy); if(!n) return null;
+  return WORDS.find(w => w.status !== 'Dropped' && [w.cy, w.n, w.s].filter(Boolean).flatMap(x => String(x).split('/')).some(x => norm(x) === n)) || null;
+}
+function snapWordsHtml(i){
+  const e = S.explains[i], r = e.r, added = e.added || {}, nc = {}; (r.new_cards || []).forEach(c => nc[norm(c.cy)] = c);
+  const seen = new Set(), rows = [];
+  (r.words || []).forEach(w => { const k = norm(w.cy); if(!k || seen.has(k)) return; seen.add(k);
+    const mine = (added[k] && wordOf(added[k])) || findWord(w.cy), card = nc[k];
+    let right;
+    if(mine){ const c = cs(mine.id + ':f'), pri = (W.pri || []).includes(mine.id);
+      right = c.st === 0 && !mine._added ? (pri ? '<span class="w-st n">learning next</span>' : `<button class="w-st n" onclick="wSnapNext(${i},'${mine.id}')">learn next</button>`) : wStateLabel(mine.id + ':f'); }
+    else if(card) right = `<label class="snap-tick"><input type="checkbox" data-k="${esc(k)}" checked> new</label>`;
+    else right = '<span class="w-st">not in your list</span>';
+    rows.push(`<div class="snap-w${!mine && card ? ' new' : ''}"><div><b>${esc(w.seen || w.cy)}</b>${w.seen && norm(w.seen) !== k ? ` <i>→ ${esc(w.cy)}</i>` : ''} · ${esc(w.en)}${w.note ? `<small>${esc(w.note)}</small>` : ''}</div>${right}</div>`); });
+  const nNew = (r.words || []).filter(w => !findWord(w.cy) && !added[norm(w.cy)] && nc[norm(w.cy)]).length;
+  return `<div class="xbox"><h4>Words</h4>${rows.join('')}
+    ${nNew ? `<button class="btn blue" onclick="wSnapAdd(${i})">${icon('plus')}Add ticked new words</button><p class="w-dim">They go to the front of your new words, marked "check" so you can fix anything as they come up.</p>` : ''}</div>`;
+}
+function wSnapAdd(i){
+  const e = S.explains[i], r = e.r; e.added = e.added || {};
+  const ticked = new Set([...document.querySelectorAll('.snap-tick input:checked')].map(x => x.dataset.k));
+  let n = 0;
+  (r.new_cards || []).forEach(c => { const k = norm(c.cy); if(!ticked.has(k) || e.added[k] || findWord(c.cy)) return;
+    const id = 'A' + String(W.nextA++).padStart(4, '0'), type = TYPE_LABEL[c.type] ? c.type : 'noun';
+    W.add.push({id, en: c.en || '', sense: c.sense || '', cy: c.cy, type, pos: /^to /i.test(c.en || '') ? 'verb' : TYPE_LABEL[type], g: c.g || '', pl: c.pl || '', n: c.n || '', s: c.s || '',
+      exCy: c.exCy || '', exEn: c.exEn || '', notes: c.notes || '', hk: c.hook ? (c.hk || 'sound') : '', hook: c.hook || '', rev: true, status: 'CHECK', tags: 'snap'});
+    e.added[k] = id; n++; });
+  if(!n){ toast('Tick at least one new word'); return; }
+  save(); wSave(); rebuildWords(); wBadge(); toast(`${n} word${n > 1 ? 's' : ''} added`); openExplain(i);
+}
+function wSnapNext(i, id){ W.pri = (W.pri || []).filter(x => x !== id).concat(id); wSave(); rebuildWords(); wBadge(); toast('Comes up in your next new words'); openExplain(i); }
+
 /* ---------------- settings ---------------- */
-function wSetCfg(ch){ Object.assign(W.cfg, ch); wSave(); rebuildWords(); if(document.querySelector('#home.on')) renderWords(); if(settingsWOpen()) wSettings(); }
+function wSetCfg(ch){ Object.assign(W.cfg, ch); wSave(); rebuildWords(); wBadge(); if(document.querySelector('#home.on')) renderTab(); if(settingsWOpen()) wSettings(); }
 const settingsWOpen = () => $('overlay').classList.contains('on') && !!$('sheet').querySelector('[data-wsettings]');
 function wSettings(){
   const c = W.cfg, num = (f, lo, hi, stp) => `<div class="w-step"><button onclick="wSetCfg({${f}:Math.max(${lo},W.cfg.${f}-${stp})})">−</button><b>${c[f]}</b><button onclick="wSetCfg({${f}:Math.min(${hi},W.cfg.${f}+${stp})})">+</button></div>`;
@@ -418,7 +524,7 @@ function wSettings(){
   <div class="setrow"><b>Reset word progress</b><button class="btn red" onclick="wResetAll()">Reset all word progress</button></div>
   <button class="btn ghost" onclick="closeSheet()">Back</button>`, 'Saved on this phone and in your Drive backup.');
 }
-function wResetAll(){ if(confirm('Delete all word progress on this phone? Edits and added words are kept.')){ W.c = {}; W.log = []; W.day = {}; W.secs = {}; W.extra = {}; W.anki = null; wSave(); closeSheet(); renderWords(); } }
+function wResetAll(){ if(confirm('Delete all word progress on this phone? Edits and added words are kept.')){ W.c = {}; W.log = []; W.day = {}; W.secs = {}; W.extra = {}; W.anki = null; wSave(); closeSheet(); renderTab(); } }
 async function wExportTsv(){
   const cols = [['ID','id'],['English','en'],['Sense','sense'],['Welsh','cy'],['Type','type'],['Gender','g'],['Plural','pl'],['North','n'],['South','s'],['Example_CY','exCy'],['Example_EN','exEn'],['Notes','notes'],['Also_means','also'],['Topic','topic'],['Reverse','rev'],['Status','status'],['Tags','tags'],['Hook_kind','hk'],['Hook','hook']];
   const cell = v => String(v === true ? 'Y' : v === false || v == null ? '' : v).replace(/[\t\r\n]+/g, ' ');
@@ -451,7 +557,7 @@ function wLoadVocab(){
   timed('vocab.json', {cache:'no-cache'}).then(r => { if(!r.ok) throw 0; return r.json(); }).then(d => {
     if(!d || !Array.isArray(d.cards)) throw 0; V = d; rebuildWords();
     return timed('anki-history.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).then(wApplyAnki).catch(() => {});
-  }).then(() => { rebuildWords(); wBadge(); if(TAB === 'words') renderWords(); })
+  }).then(() => { rebuildWords(); wBadge(); if(document.querySelector('#home.on') && ['today', 'words', 'progress'].includes(TAB)) renderTab(); })
     .catch(() => { const el = $('tab-words'); if(el && TAB === 'words') el.innerHTML = '<p style="text-align:center;margin-top:40px">Could not load the words.</p><button class="btn" onclick="wLoadVocab()">Try again</button>'; });
 }
 function wBadge(){ try{ const b = document.querySelector('#nav button[data-tab="words"]'); if(!b || !V) return; const q = counts(), n = q.fresh.length + q.learn.length + q.rev.length; b.dataset.badge = n ? (n > 99 ? '99+' : n) : ''; }catch(e){} }
@@ -465,5 +571,5 @@ document.addEventListener('keydown', e => { if(!WR || !document.getElementById('
   else if(WR.flipped && '1234'.includes(e.key)) wAnswer(+e.key);
   else if(e.key === 'z' && (e.metaKey || e.ctrlKey)) wUndo(); });
 // Roll the day over at 4am if the app is left open overnight.
-setInterval(() => { if(!WR && TAB === 'words' && document.querySelector('#home.on') && !$('overlay').classList.contains('on') && !WQ) renderWords(); wBadge(); }, 5 * 60e3);
+setInterval(() => { if(!WR && ['today', 'words'].includes(TAB) && document.querySelector('#home.on') && !$('overlay').classList.contains('on') && !WQ) renderTab(); wBadge(); }, 5 * 60e3);
 wLoadVocab();

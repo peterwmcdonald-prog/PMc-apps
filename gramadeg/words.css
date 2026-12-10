@@ -111,3 +111,86 @@
 .w-seg{display:flex;gap:8px} .w-seg button{flex:1;border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px;font-weight:900;color:var(--ink2)}
 .w-seg button.on{border-color:var(--blue-line);background:var(--blue-bg);color:var(--blue-d)}
 .w-date{font-size:17px;padding:10px 12px}
+
+/* ===== Cymraeg hub (Dec 2026): Today, switches, pathway, Snap words, declutter ===== */
+/* declutter: no XP, streak flame, daily ring in the top bar, dragon or combo */
+#streakPill,#xpPill,#goalRing,#combo,.plus{display:none!important}
+.brand{gap:0}.brand #brandMascot{display:none}
+.hero .say::before,.sb::before{display:none}
+.hero .say,.sb{flex:1}
+.path .deco{display:none}
+.speaker{margin-bottom:14px}
+.spin{width:34px;height:34px;margin:0 auto 10px;border-radius:50%;border:4px solid var(--blue-bg);border-top-color:var(--blue);animation:wspin .8s linear infinite}
+@keyframes wspin{to{transform:rotate(360deg)}}
+
+/* switch at the top of Grammar and Progress */
+.seg{display:flex;gap:4px;background:var(--soft);border:2px solid var(--line);border-radius:14px;padding:3px;margin-bottom:14px}
+.seg button{flex:1;border:0;background:none;border-radius:10px;padding:8px 4px;font-weight:900;font-size:14px;color:var(--dim)}
+.seg button.on{background:#fff;color:var(--blue-d);box-shadow:0 1px 0 var(--line),0 0 0 2px var(--blue-line)}
+
+/* Today */
+.today-h{margin:2px 2px 12px}
+.today-h h2{margin:0;font-family:var(--fd);font-weight:800;font-size:22px;color:var(--ink)}
+.today-h span{font-size:13.5px;color:var(--dim)}
+.hub-card{border:2px solid var(--line);border-radius:20px;padding:14px;margin-bottom:12px;background:#fff}
+.hub-card.w{border-color:var(--blue-line);background:#F4FBFF}
+.hub-card.g{border-color:#9BE3B4;background:#F3FCF6}
+.hc-top{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+.hc-top h3{margin:0;font-family:var(--fd);font-weight:800;font-size:20px;line-height:1.1}
+.hc-top p{margin:3px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.35}
+.hc-ring,.hc-ic{position:relative;width:54px;height:54px;flex:none;display:grid;place-items:center}
+.hc-ring svg.ring{width:54px;height:54px;display:block;position:absolute;inset:0}
+.hc-ring b{position:relative;font-family:var(--fd);font-weight:800;font-size:17px;color:var(--ink2);line-height:1}
+.hc-ring b small{font-size:11px;color:var(--dim)} .hc-ring b svg.i{width:24px;height:24px;color:var(--green)}
+.hub-card.w .hc-ring b svg.i{color:var(--blue)}
+.hub-card .btn{margin:0}
+.snapmode{margin:12px 0 4px}
+.card.exam .gh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.card.exam .gh span{font-size:13px;color:var(--orange-d);font-weight:900}
+.exrow{display:grid;grid-template-columns:64px 1fr auto;gap:8px;align-items:center;font-size:13px;margin:6px 0;color:var(--ink2)}
+.exrow em{font-style:normal;color:var(--dim);font-size:12.5px}
+.exrow .bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.exrow .bar i{display:block;height:100%;background:var(--green);border-radius:99px}
+.exrow .bar.w i{background:var(--blue)}
+.card.exam small{display:block;font-size:12.5px;color:var(--dim);line-height:1.4;margin-top:6px}
+.card.exam small b{color:var(--ink2)}
+
+/* Words tab: compact progress link */
+.card.w-mini{display:block;width:100%;text-align:left;font:inherit;color:var(--ink2);font-size:13.5px}
+.card.w-mini .w-bar{margin:0 0 8px}
+.card.w-mini em{display:flex;align-items:center;gap:2px;font-style:normal;color:var(--blue-d);font-weight:900;margin-top:6px}
+.card.w-mini em svg.i{width:16px;height:16px}
+
+/* Progress → Words */
+.pw{width:100%;height:auto;display:block;margin:4px 0 6px}
+.pw text{font-family:var(--fb);font-size:10px;font-weight:800}
+.pw .pw-ax{fill:var(--dimmer)} .pw .pw-ax.b{fill:var(--ink2)}
+.pw .pw-grid{stroke:var(--line);stroke-width:1}
+.pw .pw-ms{stroke:#C9CED6;stroke-width:1.2;stroke-dasharray:3 3}
+.pw .pw-exam{stroke:var(--orange);stroke-width:2}
+.pw .pw-gap{fill:#F2F3F5}
+.pw .pw-s{fill:none;stroke:var(--blue);stroke-width:3;stroke-linejoin:round}
+.pw .pw-m{fill:none;stroke:var(--green);stroke-width:3;stroke-linejoin:round}
+.pw .pw-proj{fill:none;stroke:var(--blue);stroke-width:2.5;stroke-dasharray:6 5;opacity:.7}
+.pw .pw-dot{fill:#fff;stroke:var(--blue);stroke-width:2.5} .pw .pw-dot.off{stroke:var(--dimmer)}
+.pw .pw-now{fill:var(--blue);stroke:#fff;stroke-width:2}
+.w-legend u.s{background:var(--blue)} .w-legend u.p{background:repeating-linear-gradient(90deg,var(--blue) 0 4px,transparent 4px 7px);height:4px;vertical-align:2px}
+.ms-row{display:grid;grid-template-columns:52px 1fr 108px;gap:10px;align-items:center;padding:8px 0;border-bottom:2px solid var(--line)}
+.ms-n{font-family:var(--fd);font-weight:800;font-size:18px;color:var(--ink)}
+.ms-bar{position:relative;height:12px;border-radius:99px;background:var(--line);overflow:hidden}
+.ms-bar i{position:absolute;left:0;top:0;bottom:0;background:#9FD9F7;border-radius:99px}
+.ms-bar s{position:absolute;left:0;top:0;bottom:0;background:var(--green);border-radius:99px;z-index:1}
+.ms-d{font-size:13px;font-weight:900;color:var(--ink2);text-align:right;line-height:1.25}
+.ms-d small{display:block;font-size:11px;font-weight:800;color:var(--dim)}
+.ms-d small.ok{color:var(--green-d)} .ms-d small.late{color:var(--red-d)}
+.ms-row.done .ms-d{color:var(--green-d)}
+.card .sumgrid,.card.sumgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* Snap: words found in the photo */
+.snap-w{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.snap-w b{color:var(--ink)} .snap-w i{color:var(--dim);font-style:normal}
+.snap-w small{display:block;font-size:12px;color:var(--dim);font-weight:600;margin-top:2px}
+.snap-w.new{background:#F4FBFF;margin:0 -8px;padding:8px}
+.snap-w button.w-st{border:0;cursor:pointer}
+.snap-tick{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:900;color:var(--blue-d);flex:none}
+.snap-tick input{width:20px;height:20px;accent-color:var(--blue)}

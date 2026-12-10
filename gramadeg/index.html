@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Gramadeg">
+<meta name="apple-mobile-web-app-title" content="Cymraeg">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#FFFFFF">
-<title>Gramadeg</title>
+<title>Cymraeg</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" href="icons/favicon.png">
@@ -508,7 +508,7 @@ dl.gloss{margin:0} dl.gloss dt{font-weight:900;color:var(--ink2);margin-top:10px
 <!-- HOME -->
 <section class="screen on" id="home">
   <div class="top">
-    <div class="brand"><span id="brandMascot"></span>Gramadeg</div>
+    <div class="brand"><span id="brandMascot"></span>Cymraeg</div>
     <div class="stats-row">
       <div class="goal" id="goalRing" title="Daily goal"></div>
       <div class="stat-pill flame" id="streakPill"></div>
@@ -517,11 +517,10 @@ dl.gloss{margin:0} dl.gloss dt{font-weight:900;color:var(--ink2);margin-top:10px
       <button class="iconbtn" id="setBtn" aria-label="Settings"></button>
     </div>
   </div>
-  <div class="tab on" id="tab-learn"></div>
+  <div class="tab on" id="tab-today"></div>
   <div class="tab" id="tab-words"></div>
-  <div class="tab" id="tab-practice"></div>
-  <div class="tab" id="tab-insights"></div>
-  <div class="tab" id="tab-map"></div>
+  <div class="tab" id="tab-grammar"></div>
+  <div class="tab" id="tab-progress"></div>
   <div class="tab" id="tab-rules"></div>
   <nav class="nav"><div class="nav-in" id="nav"></div></nav>
 </section>
@@ -556,9 +555,9 @@ dl.gloss{margin:0} dl.gloss dt{font-weight:900;color:var(--ink2);margin-top:10px
     <div id="doneMascot"></div>
     <h1 id="doneTitle">Lesson complete!</h1>
     <div class="tiles3">
-      <div class="t3" style="border-color:var(--gold)"><div class="h" style="background:var(--gold)">Total XP</div><div class="v" id="dXp" style="color:var(--gold-d)"></div></div>
+      <div class="t3" style="border-color:var(--blue)"><div class="h" style="background:var(--blue)">Minutes</div><div class="v" id="dXp" style="color:var(--blue-d)"></div></div>
       <div class="t3" style="border-color:var(--green)"><div class="h" style="background:var(--green)">Accuracy</div><div class="v" id="dAcc" style="color:var(--green-d)"></div></div>
-      <div class="t3" style="border-color:var(--orange)"><div class="h" style="background:var(--orange)">Streak</div><div class="v" id="dStreak" style="color:var(--orange)"></div></div>
+      <div class="t3" style="border-color:var(--line)"><div class="h" style="background:var(--dimmer)">Questions</div><div class="v" id="dStreak" style="color:var(--ink2)"></div></div>
     </div>
     <div class="sessmix" id="sessMix"></div>
     <div class="recap" id="recap"></div>
@@ -634,7 +633,8 @@ const P = {
 const icon = (n, extra='') => `<svg class="i" viewBox="0 0 24 24" ${extra}>${P[n]||''}</svg>`;
 
 /* ================= mascot (original dragon) ================= */
-function mascot(mood='happy', cls='m'){
+function mascot(mood='happy', cls='m'){ return '';  // the dragon has been retired (Dec 2026)
+  /* eslint-disable no-unreachable */
   const mouth = {
     happy:'<path d="M53 64.5q7 6 14 0" stroke="#5A1612" stroke-width="2.6" fill="none" stroke-linecap="round"/>',
     cheer:'<path d="M52 62.5q8 11 16 0z" fill="#5A1612"/><path d="M55.5 66.5q4.5 3 9 0" fill="#FF8A80"/>',
@@ -678,7 +678,7 @@ function mascot(mood='happy', cls='m'){
 }
 
 /* ================= state ================= */
-let C = null, S = loadState(), L = null, TAB = 'learn';
+let C = null, S = loadState(), L = null, TAB = 'today', GSUB = 'course', PSUB = 'words';
 function blank(){ return {xp:0, streak:{n:0,last:null}, items:{}, flags:[], sound:true, loud:true, daily:{date:null,xp:0}, log:[], placed:null, placeV:0, explains:[], secs:{}, snap:{date:null,solid:[]}, sess:{}}; }
 function clean(d){
   // Accept only well-formed data, so a damaged save or odd import can never break the app.
@@ -798,7 +798,7 @@ const HARP = i => 293.66*Math.pow(2, Math.floor(i/5)+[0,2,4,7,9][i%5]/12);   // 
 const WRONG=[293.66,220];   // falling D4 to A3: high enough for a phone speaker to carry
 let WARM=false;
 function warmHarp(i=0){ if(!AC) return; if(i>15) return; pluckBuf(i>13?WRONG[i-14]:HARP(i)); setTimeout(()=>warmHarp(i+1),30); }
-function sfx(kind, n){
+function sfx(kind, n){ return;  // sounds off (Dec 2026)
   if(!S.sound) return;
   try{
     const ac=audio(); playSfx(kind,n);
@@ -840,7 +840,7 @@ addEventListener('pageshow',e=>{ if(e.persisted) AWAY=true; });
 addEventListener('click', e=>{ const b=e.target.closest&&e.target.closest('.opt,.chip,.tile,.nav button,.mode,.node button,.acc summary'); if(b&&!b.disabled&&(!L||!document.getElementById('lesson').classList.contains('on')||L.state==='answer')) sfx('tap'); }, true);
 
 /* ================= chrome ================= */
-const TABS = [['learn','Learn','home'],['words','Words','cards'],['practice','Practice','dumbbell'],['insights','Insights','chart'],['map','Map','map'],['rules','Rules','book']];
+const TABS = [['today','Today','home'],['words','Words','cards'],['grammar','Grammar','puzzle'],['progress','Progress','chart'],['rules','Rules','book']];
 function renderNav(){ $('nav').innerHTML = TABS.map(([id,l,ic])=>`<button class="${TAB===id?'on':''}" data-tab="${id}" onclick="go('${id}')">${icon(ic)}${l}</button>`).join(''); placePill(); if(typeof wBadge==='function') wBadge(); }
 function placePill(){ const n=$('nav'), b=n.querySelector('.on'); if(!b||!b.offsetWidth) return; n.style.setProperty('--px',b.offsetLeft+'px'); n.style.setProperty('--pw',b.offsetWidth+'px'); n.classList.add('pill'); }
 addEventListener('resize',placePill);
@@ -853,7 +853,59 @@ function renderTop(){
   const g=Math.min(1,secsOn(today())/DAILY_SECS);
   $('goalRing').innerHTML = ring(g, g>=1?'#FFC800':'#00A63D', 30, 4)+`<b>${g>=1?'✓':Math.floor(secsOn(today())/60)+'m'}</b>`;
 }
-function renderTab(){ renderTop(); if(TAB==='words'){ if(typeof renderWords==='function') renderWords(); return; } if(!C) return; ensureSnap(); ({learn:renderLearn, practice:renderPractice, insights:renderInsights, map:renderMap, rules:renderRules})[TAB](); }
+function renderTab(){ renderTop();
+  if(TAB==='today') return renderToday();
+  if(TAB==='words'){ if(typeof renderWords==='function') renderWords(); return; }
+  if(!C){ $('tab-'+TAB).innerHTML='<p style="text-align:center;color:var(--dim);margin-top:40px">Loading…</p>'; return; }
+  ensureSnap(); ({grammar:renderGrammar, progress:renderProgress, rules:renderRules})[TAB](); }
+// A tab with a switch at the top. The old renderers write into the inner div by its old id.
+const seg = (cur, opts, fn) => `<div class="seg">${opts.map(([id,l])=>`<button class="${cur===id?'on':''}" onclick="${fn}('${id}')">${l}</button>`).join('')}</div>`;
+function renderGrammar(){
+  $('tab-grammar').innerHTML = seg(GSUB, [['course','Course'],['practice','Practice']], 'setG') + `<div id="tab-${GSUB==='course'?'learn':'practice'}"></div>`;
+  GSUB==='course' ? renderLearn() : renderPractice();
+}
+function setG(v){ GSUB=v; renderGrammar(); window.scrollTo(0,0); }
+function renderProgress(){
+  $('tab-progress').innerHTML = seg(PSUB, [['words','Words'],['grammar','Grammar'],['map','Grammar map']], 'setP') + `<div id="tab-${PSUB==='words'?'wprog':PSUB==='grammar'?'insights':'map'}"></div>`;
+  if(PSUB==='words'){ if(typeof renderWordsProgress==='function') renderWordsProgress($('tab-wprog')); }
+  else if(PSUB==='grammar') renderInsights(); else renderMap();
+}
+function setP(v){ PSUB=v; renderProgress(); window.scrollTo(0,0); }
+
+/* ================= TODAY: the hub ================= */
+function grammarToday(){
+  if(!C) return `<div class="hub-card g"><div class="hc-top"><div class="hc-ic">${icon('puzzle')}</div><div><h3>Grammar</h3><p>Loading…</p></div></div></div>`;
+  const t=today(), sec=secsOn(t), done=sec>=DAILY_SECS, m=Math.floor(sec/60);
+  const due=allQs().filter(q=>isDue(q.id)).length, fix=allQs().filter(q=>needsFix(q.id)).length, at=courseAt();
+  const bits=[]; if(fix) bits.push(fix+' to fix'); if(due) bits.push(due+' due');
+  return `<div class="hub-card g"><div class="hc-top"><div class="hc-ring">${ring(Math.min(1,sec/DAILY_SECS),'#00A63D',54,6)}<b>${done?icon('check'):m+'<small>/10</small>'}</b></div>
+    <div><h3>Grammar</h3><p>${done?`Daily 10 done · ${m} min`:`Daily 10${at.u?` · ${esc(at.u.title)}`:''}`}${bits.length?' · '+esc(bits.join(' · ')):''}</p></div></div>
+    <button class="btn" onclick="startLesson('daily')">${icon('play')}${done?'5 more minutes':sec?`Continue: ${Math.ceil((DAILY_SECS-sec)/60)} min left`:'Start grammar'}</button></div>`;
+}
+function examCard(){
+  const G=C&&C.goal; if(!G||!G.date) return '';
+  const ks=Object.values(model().K).filter(k=>k.info.group==='point'), solid=ks.filter(k=>k.verdict==='solid').length;
+  const wks=Math.max(0,Math.ceil((Date.parse(G.date+'T12:00:00')-Date.now())/6048e5));
+  const reg=G.register && today()<=G.register ? `<small>Register by ${new Date(G.register+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'})}.</small>` : '';
+  const wd=(typeof wordsAtExam==='function') ? wordsAtExam(G.date) : null;
+  return `<div class="card exam"><div class="gh"><b>${esc(G.name)}</b><span>${wks} week${wks===1?'':'s'} to go</span></div>
+    <div class="exrow"><span>Grammar</span><div class="bar"><i style="width:${ks.length?Math.round(solid/ks.length*100):0}%"></i></div><em>${solid}/${ks.length} secure</em></div>
+    ${wd?`<div class="exrow"><span>Words</span><div class="bar w"><i style="width:${Math.min(100,Math.round(wd.now/wd.goal*100))}%"></i></div><em>${wd.now.toLocaleString()}/${wd.goal.toLocaleString()} started</em></div>
+    <small>${wd.line}</small>`:''}${reg}</div>`;
+}
+function renderToday(){
+  const t=today(), mins=(typeof welshMinsToday==='function')?welshMinsToday():Math.floor(secsOn(t)/60);
+  const d=new Date().toLocaleDateString('en-GB',{weekday:'long', day:'numeric', month:'long'});
+  let h=`<div class="today-h"><h2>${esc(d)}</h2><span>${mins} min of Welsh today</span></div>`;
+  h+= (typeof wordsToday==='function') ? wordsToday() : '';
+  h+= grammarToday();
+  if(mins) h+=`<button class="btn ghost" onclick="logToStreaks(${mins})">${icon('flame')}Log ${mins} min Welsh in Streaks</button>`;
+  h+=`<button class="mode snapmode" onclick="shotStart()"><div class="ic" style="background:#1CB0F6;box-shadow:0 4px 0 #1899D6">${icon('camera')}</div><div class="tx"><b>Snap some Welsh</b><span>Photo or screenshot: get the grammar explained and pick out new words to learn.</span></div></button>`;
+  if(S.explains.length) h+=`<div class="sec-h">Recent snaps</div><div class="card">${S.explains.slice().reverse().slice(0,5).map((e,k)=>`<button class="xhist" onclick="openExplain(${S.explains.length-1-k})"><b>${esc(e.r.welsh||'(photo)')}</b><span>${esc(e.r.english||'')} · ${esc(fmtWhen(e.at))}</span></button>`).join('')}${S.explains.length>5?`<button class="btn sm ghost" style="margin-top:8px" onclick="allSnaps()">All ${S.explains.length} snaps</button>`:''}</div>`;
+  h+= C ? examCard() : '';
+  $('tab-today').innerHTML=h;
+}
+function allSnaps(){ openSheet('Your snaps', `<div class="card">${S.explains.slice().reverse().map((e,k)=>`<button class="xhist" onclick="openExplain(${S.explains.length-1-k})"><b>${esc(e.r.welsh||'(photo)')}</b><span>${esc(e.r.english||'')} · ${esc(fmtWhen(e.at))}</span></button>`).join('')}</div>`); }
 
 /* ================= daily card and exam countdown ================= */
 function dailyCard(){
@@ -871,16 +923,6 @@ function dailyCard(){
       <small>${at.u?`Now learning: ${esc(at.u.title)}${nn&&nn.u!==at.u?` · next: ${esc(nn.u.title)}`:''}`:'Keep up the reviews: the Daily 10 now keeps it all fresh.'}</small>
       <div class="today"><b>Today</b><span>${esc(todayLine(dayStats()))}</span></div></div>
     <div class="week">${days.map(x=>`<div class="${x.s>=DAILY_SECS?'hit':''}"><i><u style="height:${Math.min(100,Math.round(x.s/DAILY_SECS*100))}%"></u></i>${x.d===t?'<b>Today</b>':dl[new Date(x.d+'T12:00:00').getDay()]}</div>`).join('')}</div></div>`;
-  const G=C.goal;
-  if(G && G.date){
-    const ks=Object.values(model().K).filter(k=>k.info.group==='point'), solid=ks.filter(k=>k.verdict==='solid').length;
-    const wks=Math.max(0,Math.ceil((Date.parse(G.date+'T12:00:00')-Date.now())/6048e5)), left=ks.length-solid;
-    const dt=new Date(G.date+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
-    const reg=G.register && today()<=G.register ? ` Register by ${new Date(G.register+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'})}.` : '';
-    h+=`<div class="card goalcard"><div class="gh"><b>${esc(G.name)}</b><span>${wks} week${wks===1?'':'s'} to go</span></div>
-      <div class="bar"><i style="width:${ks.length?Math.round(solid/ks.length*100):0}%"></i></div>
-      <small><b>${solid} of ${ks.length}</b> grammar points secure. ${wks&&left?`About ${Math.max(1,Math.ceil(left/wks))} a week gets you there by ${dt}.`:''}${reg}</small></div>`;
-  }
   return h;
 }
 
@@ -888,7 +930,7 @@ function dailyCard(){
 function renderLearn(){
   const wave=[0,55,80,55,0,-25];
   let h=dailyCard(), foundCurrent=false;
-  if(!S.placed) h+=`<button class="mode" style="margin-bottom:18px" onclick="startLesson('place')"><div class="ic" style="background:#FF9600;box-shadow:0 4px 0 #CC7800">${icon('bolt')}</div><div class="tx"><b>Already know some Welsh? Placement test</b><span>3 hard questions per unit. Units you get fully right are fast-tracked.</span></div></button>`;
+  if(false) h+=`<button class="mode" style="margin-bottom:18px" onclick="startLesson('place')"><div class="ic" style="background:#FF9600;box-shadow:0 4px 0 #CC7800">${icon('bolt')}</div><div class="tx"><b>Already know some Welsh? Placement test</b><span>3 hard questions per unit. Units you get fully right are fast-tracked.</span></div></button>`;
   built().forEach((u,ui)=>{
     const sec=C.sections.findIndex(s=>s.id===u.section)+1;
     const dark=shade(u.colour,.8), p=strength(u);
@@ -979,9 +1021,9 @@ function renderPractice(){
   const due=allQs().filter(q=>isDue(q.id)).length;
   const started=built().filter(u=>uStats(u).started);
   const fix=allQs().filter(q=>needsFix(q.id)).length;
-  const msg = fix ? `You have ${fix} question${fix>1?'s':''} to fix. Get each right on 3 separate reviews to clear it.` : started.length ? 'No outstanding mistakes. Mixed review keeps everything fresh.' : 'Start a unit on the Learn tab, then come back here to practise.';
+  const msg = fix ? `You have ${fix} question${fix>1?'s':''} to fix. Get each right on 3 separate reviews to clear it.` : started.length ? 'No outstanding mistakes. Mixed review keeps everything fresh.' : 'Start a unit in Grammar → Course, then come back here to practise.';
   const ok=started.length;
-  let h=`<div class="hero-cta"><div class="row">${mascot(fix?'think':'cheer','m')}<div><h3>Smart practice</h3><p>${ok?`15 questions on your weak spots and fading memory.${fix?` ${fix} mistake${fix>1?'s':''} to fix.`:''}`:'Start a unit on the Learn tab first.'}</p></div></div>
+  let h=`<div class="hero-cta"><div class="row">${mascot(fix?'think':'cheer','m')}<div><h3>Smart practice</h3><p>${ok?`15 questions on your weak spots and fading memory.${fix?` ${fix} mistake${fix>1?'s':''} to fix.`:''}`:'Start a unit in Grammar → Course first.'}</p></div></div>
     <button class="btn" onclick="${ok?"startLesson('smart')":"toast('Start a unit first')"}">${icon('play')}Start</button></div>`;
   const mode=(ic,col,title,sub,count,act,dis)=>`<button class="mode sm${dis?' disabled':''}" onclick="${dis?`toast('${dis}')`:act}"><div class="ic" style="background:${col};box-shadow:0 4px 0 ${shade(col,.8)}">${icon(ic)}</div><div class="tx"><b>${title}</b><span>${sub}</span></div>${count!=null?`<div class="count" style="color:${col}">${count}</div>`:''}</button>`;
   h+=mode('repeat','#1CB0F6','Review due','Spaced repetition: items scheduled for today.',due,"startLesson('due')", started.length?'':'Start a unit first');
@@ -989,7 +1031,6 @@ function renderPractice(){
   h+=mode('bolt','#00A63D','Quick-fire drills','20 short, fresh questions: mutations, verb forms, prepositions. '+drillQs().filter(q=>!it(q.id).seen).length+' not yet seen.',null,"startLesson('drill')");
   h+=mode('target','#E5484D','Fix mistakes','Only questions you have got wrong, worst first.',fix,"startLesson('mistakes')", fix?'':'No mistakes to fix');
   h+=mode('layers','#FF9600','Full test','20 questions across all units, seen or not.',null,"startLesson('all')");
-  h+=mode('bolt','#FF9600','Placement test','3 hard questions for each unit not yet strong ('+built().filter(u=>status(u)[0]!=='strong').length+' units). Full marks fast-tracks the unit.',null,"startLesson('place')");
 
   h+=`<div class="sec-h">Weak spots by unit</div><div class="card">`;
   const rows=built().map(u=>({u,s:uStats(u)})).sort((a,b)=>(a.s.acc==null?2:a.s.acc)-(b.s.acc==null?2:b.s.acc));
@@ -1006,9 +1047,6 @@ function renderPractice(){
     missed.forEach(q=>{ h+=`<div class="missed"><span class="n">✕${it(q.id).wrong}</span><div class="q">${esc(qText(q))}</div><div class="a">${esc(correctText(q))}</div></div>`; });
     h+=`</div>`;
   }
-  h+=`<div class="sec-h">Screenshot explanations</div>`;
-  h+=S.explains.length ? `<div class="card">${S.explains.slice().reverse().slice(0,15).map((e,k)=>`<button class="xhist" onclick="openExplain(${S.explains.length-1-k})"><b>${esc(e.r.welsh||'(screenshot)')}</b><span>${esc(e.r.english||'')} · ${esc(fmtWhen(e.at))}</span></button>`).join('')}</div>`
-    : mode('camera','#1CB0F6','Explain a screenshot','Stuck on Duolingo? Screenshot it, then tap the camera at the top.',null,'shotStart()');
   $('tab-practice').innerHTML=h;
 }
 function qText(q){ return q.type==='mc'?q.prompt : q.type==='tiles'?q.en : q.type==='type'?q.text.replace('___','…')+(q.hint?' ('+q.hint+')':'') : q.sentence; }
@@ -1652,7 +1690,7 @@ $('checkBtn').onclick=()=>{
   $('lfoot').className='lfoot '+(ok?'right':'wrong');
   $('fbBadge').innerHTML=icon(ok?'check':'cross');
   const how=L.cur.how;
-  $('fbTitle').innerHTML= ok && how==='mut' ? 'Right, but watch the mutation'+(!retry?`<span class="plus">+1 XP</span>`:'') : ok ? esc(L.combo>=5?`${L.combo} in a row!`:praise())+(!retry?`<span class="plus">+1 XP</span>`:'') : 'Correct answer:';
+  $('fbTitle').innerHTML= ok && how==='mut' ? 'Right, but watch the mutation' : ok ? esc(praise()) : 'Correct answer:';
   $('fbAns').textContent= ok ? (how==='typo'?'Spelling: '+correctText(q) : how==='mut'?correctText(q) : how==='alt'?'Course answer: '+correctText(q) : q.type==='error'?q.fix:'') : correctText(q);
   $('fbExp').textContent=q.explain||'';
   // Say the noun's gender whenever getting it wrong could be why the answer slipped.
@@ -1686,19 +1724,19 @@ function finish(){
     ${(()=>{ const at=courseAt(); return at.u?`<p class="dimp">Course: unit ${at.i+1} of ${at.n}, ${esc(at.u.title)}.</p>`:''; })()}</div>`;
   const wm=(typeof welshMinsToday==='function')?welshMinsToday():dm;
   const sb=$('streaksBtn'); sb.style.display = wm ? '' : 'none'; sb.innerHTML=icon('flame')+`Log ${wm} min Welsh in Streaks`; sb.onclick=()=>logToStreaks(wm);
-  countUp($('dXp'), L.xp, icon('bolt'));
+  $('dXp').textContent = Math.max(1, Math.round((L.secs||0)/60));
   countUp($('dAcc'), acc, '', '%');
-  $('dStreak').innerHTML=icon('flame')+S.streak.n;
-  $('recap').innerHTML = dayNote + skipNote + (L.missed.length ? `<h3>Your mistakes this time</h3>`+L.missed.map(q=>`<div>${esc(qText(q))}<br><b>${esc(correctText(q))}</b></div>`).join('')+`<p style="font-size:13px;color:var(--dim);margin:6px 2px 0">These are now in Practice → Fix mistakes.</p>` : '');
+  $('dStreak').textContent = L.firstTotal||0;
+  $('recap').innerHTML = dayNote + skipNote + (L.missed.length ? `<h3>Your mistakes this time</h3>`+L.missed.map(q=>`<div>${esc(qText(q))}<br><b>${esc(correctText(q))}</b></div>`).join('')+`<p style="font-size:13px;color:var(--dim);margin:6px 2px 0">These are now in Grammar → Practice → Fix mistakes.</p>` : '');
   if(L.mode==='place'||L.mode==='testout'){
     const rows=applyPlacement(L.res||{}, L.mode);
     if(L.mode==='place'){ S.placed=today(); S.placeV=2; } save(); driveSave(false);
     const first=rows.find(x=>!x.pass&&!x.part)||rows.find(x=>!x.pass);
     $('recap').innerHTML = `<h3>${L.mode==='place'?'Placement results':'Test-out result'}</h3>`+rows.map(x=>`<div><b>${esc(x.u.title)}</b> ${x.r.ok}/${x.r.n} – ${x.pass?`<span style="color:var(--green-d,#46A302)">fast-tracked</span> (${x.n} questions moved on)`:x.part?`<span style="color:var(--orange-d)">part fast-tracked</span> (${x.n} questions credited; drill the one you missed)`:'<span style="color:var(--red-d)">work through this unit</span>'}</div>`).join('')
-      + (first?`<p style="font-size:14px;margin:12px 2px 0">Start with <b>${esc(first.u.title)}</b>. Wrong answers are in Practice → Fix mistakes.</p>`:'');
+      + (first?`<p style="font-size:14px;margin:12px 2px 0">Start with <b>${esc(first.u.title)}</b>. Wrong answers are in Grammar → Practice → Fix mistakes.</p>`:'');
   }
   const focus=Object.values(model().K).filter(k=>k.verdict==='weak'||k.verdict==='shaky').sort((a,b)=>a.mastery-b.mastery)[0];
-  if(focus) $('recap').innerHTML+=`<p style="font-size:14px;margin:12px 2px 0">Next focus: <b style="color:var(--red-d)">${esc(focus.info.title)}</b> (${Math.round(focus.mastery*100)}%). See Insights.</p>`;
+  if(focus) $('recap').innerHTML+=`<p style="font-size:14px;margin:12px 2px 0">Next focus: <b style="color:var(--red-d)">${esc(focus.info.title)}</b> (${Math.round(focus.mastery*100)}%). See Progress → Grammar.</p>`;
   show('done'); sfx('done',acc); if(acc>=90&&!calm()) confetti();
 }
 function countUp(el, to, pre='', post=''){ if(calm()){ el.innerHTML=pre+to+post; return; }
@@ -1706,7 +1744,8 @@ function countUp(el, to, pre='', post=''){ if(calm()){ el.innerHTML=pre+to+post;
   (function tick(now){ const p=Math.min(1,Math.max(0,(now-t0-delay)/T)), e=1-Math.pow(1-p,3); el.innerHTML=pre+Math.round(to*e)+post; if(p<1) requestAnimationFrame(tick); })(t0); }
 $('doneBtn').onclick=()=>{ cancelAnimationFrame(CONF); const cv=$('confetti'); cv.width=cv.width; leaveLesson(); };
 let CONF=0;
-function confetti(){ cancelAnimationFrame(CONF);
+function confetti(){ return;  // no confetti (Dec 2026)
+  cancelAnimationFrame(CONF);
   const cv=$('confetti'), cx=cv.getContext('2d'); cv.width=innerWidth*devicePixelRatio; cv.height=innerHeight*devicePixelRatio; cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0); const t0=performance.now();
   const cols=['#00A63D','#FFC800','#E5484D','#1CB0F6'];
   const ps=Array.from({length:48},()=>({x:innerWidth/2+(Math.random()-.5)*60,y:innerHeight*.3,vx:(Math.random()-.5)*8,vy:-Math.random()*9-3,r:Math.random()*4+3,c:cols[Math.random()*cols.length|0],a:Math.random()*6,va:(Math.random()-.5)*.3}));
@@ -1804,21 +1843,20 @@ const fmtWhen = iso => { try{ return new Date(iso).toLocaleString('en-GB',{dateS
 function openSettings(){
   const ft=flagText(), d=driveCfg();
   const failedLast = d.err && (!d.last || d.err>d.last);
-  openSheet('Settings', `<span data-settings></span><div class="sub">Progress is saved on this phone${d.url?' and backed up to Google Drive daily and after every lesson':''}.</div>
+  openSheet('Settings', `<span data-settings></span><div class="sub">Words and grammar progress are saved on this phone${d.url?' and backed up to Google Drive daily and after every session':''}.</div>
   <div class="setrow"><b>${icon('cloud','style="width:18px;height:18px;vertical-align:-3px"')} Google Drive backup</b>${d.url
     ? `<p>On. Saves to Drive → Welsh → Gramadeg backups each day you open the app, and after every lesson.<br>Last saved: <b>${d.last?fmtWhen(d.last):'not yet'}</b>${failedLast?`<br><span class="warn">Last attempt failed (${fmtWhen(d.err)}). It will retry next time you open the app.</span>`:''}</p>
       <button class="btn blue" onclick="driveSave(true)">Save now</button><button class="btn ghost" onclick="driveRestore()">Restore from Drive</button><button class="btn ghost" onclick="driveDisconnect()">Disconnect</button>`
     : driveSetupHtml()}</div>
   <div class="setrow"><b>Flagged questions (${S.flags.length})</b><p>Copy these and paste them to Claude to fix.</p>
     ${S.flags.length?`<div class="flaglist">${esc(ft)}</div><button class="btn blue" onclick="copyFlags()">Copy flags</button><button class="btn ghost" onclick="clearFlags()">Clear flags</button>`:''}</div>
-  <div class="setrow"><b>${icon('camera','style="width:18px;height:18px;vertical-align:-3px"')} Screenshot explanations</b><p>${aiKey()?'On. Tap the camera at the top of the app, pick a screenshot, and get an explanation.':'Not set up yet.'}</p>
+  <div class="setrow"><b>${icon('camera','style="width:18px;height:18px;vertical-align:-3px"')} Snap</b><p>${aiKey()?'On. Tap the camera, take a photo or pick a screenshot: you get the grammar explained and new words to add.':'Not set up yet.'}</p>
     ${aiKey()?`<button class="btn ghost" onclick="aiSetup()">Change key</button><button class="btn ghost" onclick="aiForget()">Remove key</button>`:`<button class="btn blue" onclick="aiSetup()">Set up</button>`}</div>
-  <div class="setrow"><b>Sound</b><button class="btn ghost" onclick="S.sound=!S.sound;save();openSettings();sfx('ok')">${S.sound?'On: tap to mute':'Off: tap to unmute'}</button></div>
-  <div class="setrow"><b>Play when iPhone is on silent</b><button class="btn ghost" onclick="S.loud=!S.loud;save();openSettings();sfx('ok')">${S.loud?'Yes: tap to respect silent':'No: tap to play anyway'}</button></div>
   <div class="setrow"><b>Backup file</b><p>Save your progress as a file, or restore one.</p>
     <button class="btn blue" onclick="exportData()">Export backup</button><button class="btn ghost" onclick="$('importFile').click()">Import backup</button></div>
   <div class="setrow"><b>Content</b><p>App ${BUILD} · content version ${esc(C?C.version:'–')} · ${C?allQs().length:0} questions in ${C?built().length:0} units</p><a class="btn ghost" style="text-decoration:none" href="review.html">Open content review</a></div>
-  <div class="setrow"><b>Reset</b><button class="btn red" onclick="resetAll()">Reset all progress</button></div>
+  <div class="setrow"><b>Words</b><p>New words a day, target date, retention and the word list.</p><button class="btn ghost" onclick="wSettings()">Words settings</button></div>
+  <div class="setrow"><b>Reset grammar</b><button class="btn red" onclick="resetAll()">Reset all grammar progress</button></div>
   <button class="btn ghost" onclick="closeSheet()">Back</button>`);
 }
 $('setBtn').innerHTML=icon('gear'); $('setBtn').onclick=openSettings;
@@ -1843,20 +1881,20 @@ function resetAll(){ if(confirm('Delete all progress? This cannot be undone.')){
 /* ================= Explain a screenshot ================= */
 // Tap camera → pick screenshot → explanation. Calls the Claude API straight from the phone with the
 // owner's own key. The key lives only in this phone's storage (not in progress backups).
-const AIKEY='gramadeg-ai', BUILD='6 Nov v1';
+const AIKEY='gramadeg-ai', BUILD='10 Dec v2';
 const aiKey = () => { try{ return localStorage.getItem(AIKEY)||''; }catch(e){ return ''; } };
 let SHOT=null; // {url, b64, idx}
 function shotStart(){ if(!aiKey()) return aiSetup(); $('shotFile').click(); }
-$('shotBtn').innerHTML=icon('camera'); $('shotBtn').onclick=shotStart;
+$('shotBtn').innerHTML=icon('camera'); $('shotBtn').onclick=shotStart; $('shotBtn').setAttribute('aria-label','Snap some Welsh');
 function aiSetup(){
-  openSheet('Explain screenshots: set up', `<div class="setrow"><p>One-off setup, about 5 minutes. After that it's: <b>camera → Photo Library → tap the screenshot</b>.</p>
+  openSheet('Snap: set up', `<div class="setrow"><p>One-off setup, about 5 minutes. After that it's: <b>camera → take a photo, or pick a screenshot</b>.</p>
   <ol class="steps"><li>Open <b>console.anthropic.com</b> (button below) and sign in with your email.</li>
-  <li>Go to <b>Billing</b> and add credit. £5 covers several hundred screenshots (about 1–2p each).</li>
+  <li>Go to <b>Billing</b> and add credit. £5 covers a few hundred snaps (about 2–3p each).</li>
   <li>Go to <b>API keys</b> → <b>Create key</b> → call it <code>Gramadeg</code> → <b>Copy</b>.</li>
   <li>Come back here, paste it in the box, and tap <b>Save</b>.</li></ol>
   <a class="btn ghost" style="text-decoration:none" href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">Open Anthropic console</a>
   <input class="typein" id="aiKeyIn" style="font-size:15px;margin-top:12px" placeholder="sk-ant-…" autocomplete="off" autocapitalize="off" spellcheck="false" value="">
-  <button class="btn blue" onclick="aiSave()">Save and pick a screenshot</button>
+  <button class="btn blue" onclick="aiSave()">Save and snap</button>
   <p style="font-size:13px;color:var(--dim)">The key stays on this phone only. It isn't included in backups or sent anywhere except Anthropic.</p></div>`);
 }
 function aiSave(){
@@ -1872,11 +1910,11 @@ function shrink(file){ return new Promise((res,rej)=>{ const img=new Image(), ur
     res({url, b64:c.toDataURL('image/jpeg',.85).split(',')[1]}); };
   img.onerror=()=>rej(new Error('Could not read that image')); img.src=url; }); }
 $('shotFile').onchange=async e=>{ const f=e.target.files[0]; e.target.value=''; if(!f) return;
-  openSheet('Explanation', `<div class="xload">${mascot('think','m')}<p>Reading your screenshot…</p></div>`);
+  openSheet('Snap', `<div class="xload"><div class="spin"></div><p>Reading the Welsh…</p></div>`);
   try{ SHOT=await shrink(f); const r=await aiExplain(SHOT.b64);
     S.explains.push({at:new Date().toISOString(), r, fu:[]}); if(S.explains.length>EXPLAIN_MAX) S.explains.shift(); save();
     SHOT.idx=S.explains.length-1; openExplain(SHOT.idx, true);
-  }catch(err){ openSheet('Explanation', `<div class="xload">${mascot('sad','m')}<p>${esc(err.message||'Something went wrong')}</p><p style="font-size:12px">App version ${BUILD}</p></div><button class="btn blue" onclick="shotStart()">Try another screenshot</button>${/key/i.test(err.message||'')?'<button class="btn ghost" onclick="aiSetup()">Check the key</button>':''}<button class="btn ghost" onclick="closeSheet()">Close</button>`); }
+  }catch(err){ openSheet('Snap', `<div class="xload"><p>${esc(err.message||'Something went wrong')}</p><p style="font-size:12px">App version ${BUILD}</p></div><button class="btn blue" onclick="shotStart()">Try another photo</button>${/key/i.test(err.message||'')?'<button class="btn ghost" onclick="aiSetup()">Check the key</button>':''}<button class="btn ghost" onclick="closeSheet()">Close</button>`); }
 };
 const AIHDR = () => ({'content-type':'application/json','x-api-key':aiKey(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'});
 const AIMODEL='gramadeg-ai-model';
@@ -1909,24 +1947,39 @@ async function aiCall(body){
   }
   throw new Error('None of these models worked: '+(tried.join(', ')||'none listed')+'. Check Billing in the console.');
 }
-const AI_SYSTEM = `You explain Welsh to Peter, an adult learner at Sylfaen (foundation) level on the South Wales Dysgu Cymraeg course, who also uses Duolingo. He likes grammar explained like maths: clear patterns, like equations. Use British English. Be accurate. If you're not sure of something, say so rather than guess. Keep it short and plain.
-He will send a screenshot from Duolingo (or similar). Work out the Welsh on screen, what the exercise wanted, and, if his answer is visible, whether it was right and why. Explain every word and the grammar behind the sentence: mutations (name the trigger), verb forms, word order, and prepositions. If Duolingo uses a northern or different form from his South Wales course, say what the course form is.
+const AI_SYSTEM = `You explain Welsh to Peter, an adult learner between Sylfaen (foundation) and Canolradd level on the South Wales Dysgu Cymraeg course. He likes grammar explained like maths: clear patterns, like equations. Use British English. Be accurate. If you're not sure of something, say so rather than guess. Keep it short and plain.
+He will send a photo or screenshot of some Welsh: coursework, a book, a sign, a message or an app. Work out the Welsh, what it means, and, if it is an exercise with his answer visible, whether he was right and why. Explain the grammar behind it: mutations (name the trigger), verb forms, word order and prepositions. If a form is northern or differs from his South Wales course, say what the course form is.
 Gramadeg units he can practise in (id: title, subtitle):
 `;
 async function aiExplain(b64){
   const units=C?C.units.filter(u=>!u.soon).map(u=>`${u.id}: ${u.title} (${u.subtitle||''})`).join('\n'):'';
+  const mine=(typeof WORDS!=='undefined' && WORDS.length) ? WORDS.filter(w=>w.status!=='Dropped').map(w=>w.cy).join(', ') : '';
   const tool={name:'explain',description:'Return the explanation for the screenshot.',input_schema:{type:'object',properties:{
     welsh:{type:'string',description:'The main Welsh sentence or phrase on screen, exactly as shown (or the correct answer if that is the focus).'},
     english:{type:'string',description:'Natural English translation.'},
     what_happened:{type:'string',description:'1–2 sentences: what the exercise asked; if his answer is visible, was it right, and if not what was wrong. Empty string if nothing to say.'},
-    words:{type:'array',description:'Word by word, in order. Note mutations and the base form.',items:{type:'object',properties:{cy:{type:'string'},en:{type:'string'},note:{type:'string',description:'e.g. "soft mutation of cath after y (feminine)" or empty'}},required:['cy','en']}},
+    words:{type:'array',description:'Every meaningful word or fixed phrase, in order (skip only y/yr/a/and-type particles). For each: the form as written, its dictionary headword, English, and any mutation.',items:{type:'object',properties:{
+      seen:{type:'string',description:'The word as written in the photo, e.g. "gath".'},
+      cy:{type:'string',description:'Dictionary headword, unmutated; verbs as the verb-noun, e.g. "cath", "mynd"; fixed phrases as a whole.'},
+      en:{type:'string'}, type:{type:'string',enum:['noun','verb','adj','adv','prep','conj','pron','num','interj','phrase']},
+      note:{type:'string',description:'e.g. "soft mutation after y (feminine)" or empty'}},required:['seen','cy','en','type']}},
+    new_cards:{type:'array',description:'A full flashcard for each headword in words that is NOT in Peter\'s word list (given below) and is worth learning. Skip names and words already in his list.',items:{type:'object',properties:{
+      cy:{type:'string',description:'Headword exactly as in words[].cy'}, en:{type:'string',description:'English, verbs as "to …"'},
+      sense:{type:'string',description:'Short pointer if the English is ambiguous, else empty'},
+      type:{type:'string',enum:['noun','verb','adj','adv','prep','conj','pron','num','interj','phrase']},
+      g:{type:'string',enum:['m','f','pl','']}, pl:{type:'string',description:'Plural for nouns'},
+      n:{type:'string',description:'North Wales form only if different, else empty'}, s:{type:'string',description:'South Wales form only if different, else empty'},
+      exCy:{type:'string',description:'A short natural example sentence, South Wales forms, course level'}, exEn:{type:'string'},
+      notes:{type:'string',description:'One line: usage, irregular forms, or how it differs from a similar word. May be empty.'},
+      hk:{type:'string',enum:['link','sound','cue'],description:'link = a real link to another Welsh word; sound = a sounds-like picture; cue = a letter cue'},
+      hook:{type:'string',description:'A memory hook that paints a picture; prefer real links to other Welsh words.'}},required:['cy','en','type','exCy','exEn']}},
     grammar:{type:'array',description:'1–3 grammar points at work in this sentence.',items:{type:'object',properties:{title:{type:'string'},pattern:{type:'string',description:'The rule as a short equation, e.g. "Mae + subject + yn + adjective (soft mutation)".'},explain:{type:'string',description:'2–4 plain sentences.'},examples:{type:'array',items:{type:'string'},description:'1–2 extra Welsh examples with English in brackets.'}},required:['title','explain']}},
     dialect:{type:'string',description:'If a form differs from South Wales course usage, the course form and a one-line note. Else empty.'},
     tip:{type:'string',description:'One memorable tip. Optional.'},
     units:{type:'array',items:{type:'string'},description:'0–3 unit ids from the list that practise this.'}
   },required:['welsh','english','words','grammar','units']}};
-  const j=await aiCall({max_tokens:3000,system:AI_SYSTEM+units+'\n\nAlways reply by calling the explain tool exactly once. Do not write any other text.',tools:[tool],tool_choice:{type:'auto'},
-    messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:b64}},{type:'text',text:'Explain this screenshot using the explain tool.'}]}]});
+  const j=await aiCall({max_tokens:6000,system:AI_SYSTEM+units+(mine?`\n\nPeter's word list (headwords he already has as flashcards):\n${mine}`:'')+'\n\nAlways reply by calling the explain tool exactly once. Do not write any other text.',tools:[tool],tool_choice:{type:'auto'},
+    messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:b64}},{type:'text',text:'Explain this using the explain tool.'}]}]});
   const t=(j.content||[]).find(c=>c.type==='tool_use'); if(t&&t.input) return t.input;
   // Fallback: the model answered in text instead. Use JSON if it gave some, otherwise show the text.
   const txt=(j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('\n').trim();
@@ -1940,15 +1993,16 @@ function openExplain(i, fresh){
   let h='';
   if(fresh && SHOT && SHOT.idx===i) h+=`<img class="xp-shot" src="${SHOT.url}" alt="Your screenshot">`;
   h+=`<div class="xbox"><h4>What it says</h4><div class="cy">${esc(r.welsh||'')}</div><div class="en">${esc(r.english||'')}</div>${r.what_happened?`<p>${esc(r.what_happened)}</p>`:''}</div>`;
-  if((r.words||[]).length) h+=`<div class="xbox"><h4>Word by word</h4><table class="xwords">${r.words.map(w=>`<tr><td>${esc(w.cy)}</td><td>${esc(w.en)}${w.note?`<small>${esc(w.note)}</small>`:''}</td></tr>`).join('')}</table></div>`;
+  if((r.words||[]).length && typeof snapWordsHtml==='function' && r.words.some(w=>w.seen)) h+=snapWordsHtml(i);
+  else if((r.words||[]).length) h+=`<div class="xbox"><h4>Word by word</h4><table class="xwords">${r.words.map(w=>`<tr><td>${esc(w.cy)}</td><td>${esc(w.en)}${w.note?`<small>${esc(w.note)}</small>`:''}</td></tr>`).join('')}</table></div>`;
   (r.grammar||[]).forEach(g=>{ h+=`<div class="xbox"><h4>Grammar</h4><b>${esc(g.title)}</b>${g.pattern?`<span class="xpat">${esc(g.pattern)}</span>`:''}<p>${esc(g.explain)}</p>${(g.examples||[]).length?`<ul>${g.examples.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div>`; });
   if(r.dialect) h+=`<div class="xbox dia"><h4>Your course says</h4><p style="margin:0">${esc(r.dialect)}</p></div>`;
   if(r.tip) h+=`<div class="xbox tip"><h4>Tip</h4><p style="margin:0">${esc(r.tip)}</p></div>`;
   h+=`<div class="xbox"><h4>Still unsure? Ask</h4>${e.fu.map(x=>`<div class="xqa"><b>${esc(x.q)}</b>${esc(x.a).replace(/\n/g,'<br>')}</div>`).join('')}
     <div class="xfu"><input id="xfuIn" placeholder="e.g. why is it 'fy nghar'?" enterkeyhint="send" onkeydown="if(event.key==='Enter')askFollow(${i})"><button class="btn blue" id="xfuBtn" onclick="askFollow(${i})">Ask</button></div></div>`;
   valid.forEach(u=>{ h+=`<button class="btn" onclick="startLesson('unit','${u.id}')">${icon('play')}Practise: ${esc(u.title)}</button>`; });
-  h+=`<button class="btn blue" onclick="shotStart()">${icon('camera')}Explain another</button><button class="btn ghost" onclick="closeSheet()">Close</button>`;
-  openSheet('Explanation', h); $('sheet').scrollTop=0;
+  h+=`<button class="btn blue" onclick="shotStart()">${icon('camera')}Snap another</button><button class="btn ghost" onclick="closeSheet()">Close</button>`;
+  openSheet('Snap', h); $('sheet').scrollTop=0;
 }
 async function askFollow(i){
   const e=S.explains[i], q=($('xfuIn').value||'').trim(); if(!e||!q) return;
@@ -1969,9 +2023,9 @@ $('brandMascot').innerHTML=mascot('happy','mini');
 renderNav();
 driveDaily();
 function loadContent(){
-  $('tab-learn').innerHTML='<p style="text-align:center;color:var(--dim);margin-top:40px">Loading…</p>';
+  renderTab();
   timed('content.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(d=>{ if(!d||!Array.isArray(d.units)||!Array.isArray(d.sections)) throw 0; C=d; if(S.placed && S.placeV<2){ const rows=applyPlacement(placementFromLog(),'place'); S.placeV=2; save(); const n=rows.reduce((a,x)=>a+x.n,0); if(n) setTimeout(()=>toast('Placement re-applied: '+n+' questions moved on'),600); } renderTab(); })
-    .catch(()=>{ $('tab-learn').innerHTML='<p style="text-align:center;margin-top:40px">Could not load the questions.</p><button class="btn" onclick="loadContent()">Try again</button>'; });
+    .catch(()=>{ $('tab-today').insertAdjacentHTML('beforeend','<p style="text-align:center;margin-top:20px">Could not load the grammar questions.</p><button class="btn" onclick="loadContent()">Try again</button>'); });
 }
 loadContent();
 if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
