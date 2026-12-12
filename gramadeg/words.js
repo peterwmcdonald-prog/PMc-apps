@@ -12,7 +12,7 @@
    ===================================================================== */
 const WKEY = 'gramadeg-words', ROLL_H = 4, DAY = 864e5, LEARN_AHEAD = 20 * 60e3, ANS_CAP = 60, WLOG_MAX = 30000;
 const FSRS_W = [0.212,1.2931,2.3065,8.2956,6.4133,0.8334,3.0194,0.001,1.8722,0.1666,0.796,1.4835,0.0614,0.2629,1.6483,0.6014,1.8729,0.5425,0.0912,0.0658,0.1542];
-const WDEF = {newDay: 11, maxRev: 200, ret: 0.9, rev: true, bury: true, by: '2027-05-01', steps: [1, 10], relearn: [10], w: null};
+const WDEF = {newDay: 11, maxRev: 200, ret: 0.9, rev: true, bury: true, by: '2027-05-01', steps: [1, 10], relearn: [10], w: null, maxIvl: 60};
 const TYPE_LABEL = {noun:'noun', verb:'verb', adj:'adjective', adv:'adverb', prep:'preposition', conj:'conjunction', pron:'pronoun', num:'number', interj:'interjection', phrase:'phrase'};
 const HOOK_NAME = {sound:'Sounds like', link:'Real link', cue:'Letter cue'};
 const WFIELDS = [['en','English'],['sense','Sense (shown under the English)'],['cy','Welsh'],['type','Word class'],['g','Gender'],['pl','Plural'],
@@ -86,15 +86,28 @@ function fsrs(){
   const recallS = (d, s, r, g) => s * (1 + Math.exp(w[8]) * (11 - d) * Math.pow(s, -w[9]) * (Math.exp((1 - r) * w[10]) - 1) * (g === 2 ? w[15] : 1) * (g === 4 ? w[16] : 1));
   const forgetS = (d, s, r) => Math.min(w[11] * Math.pow(d, -w[12]) * (Math.pow(s + 1, w[13]) - 1) * Math.exp((1 - r) * w[14]), s / Math.exp(w[17] * w[18]));
   const nextS = (d, s, r, g) => clS(g === 1 ? forgetS(d, s, r) : recallS(d, s, r, g));
-  const ivlF = s => Math.min(MAX_IVL, s / FACTOR * (Math.pow(ret, 1 / DECAY) - 1));
-  const ivl = s => Math.min(MAX_IVL, Math.max(1, Math.round(ivlF(s))));
+  const ivlF = s => Math.min(maxIvl(), s / FACTOR * (Math.pow(ret, 1 / DECAY) - 1));
+  const ivl = s => Math.min(maxIvl(), Math.max(1, Math.round(ivlF(s))));
   return {R, initS, initD, nextD, shortS, nextS, ivl, ivlF};
 }
 function hash(str){ let h = 2166136261; for(let i = 0; i < str.length; i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return (h >>> 0) / 4294967296; }
 /* Fuzz and interval rules copied from Anki (rslib/src/scheduler/states/fuzz.rs and review.rs/learning.rs). */
-const MAX_IVL = 36500;
+// Longest gap between reviews (Anki's "maximum interval"), in days. Peter's choice: 2 months.
+const MAX_IVL_CAP = 36500;
+const maxIvl = () => Math.min(MAX_IVL_CAP, Math.max(7, Math.round(+(W && W.cfg && W.cfg.maxIvl) || MAX_IVL_CAP)));
+// Pull in any review card scheduled further out than the limit, counting from its last review (never before today).
+function wCapIvls(){
+  const max = maxIvl(), t = dnum(); let n = 0;
+  Object.values(W.c).forEach(c => { if(!c || c.st !== 2) return; let ch = false;
+    if(c.ivl > max){ c.ivl = max; ch = true; }
+    const cap = Math.max(t, (c.last != null ? dnum(c.last) : t) + max);
+    if(c.due > cap){ c.due = cap; ch = true; }
+    if(ch) n++; });
+  if(n) wSave();
+  return n;
+}
 const fuzzDelta = iv => iv < 2.5 ? 0 : [[2.5, 7, .15], [7, 20, .1], [20, Infinity, .05]].reduce((dl, [a, b, f]) => dl + f * Math.max(Math.min(iv, b) - a, 0), 1);
-function fuzzBounds(iv, min, max = MAX_IVL){
+function fuzzBounds(iv, min, max = maxIvl()){
   min = Math.min(min, max); iv = Math.min(Math.max(iv, min), max);
   const dl = fuzzDelta(iv); let lo = Math.round(iv - dl), hi = Math.round(iv + dl);
   lo = Math.min(Math.max(lo, min), max); hi = Math.min(Math.max(hi, min), max);
@@ -509,7 +522,7 @@ function wSnapAdd(i){
 function wSnapNext(i, id){ W.pri = (W.pri || []).filter(x => x !== id).concat(id); wSave(); rebuildWords(); wBadge(); toast('Comes up in your next new words'); openExplain(i); }
 
 /* ---------------- settings ---------------- */
-function wSetCfg(ch){ Object.assign(W.cfg, ch); wSave(); rebuildWords(); wBadge(); if(document.querySelector('#home.on')) renderTab(); if(settingsWOpen()) wSettings(); }
+function wSetCfg(ch){ Object.assign(W.cfg, ch); if('maxIvl' in ch) wCapIvls(); wSave(); rebuildWords(); wBadge(); if(document.querySelector('#home.on')) renderTab(); if(settingsWOpen()) wSettings(); }
 const settingsWOpen = () => $('overlay').classList.contains('on') && !!$('sheet').querySelector('[data-wsettings]');
 function wSettings(){
   const c = W.cfg, num = (f, lo, hi, stp) => `<div class="w-step"><button onclick="wSetCfg({${f}:Math.max(${lo},W.cfg.${f}-${stp})})">−</button><b>${c[f]}</b><button onclick="wSetCfg({${f}:Math.min(${hi},W.cfg.${f}+${stp})})">+</button></div>`;
@@ -517,6 +530,7 @@ function wSettings(){
   <div class="setrow"><b>New words a day</b><p>Your Anki setting is copied over when your Anki history is imported.</p>${num('newDay', 0, 60, 1)}</div>
   <div class="setrow"><b>Most reviews a day</b><p>A safety cap. Leave high unless reviews pile up.</p>${num('maxRev', 20, 999, 20)}</div>
   <div class="setrow"><b>Target: every word started by</b><input type="date" class="typein w-date" value="${esc(c.by)}" onchange="if(this.value)wSetCfg({by:this.value})"></div>
+  <div class="setrow"><b>Longest gap between reviews</b><p>No word waits longer than this. Lowering it brings forward words already scheduled further out.</p><div class="w-seg">${[[30, '1 mo'], [60, '2 mo'], [90, '3 mo'], [180, '6 mo'], [36500, 'None']].map(([d, l]) => `<button class="${maxIvl() === d ? 'on' : ''}" onclick="wSetCfg({maxIvl:${d}})">${l}</button>`).join('')}</div></div>
   <div class="setrow"><b>How much to remember</b><p>Higher means more reviews. 90% is Anki's default.</p><div class="w-seg">${[0.85, 0.9, 0.95].map(r => `<button class="${c.ret === r ? 'on' : ''}" onclick="wSetCfg({ret:${r}})">${Math.round(r * 100)}%</button>`).join('')}</div></div>
   <div class="setrow"><b>Welsh → English cards</b><p>As in Anki: they start once every English → Welsh card has been introduced.</p><button class="btn ghost" onclick="wSetCfg({rev:!W.cfg.rev})">${c.rev ? 'On: tap to turn off' : 'Off: tap to turn on'}</button></div>
   <div class="setrow"><b>Keep both directions apart</b><p>Don't show a word's two cards on the same day.</p><button class="btn ghost" onclick="wSetCfg({bury:!W.cfg.bury})">${c.bury ? 'On: tap to turn off' : 'Off: tap to turn on'}</button></div>
@@ -549,7 +563,7 @@ function wApplyAnki(j){
     if(Array.isArray(g.steps) && g.steps.length) W.cfg.steps = g.steps; if(Array.isArray(g.relearn) && g.relearn.length) W.cfg.relearn = g.relearn; }
   // Today's Anki answers count towards today's limits here too.
   if(j.day) Object.keys(j.day).forEach(k => { const a = j.day[k], b = W.day[k] || {n:0, r:0, ok:0}; W.day[k] = {n:Math.max(a.n|0, b.n), r:Math.max(a.r|0, b.r), ok:Math.max(a.ok|0, b.ok)}; });
-  W.anki = j.stamp; W.ankiAt = new Date().toISOString(); wSave();
+  W.anki = j.stamp; W.ankiAt = new Date().toISOString(); wSave(); wCapIvls(); rebuildWords();
   setTimeout(() => toast(`Anki history imported: ${n} cards`), 900);
 }
 
@@ -573,4 +587,5 @@ document.addEventListener('keydown', e => { if(!WR || !document.getElementById('
   else if(e.key === 'z' && (e.metaKey || e.ctrlKey)) wUndo(); });
 // Roll the day over at 4am if the app is left open overnight.
 setInterval(() => { if(!WR && ['today', 'words'].includes(TAB) && document.querySelector('#home.on') && !$('overlay').classList.contains('on') && !WQ) renderTab(); wBadge(); }, 5 * 60e3);
+wCapIvls();
 wLoadVocab();
