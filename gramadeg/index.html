@@ -21,8 +21,8 @@
   --blue:#0A66C2; --blue-d:#08519B; --blue-bg:#E8F1FB; --blue-line:#A9C8EC;
   --orange:#B35500; --orange-d:#9E4D00; --gold:#D4A017; --gold-d:#A87E0C; --purple:#7E57C2;
   --dragon:#1C1C1E;
-  --fd:'Baloo 2',ui-rounded,'SF Pro Rounded','Arial Rounded MT Bold',system-ui,sans-serif;
-  --fb:'Nunito',ui-rounded,'SF Pro Rounded',system-ui,-apple-system,sans-serif;
+  --fd:-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
+  --fb:-apple-system,BlinkMacSystemFont,'SF Pro Text','Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
   --r:16px; --nav:72px;
   --safe-b: env(safe-area-inset-bottom);
 }
@@ -1756,10 +1756,10 @@ function confetti(){ return;  // no confetti (Dec 2026)
 
 /* ================= Streaks handoff =================
    Home-screen apps on an iPhone can't see each other's storage, so the minutes go across on the clipboard:
-   copy here, then tap 'Add from Gramadeg' in Streaks. Streaks only ever adds the difference, so pasting twice is safe. */
+   copy here, then tap 'Add Welsh minutes from Cymraeg' in Streaks. Streaks only ever adds the difference, so pasting twice is safe. */
 async function logToStreaks(mins){
   const txt=`PMC-GRAMADEG ${today()} ${mins}`;
-  try{ await navigator.clipboard.writeText(txt); toast(`Copied ${mins} min. In Streaks, tap “Add Welsh minutes from Gramadeg”.`); }
+  try{ await navigator.clipboard.writeText(txt); toast(`Copied ${mins} min. In Streaks, tap “Add Welsh minutes from Cymraeg”.`); }
   catch(e){ toast('Could not copy. Type '+mins+' min into Welsh in Streaks.'); }
 }
 
@@ -1767,57 +1767,15 @@ async function logToStreaks(mins){
 // Each grammar section gets its own muted colour family; units in a section alternate shades.
 const AREA={verbs:['#3F51A6','#5162B8','#33448F'], mutations:['#8A3F78','#9B4E88','#763366'], nouns:['#A4560E','#B4641A','#8E4A0B'], sentences:['#0E7468','#178377','#0A6359']};
 function areaColours(c){ const k={}; (c.units||[]).forEach(u=>{ const p=AREA[u.section]; if(!p) return; const i=k[u.section]=(k[u.section]||0); u.colour=p[i%p.length]; k[u.section]++; }); }
-/* ================= Google Drive backup ================= */
-// Daily: the first time the app is opened or brought back to the front each day, it saves to Drive.
-// Also after every lesson. The Drive script keeps one dated file per day plus a "latest" copy.
-const DKEY='gramadeg-drive', SCRIPT_URL='../tools/drive-backup.gs';
-let DRIVE_BUSY=false, SCRIPT_TEXT='';
-function driveCfg(){ try{ const d=JSON.parse(localStorage.getItem(DKEY)); return d&&typeof d==='object'?d:{}; }catch(e){ return {}; } }
-function setDrive(o){ try{ localStorage.setItem(DKEY, JSON.stringify(Object.assign(driveCfg(),o))); }catch(e){} }
+/* ================= backup helpers ================= */
+// Progress is backed up to GitHub (see below). Google Drive backup was removed on 12 Dec 2026.
+try{ localStorage.removeItem('gramadeg-drive'); }catch(e){}
 function timed(url, opts, ms=25000){ const c=new AbortController(); const t=setTimeout(()=>c.abort(),ms); return fetch(url, Object.assign({signal:c.signal},opts||{})).finally(()=>clearTimeout(t)); }
 const settingsOpen = () => $('overlay').classList.contains('on') && !!$('sheet').querySelector('[data-settings]');
-async function driveSave(manual){
-  const d=driveCfg(); if(!d.url){ if(manual) toast('Connect Google Drive first'); return false; }
-  if(DRIVE_BUSY) return false; DRIVE_BUSY=true;
-  if(manual) toast('Saving…');
-  try{
-    const r=await timed(d.url+'?app=gramadeg',{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(withWords())});
-    const j=await r.json(); if(!j||!j.ok) throw 0;
-    setDrive({last:new Date().toISOString(), lastDay:today(), err:null});
-    if(manual) toast('Saved to Google Drive');
-    return true;
-  }catch(e){
-    setDrive({err:new Date().toISOString()});
-    if(manual) toast('Drive save failed – check signal and try again');
-    return false;
-  }finally{ DRIVE_BUSY=false; if(settingsOpen()) openSettings(); }
-}
-// Word progress (Words tab) rides along in the same backup, under "words".
+// Word progress (Words tab) and Translation ride along in the same backup, under "words" and "trans".
 const withWords = () => Object.assign({}, S, (typeof W==='object' && W) ? {words:W} : {}, (typeof TX==='object' && TX) ? {trans:TX} : {});
 function takeWords(d){ if(d && d.words && typeof wClean==='function'){ W=wClean(d.words); wSave(); rebuildWords(); } if(d && d.trans && typeof tClean==='function'){ TX=tClean(d.trans); tSave(); } }
-async function driveLoad(url){ const r=await timed(url+'?app=gramadeg'); const j=await r.json(); if(!j||!j.ok) throw 0; return j.data; }
 const seenCount = st => Object.values((st&&st.items)||{}).filter(x=>x&&x.seen).length;
-async function driveConnect(){
-  const url=(($('driveUrl')||{}).value||'').trim();
-  if(!/^https:\/\/script\.google\.com\/macros\/s\/[^\s/]+\/exec$/.test(url)){ toast('Paste the Web app link ending in /exec'); return; }
-  toast('Connecting…');
-  let remote=null; try{ remote=await driveLoad(url); }catch(e){ toast('Could not reach the script – check step 4'); return; }
-  setDrive({url});
-  if(remote && remote.items && seenCount(remote)>seenCount(S) && confirm('Drive has more progress than this phone ('+seenCount(remote)+' vs '+seenCount(S)+' questions seen). Restore it?')){
-    S=clean(remote); save(); takeWords(remote); renderTab(); toast('Restored from Drive');
-  } else if(await driveSave(false)) toast('Connected – first backup saved');
-  else toast('Connected, but first save failed');
-  if(settingsOpen()) openSettings();
-}
-async function driveRestore(){
-  const d=driveCfg(); if(!d.url) return;
-  try{ const remote=await driveLoad(d.url); if(!remote||!remote.items){ toast('No backup on Drive yet'); return; }
-    if(!confirm('Replace progress on this phone with the Drive copy ('+seenCount(remote)+' questions seen)?')) return;
-    S=clean(remote); save(); takeWords(remote); closeSheet(); renderTab(); toast('Restored from Drive');
-  }catch(e){ toast('Could not reach Drive'); }
-}
-function driveDisconnect(){ if(confirm('Stop saving to Google Drive? Files already in Drive are kept.')){ try{localStorage.removeItem(DKEY);}catch(e){} openSettings(); } }
-function driveDaily(){ const d=driveCfg(); if(d.url && d.lastDay!==today() && navigator.onLine!==false) driveSave(false); }
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible'){ cloudDaily(); if(C && document.querySelector('#home.on')) renderTop(); } });
 window.addEventListener('online', ()=>cloudDaily());
 /* ================= GitHub backup ================= */
@@ -1916,57 +1874,31 @@ function ghSettingsHtml(){
     ${g.errKind==='key'?`<button class="btn ghost" onclick="ghDisconnect()">Remove old key</button>`:`<button class="btn ghost" onclick="ghDisconnect()">Disconnect</button>`}`;
 }
 // One call for "save everywhere that's set up".
-function cloudSave(){ try{ driveSave(false); }catch(e){} try{ ghSave(false); }catch(e){} }
-function cloudDaily(){ try{ driveDaily(); }catch(e){} const g=ghCfg(); if(g.tok && g.lastDay!==today() && navigator.onLine!==false) ghSave(false); }
+function cloudSave(){ try{ ghSave(false); }catch(e){} }
+function cloudDaily(){ const g=ghCfg(); if(g.tok && g.lastDay!==today() && navigator.onLine!==false) ghSave(false); }
 // Ask the browser to keep this app's storage rather than clear it when space runs low.
 try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p=>{ if(!p) navigator.storage.persist(); }).catch(()=>{}); }catch(e){}
 // Status line on Today.
 function bkLine(){
-  const g=ghCfg(), d=driveCfg();
+  const g=ghCfg();
   if(g.tok && g.errKind==='key') return `<button class="bk-line off" onclick="openSettings()">${icon('cloud')}Backup key stopped working – tap to fix</button>`;
-  if(!g.tok && !d.url) return `<button class="bk-line off" onclick="openSettings()">${icon('cloud')}Only saved on this phone – tap to set up backup</button>`;
-  const last=[g.tok?g.last:null, d.url?d.last:null].filter(Boolean).sort().pop();
+  if(!g.tok) return `<button class="bk-line off" onclick="openSettings()">${icon('cloud')}Only saved on this phone – tap to set up backup</button>`;
+  const last=g.last;
   if(!last) return `<button class="bk-line late" onclick="openSettings()">${icon('cloud')}Not backed up yet</button>`;
   const dt=new Date(last), days=(Date.now()-dt.getTime())/864e5;
   const when = dt.toDateString()===new Date().toDateString() ? 'today, '+dt.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}) : fmtWhen(last);
-  return `<button class="bk-line${days>2?' late':''}" onclick="openSettings()">${icon(days>2?'cloud':'check')}Backed up ${esc(when)}${g.tok?'':' (Drive)'}</button>`;
+  return `<button class="bk-line${days>2?' late':''}" onclick="openSettings()">${icon(days>2?'cloud':'check')}Backed up ${esc(when)}</button>`;
 }
 function renderBk(){ const el=document.querySelector('#tab-today .bk-line'); if(el) el.outerHTML=bkLine(); }
 // Time away from the app doesn't count towards answer speed.
 let HIDDEN_AT=0; document.addEventListener('visibilitychange', ()=>{ if(document.hidden) HIDDEN_AT=performance.now(); else if(HIDDEN_AT){ if(L&&L.t0) L.t0+=performance.now()-HIDDEN_AT; HIDDEN_AT=0; } });
-function loadScriptText(){ if(SCRIPT_TEXT) return; timed(SCRIPT_URL,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{ SCRIPT_TEXT=t; const ta=$('scriptBox'); if(ta) ta.value=t; }).catch(()=>{}); }
-function copyScript(){
-  const ta=$('scriptBox'); if(!SCRIPT_TEXT||!ta){ toast('Script still loading – try again'); loadScriptText(); return; }
-  const done=()=>toast('Script copied'), fall=()=>{ ta.focus(); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){ toast('Select the text and copy it'); } };
-  if(navigator.clipboard) navigator.clipboard.writeText(SCRIPT_TEXT).then(done, fall); else fall();
-}
-function driveSetupHtml(){
-  loadScriptText();
-  return `<p>Off. One-off setup, about 5 minutes. Easiest on a laptop.</p>
-  <ol class="steps">
-    <li>Copy the backup script: <button class="btn sm blue" onclick="copyScript()">Copy script</button>
-      <textarea id="scriptBox" readonly>${esc(SCRIPT_TEXT||'Loading…')}</textarea></li>
-    <li>Go to <a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a> (signed in to your Google account). A new project opens. Delete the code in it, paste the script, and press the save icon.</li>
-    <li>Top right: <b>Deploy → New deployment</b>. Click the cog next to “Select type” and choose <b>Web app</b>. Set <b>Execute as: Me</b> and <b>Who has access: Anyone</b>. Press <b>Deploy</b>.</li>
-    <li>Google asks for permission: <b>Authorise access</b> → pick your account → <b>Advanced</b> → <b>Go to … (unsafe)</b> → <b>Allow</b>. (It says “unsafe” only because you wrote the script yourself.)</li>
-    <li>Copy the <b>Web app URL</b> (ends in <code>/exec</code>), paste it below and press Connect.</li>
-  </ol>
-  <p style="font-size:13px">The link is private to you; anyone holding it could only read or overwrite this grammar progress. Files go to Drive → Welsh → Gramadeg backups, one per day.</p>
-  <input class="typein" id="driveUrl" style="font-size:15px" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn blue" onclick="driveConnect()">Connect</button>`;
-}
-
 /* ================= settings ================= */
 function flagText(){ return S.flags.map(f=>`${f.id}${f.given?` [I said: ${f.given}]`:''}${f.note?` – ${f.note}`:''}`).join('\n'); }
 const fmtWhen = iso => { try{ return new Date(iso).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'}); }catch(e){ return iso; } };
 function openSettings(){
-  const ft=flagText(), d=driveCfg();
-  const failedLast = d.err && (!d.last || d.err>d.last);
-  openSheet('Settings', `<span data-settings></span><div class="sub">Words and grammar progress are saved on this phone${ghCfg().tok?' and backed up to GitHub after every session and once a day':(d.url?' and backed up to Google Drive daily and after every session':'')}.</div>
+  const ft=flagText();
+  openSheet('Settings', `<span data-settings></span><div class="sub">Words and grammar progress are saved on this phone${ghCfg().tok?' and backed up to GitHub after every session and once a day':''}.</div>
   <div class="setrow"><b>${icon('cloud','style="width:18px;height:18px;vertical-align:-3px"')} GitHub backup</b>${ghSettingsHtml()}</div>
-  ${!d.url?'':`<div class="setrow"><b>${icon('cloud','style="width:18px;height:18px;vertical-align:-3px"')} Google Drive backup (older)</b>${d.url
-    ? `<p>On. Saves to Drive → Welsh → Gramadeg backups each day you open the app, and after every lesson.<br>Last saved: <b>${d.last?fmtWhen(d.last):'not yet'}</b>${failedLast?`<br><span class="warn">Last attempt failed (${fmtWhen(d.err)}). It will retry next time you open the app.</span>`:''}</p>
-      <button class="btn blue" onclick="driveSave(true)">Save now</button><button class="btn ghost" onclick="driveRestore()">Restore from Drive</button><button class="btn ghost" onclick="driveDisconnect()">Disconnect</button>`
-    : driveSetupHtml()}</div>`}
   <div class="setrow"><b>Flagged questions (${S.flags.length})</b><p>Copy these and paste them to Claude to fix.</p>
     ${S.flags.length?`<div class="flaglist">${esc(ft)}</div><button class="btn blue" onclick="copyFlags()">Copy flags</button><button class="btn ghost" onclick="clearFlags()">Clear flags</button>`:''}</div>
   <div class="setrow"><b>${icon('camera','style="width:18px;height:18px;vertical-align:-3px"')} Snap</b><p>${aiKey()?'On. Tap the camera, take a photo or pick a screenshot: you get the grammar explained and new words to add.':'Not set up yet.'}</p>

@@ -1,4 +1,4 @@
-"""Gramadeg Words: master vocab TSV + memory hooks -> gramadeg/vocab.json
+"""Cymraeg Words: master vocab TSV + memory hooks -> gramadeg/vocab.json
 
 Usage:  python3 tools/vocab_build.py welsh_vocab_master.tsv mnemonics.tsv
 
@@ -6,6 +6,9 @@ vocab.json is the BASE word list the app starts from. The app is the master copy
 edits and new words made on the phone are stored on the phone (and in its backups)
 and always win over this file. So re-running this script to add a new set of words
 (e.g. V1041-V2000) is safe: new IDs appear in the app, Peter's own edits are kept.
+
+Words added on the phone (A-ids) can sit in the master too, via tools/vocab_sync.py; the app keeps
+using its own copy of those.
 
 Rules (same as the Anki builder):
   * IDs are never changed or reused. They are the key for progress.
@@ -49,7 +52,7 @@ def main(src, hooks_path, out):
     errs, seen, cards = [], set(), []
     for r in rows:
         i = r['ID']
-        if not re.fullmatch(r'V\d{4}', i): errs.append(f'bad ID {i}')
+        if not re.fullmatch(r'[VA]\d{4}', i): errs.append(f'bad ID {i}')   # A-ids: words first added on the phone
         if i in seen: errs.append(f'duplicate ID {i}')
         seen.add(i)
         if r['Type'] not in TYPES: errs.append(f'{i} bad Type {r["Type"]}')

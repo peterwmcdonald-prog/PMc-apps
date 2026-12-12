@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gramadeg-v36';
+const CACHE_NAME = 'gramadeg-v37';
 const APP_SHELL = [
   './',
   './index.html',
@@ -30,7 +30,7 @@ self.addEventListener('activate', event => {
 // Network first, so new content arrives as soon as it's pushed; cache when offline.
 self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
-  if (new URL(event.request.url).origin !== self.location.origin) return; // never touch Drive backup calls
+  if (new URL(event.request.url).origin !== self.location.origin) return; // never touch GitHub backup or Claude calls
   event.respondWith(
     fetch(event.request, {cache: 'no-cache'}).then(res => {   // always ask GitHub for the newest copy
       if (res && res.status === 200) {

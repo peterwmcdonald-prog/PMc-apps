@@ -337,6 +337,30 @@
 .gram-paste:active{background:rgba(0,0,0,.06)}
 .gram-msg{text-align:center;font-size:13.5px;font-weight:700;color:#2e7d32;min-height:0;max-height:0;overflow:hidden;transition:max-height .25s}
 .gram-msg.on{max-height:60px;padding:4px 12px 8px}
+/* GitHub backup */
+.bk-line{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:12px 0 0;background:none;border:0;font-family:'Nunito',sans-serif;font-size:13px;font-weight:800;color:var(--ink-dim);padding:8px;border-radius:12px;cursor:pointer}
+.bk-line:active{background:rgba(0,0,0,.05)}
+.bk-line.late{color:var(--orange-dark)}
+.bk-line.off{color:var(--h1-dark)}
+.gh-overlay{position:fixed;inset:0;z-index:100;background:rgba(20,30,20,.45);display:flex;align-items:flex-end;justify-content:center}
+.gh-overlay[hidden]{display:none}
+.gh-sheet{background:var(--card);width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:16px 18px calc(22px + env(safe-area-inset-bottom));font-size:14.5px;line-height:1.45}
+.gh-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.gh-head b{font-family:'Baloo 2',sans-serif;font-size:20px}
+.gh-head button{background:var(--track);border:0;border-radius:50%;width:34px;height:34px;font-size:20px;line-height:1;color:var(--ink);cursor:pointer}
+.gh-sheet ol{padding-left:20px;margin:8px 0}
+.gh-sheet li{margin-bottom:8px}
+.gh-sheet a{color:var(--h2-dark);font-weight:800}
+.gh-sheet input{width:100%;font:inherit;font-size:15px;padding:11px 12px;border:2px solid var(--card-border);border-radius:12px;margin-top:8px;background:#fff;color:var(--ink)}
+.gh-btn{display:block;width:100%;margin-top:10px;padding:13px;border:0;border-radius:14px;font-family:'Nunito',sans-serif;font-weight:900;font-size:14px;color:#fff;background:var(--h2);box-shadow:0 3px 0 var(--h2-dark);cursor:pointer}
+.gh-btn.ghost{background:var(--track);color:var(--ink);box-shadow:0 3px 0 var(--card-border)}
+.gh-btn:active{transform:translateY(3px);box-shadow:none}
+.gh-small{font-size:12.5px;color:var(--ink-dim);font-weight:700}
+.gh-warn{color:var(--h1-dark);font-weight:800}
+.gh-hist{display:flex;justify-content:space-between;width:100%;text-align:left;background:var(--track);border:0;border-radius:12px;padding:11px 12px;margin-top:8px;font:inherit;color:var(--ink);cursor:pointer}
+.gh-hist span{color:var(--ink-dim);font-weight:700}
+.gh-toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top));transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:800;font-size:13.5px;padding:10px 16px;border-radius:14px;z-index:120;max-width:90vw;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
+.gh-toast.on{opacity:1}
 </style>
 </head>
 <body>
@@ -364,7 +388,7 @@
   </div>
 
   <div class="habit-list" id="habitList"></div>
-  <button class="gram-paste" id="gramPaste">📋 Add Welsh minutes from Gramadeg</button>
+  <button class="gram-paste" id="gramPaste">📋 Add Welsh minutes from Cymraeg</button>
   <div class="gram-msg" id="gramMsg"></div>
 
   <div class="cal-card">
@@ -384,8 +408,9 @@
     <button class="export-btn" id="importBtn">⬆ Restore</button>
   </div>
   <input type="file" id="importFile" accept="application/json" style="display:none;">
+  <button class="bk-line" id="bkLine"></button>
 
-  <footer class="note">Tap a day in the calendar to log it retrospectively. Your data lives only on this device — use Backup to move it elsewhere.</footer>
+  <footer class="note">Tap a day in the calendar to log it retrospectively. Your data lives on this device; set up GitHub backup to keep a copy safe.</footer>
 </div>
 
 <div class="view" id="viewPushups" hidden>
@@ -412,6 +437,11 @@
 </nav>
 
 <div class="confetti-layer" id="confettiLayer"></div>
+<div class="gh-overlay" id="ghOverlay" hidden><div class="gh-sheet" role="dialog" aria-modal="true" aria-labelledby="ghTitle">
+  <div class="gh-head"><b id="ghTitle">GitHub backup</b><button id="ghClose" aria-label="Close">×</button></div>
+  <div id="ghBody"></div>
+</div></div>
+<div class="gh-toast" id="ghToast"></div>
 
 <script>
 const STORAGE_KEY = 'streaksAppData';
@@ -580,6 +610,7 @@ function loadState(){
 function saveState(){
   try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
   catch(e){ console.error('save failed', e); alert('Could not save — your browser storage may be full or blocked.'); }
+  if(typeof ghSoon === 'function') ghSoon();
 }
 
 function getEntry(dateStr, habitId){
@@ -1323,15 +1354,15 @@ document.getElementById('tabHabits').addEventListener('click', ()=>showView('hab
 document.getElementById('tabPushups').addEventListener('click', ()=>showView('pushups'));
 document.getElementById('tabWeight').addEventListener('click', ()=>showView('weight'));
 
-// Gramadeg hands its minutes over on the clipboard ("PMC-GRAMADEG 2026-11-24 12"), because
+// Cymraeg (was Gramadeg) hands its minutes over on the clipboard ("PMC-GRAMADEG 2026-11-24 12"), because
 // home-screen apps on an iPhone can't read each other's storage. Only the difference since the
 // last paste is added, so pasting again later in the day never double-counts.
 function gramMsg(t){ const m = document.getElementById('gramMsg'); m.textContent = t; m.classList.add('on'); clearTimeout(m._h); m._h = setTimeout(()=>m.classList.remove('on'), 4000); }
 document.getElementById('gramPaste').addEventListener('click', async ()=>{
   let txt = '';
-  try{ txt = await navigator.clipboard.readText(); }catch(e){ gramMsg('Could not read the clipboard. Tap “Log in Streaks” in Gramadeg first.'); return; }
+  try{ txt = await navigator.clipboard.readText(); }catch(e){ gramMsg('Could not read the clipboard. Tap “Log in Streaks” in Cymraeg first.'); return; }
   const m = /PMC-GRAMADEG (\d{4}-\d{2}-\d{2}) (\d{1,4})/.exec(txt || '');
-  if(!m || !isValidDateKey(m[1])){ gramMsg('Nothing from Gramadeg on the clipboard. Tap “Log in Streaks” there first.'); return; }
+  if(!m || !isValidDateKey(m[1])){ gramMsg('Nothing from Cymraeg on the clipboard. Tap “Log in Streaks” there first.'); return; }
   const date = m[1], mins = Math.min(1440, parseInt(m[2], 10)), id = 'h1';
   if(!state.entries[date]) state.entries[date] = {};
   const cur = { ...(state.entries[date][id] || {}) };
@@ -1452,6 +1483,148 @@ document.getElementById('importFile').addEventListener('change', e=>{
   };
   reader.readAsText(file);
 });
+
+/* ================= GitHub backup =================
+   Same private repo and key as Cymraeg (pmc-data), file streaks/backup.json.
+   Saves about 20 seconds after a change, when the app goes to the background, and once a day.
+   Every save is a commit, so any earlier version can be put back. The key stays on this device. */
+const GKEY = 'streaks-github', GH_PATH = 'streaks/backup.json', GH_API = 'https://api.github.com', GH_REPO_DEFAULT = 'peterwmcdonald-prog/pmc-data';
+let GH_BUSY = false, GH_TIMER = null, GH_DIRTY = false;
+function ghCfg(){ try{ const d = JSON.parse(localStorage.getItem(GKEY)); return d && typeof d === 'object' ? d : {}; }catch(e){ return {}; } }
+function setGh(o){ try{ localStorage.setItem(GKEY, JSON.stringify(Object.assign(ghCfg(), o))); }catch(e){} }
+const ghHead = (tok, acc) => ({ 'Authorization':'Bearer ' + tok, 'Accept':acc || 'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28' });
+const ghUrl = (g, q) => GH_API + '/repos/' + g.repo + '/contents/' + GH_PATH + (q || '');
+const b64 = str => { const b = new TextEncoder().encode(str); let s = ''; for(let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };
+function timed(url, opts, ms){ const c = new AbortController(); const t = setTimeout(() => c.abort(), ms || 25000); return fetch(url, Object.assign({ signal:c.signal }, opts || {})).finally(() => clearTimeout(t)); }
+function ghToast(t){ const el = document.getElementById('ghToast'); el.textContent = t; el.classList.add('on'); clearTimeout(el._h); el._h = setTimeout(() => el.classList.remove('on'), 3200); }
+function fmtWhen(iso){ if(!iso) return ''; const d = new Date(iso); const t = d.toLocaleTimeString('en-GB', { hour:'2-digit', minute:'2-digit' });
+  if(d.toDateString() === new Date().toDateString()) return 'today, ' + t;
+  if(d.toDateString() === new Date(Date.now() - 864e5).toDateString()) return 'yesterday, ' + t;
+  return d.toLocaleDateString('en-GB', { day:'numeric', month:'short' }) + ', ' + t; }
+const entryDays = st => Object.keys((st && st.entries) || {}).length;
+const progLine = st => entryDays(st) + ' days logged';
+async function ghSha(g){ const r = await timed(ghUrl(g), { headers:ghHead(g.tok, 'application/vnd.github.object+json'), cache:'no-store' }); if(r.status === 404) return null; if(!r.ok) throw r.status; const j = await r.json(); return j.sha || null; }
+async function ghLoad(g, ref){ const r = await timed(ghUrl(g, ref ? '?ref=' + encodeURIComponent(ref) : ''), { headers:ghHead(g.tok, 'application/vnd.github.raw+json'), cache:'no-store' }, 45000); if(r.status === 404) return null; if(!r.ok) throw r.status; return await r.json(); }
+const ghHash = str => { let h = 5381; for(let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return h; };
+function ghSoon(){ const g = ghCfg(); if(!g.tok || ghHash(JSON.stringify(state)) === g.h) return; GH_DIRTY = true; clearTimeout(GH_TIMER); GH_TIMER = setTimeout(() => ghSave(false), 20000); }
+async function ghSave(manual, keep){
+  const g = ghCfg(); if(!g.tok || !g.repo){ if(manual) ghToast('Connect GitHub first'); return false; }
+  if(GH_BUSY) return false; GH_BUSY = true; clearTimeout(GH_TIMER); GH_DIRTY = false;
+  if(manual) ghToast('Saving…');
+  try{
+    const json = JSON.stringify(state), content = b64(json);
+    const msg = 'Streaks backup ' + new Date().toLocaleString('en-GB', { dateStyle:'medium', timeStyle:'short' });
+    const put = sha => timed(ghUrl(g), { method:'PUT', headers:ghHead(g.tok), cache:'no-store', keepalive:!!keep && content.length < 60000,
+      body:JSON.stringify(Object.assign({ message:msg, content }, sha ? { sha } : {})) }, 45000);
+    let r = await put(g.sha || await ghSha(g));
+    if(r.status === 409 || r.status === 422) r = await put(await ghSha(g));   // out of date: fetch the latest and try once more
+    if(r.status === 401 || (r.status === 403 && r.headers.get('x-ratelimit-remaining') !== '0')){ setGh({ err:new Date().toISOString(), errKind:'key' }); if(manual) ghToast('GitHub refused the key – it may have expired'); return false; }
+    if(!r.ok) throw r.status;
+    const j = await r.json();
+    setGh({ sha:(j.content && j.content.sha) || null, h:ghHash(json), last:new Date().toISOString(), lastDay:todayStr(), err:null, errKind:null });
+    if(manual) ghToast('Saved to GitHub');
+    return true;
+  }catch(e){
+    GH_DIRTY = true; setGh({ err:new Date().toISOString(), errKind:'net', sha:null });
+    if(manual) ghToast('GitHub save failed – check signal and try again');
+    return false;
+  }finally{ GH_BUSY = false; renderBk(); if(!document.getElementById('ghOverlay').hidden && document.getElementById('ghBody').dataset.view === 'main') ghOpen(); }
+}
+function ghDaily(){ const g = ghCfg(); if(g.tok && (g.lastDay !== todayStr() || GH_DIRTY) && navigator.onLine !== false) ghSave(false); }
+document.addEventListener('visibilitychange', () => {
+  if(document.visibilityState === 'hidden'){ if(GH_DIRTY && ghCfg().tok) ghSave(false, true); }
+  else ghDaily();
+});
+window.addEventListener('online', ghDaily);
+function applyState(loaded){
+  const clean = sanitizeLoaded(loaded);
+  state.habits = clean.habits; state.entries = clean.entries; state.pushups = clean.pushups; state.weight = clean.weight;
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+  render();
+}
+async function ghConnect(){
+  const tok = (document.getElementById('ghTok').value || '').trim();
+  const repo = (document.getElementById('ghRepo').value || '').trim().replace(/^https?:\/\/github\.com\//, '').replace(/\.git$/, '').replace(/\/+$/, '');
+  if(!/^(github_pat_|ghp_)\w{20,}$/.test(tok)){ ghToast('Paste the key – it starts github_pat_'); return; }
+  if(!/^[\w.-]+\/[\w.-]+$/.test(repo)){ ghToast('Repo should look like your-name/pmc-data'); return; }
+  ghToast('Connecting…');
+  let rr; try{ rr = await timed(GH_API + '/repos/' + repo, { headers:ghHead(tok), cache:'no-store' }); }catch(e){ ghToast('No connection – try again'); return; }
+  if(rr.status === 401){ ghToast('GitHub did not accept that key'); return; }
+  if(rr.status === 403 || rr.status === 404){ ghToast('Can’t see that repo – check its name, and that the key was given access to it'); return; }
+  if(!rr.ok){ ghToast('GitHub replied ' + rr.status + ' – try again'); return; }
+  const info = await rr.json(), g = { tok, repo };
+  let remote = null; try{ remote = await ghLoad(g); }catch(e){ if(e === 401 || e === 403){ ghToast('The key can’t read files – give it Contents: Read and write'); return; } }
+  try{ localStorage.setItem(GKEY, JSON.stringify({ tok, repo })); }catch(e){}
+  if(remote && remote.entries && entryDays(remote) > entryDays(state) && confirm('GitHub has more than this device.\n\nGitHub: ' + progLine(remote) + '\nThis device: ' + progLine(state) + '\n\nPut the GitHub copy on this device?')){
+    applyState(remote); setGh({ last:new Date().toISOString(), lastDay:todayStr() }); ghToast('Restored from GitHub');
+  } else if(await ghSave(false)) ghToast('Connected – first backup saved');
+  else ghToast('Connected, but the first save failed. Check the key has Contents: Read and write');
+  if(info && info.private === false) setTimeout(() => ghToast('That repo is public – make it private on GitHub'), 3400);
+  ghOpen(); renderBk();
+}
+async function ghHistory(){
+  const g = ghCfg(); if(!g.tok) return;
+  let list; try{ const r = await timed(GH_API + '/repos/' + g.repo + '/commits?path=' + encodeURIComponent(GH_PATH) + '&per_page=20', { headers:ghHead(g.tok), cache:'no-store' }); if(!r.ok) throw 0; list = await r.json(); }catch(e){ ghToast('Could not reach GitHub'); return; }
+  if(!Array.isArray(list) || !list.length){ ghToast('No backups on GitHub yet'); return; }
+  const body = document.getElementById('ghBody'); body.dataset.view = 'hist';
+  body.innerHTML = `<p>Every save is kept. Pick one to put back on this device. What's on the device now is saved first, so nothing is lost.</p>
+    ${list.map((c, k) => `<button class="gh-hist" data-ref="${escapeHtml(c.sha)}"><b>${escapeHtml(fmtWhen(c.commit.committer.date))}</b><span>${k === 0 ? 'Latest save' : 'Earlier save'}</span></button>`).join('')}
+    <button class="gh-btn ghost" id="ghBack">Back</button>`;
+  body.querySelectorAll('.gh-hist').forEach(b => b.addEventListener('click', () => ghRestore(b.dataset.ref)));
+  document.getElementById('ghBack').addEventListener('click', ghOpen);
+}
+async function ghRestore(ref){
+  const g = ghCfg(); let remote; ghToast('Loading…');
+  try{ remote = await ghLoad(g, ref); }catch(e){ ghToast('Could not reach GitHub'); return; }
+  if(!remote || !remote.entries){ ghToast('That backup could not be read'); return; }
+  if(!confirm('Put this backup on the device?\n\nBackup: ' + progLine(remote) + '\nThis device now: ' + progLine(state))) return;
+  await ghSave(false);
+  applyState(remote); ghClose(); ghToast('Backup restored');
+  ghSoon();
+}
+function ghDisconnect(){ if(confirm('Stop saving to GitHub? Backups already there are kept.')){ try{ localStorage.removeItem(GKEY); }catch(e){} ghOpen(); renderBk(); } }
+function ghOpen(){
+  const g = ghCfg(), body = document.getElementById('ghBody'); body.dataset.view = 'main';
+  if(!g.tok){
+    let pre = ''; try{ const c = JSON.parse(localStorage.getItem('cymraeg-github')); if(c && c.tok) pre = c.tok; }catch(e){}
+    body.innerHTML = `<p>Off. Uses the same private repo and key as the Cymraeg app.</p>
+    <ol>
+      <li>Copy the key you made for Cymraeg (it starts github_pat_). If you no longer have it, make a new one at <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>: <b>Only select repositories</b> → <b>pmc-data</b>, <b>Contents</b> → <b>Read and write</b>.</li>
+      <li>Paste it here and press Connect.</li>
+    </ol>
+    <p class="gh-small">The key can only read and write pmc-data. It stays on this device and isn't included in backups.</p>
+    <input id="ghTok" type="password" placeholder="github_pat_…" autocomplete="off" autocapitalize="off" spellcheck="false" value="${escapeHtml(pre)}">
+    <input id="ghRepo" value="${escapeHtml(GH_REPO_DEFAULT)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Repo">
+    <button class="gh-btn" id="ghConnectBtn">Connect</button>`;
+    document.getElementById('ghConnectBtn').addEventListener('click', ghConnect);
+  } else {
+    const warn = g.errKind === 'key' ? `<br><span class="gh-warn">GitHub stopped accepting the key (${escapeHtml(fmtWhen(g.err))}). Make a new key and connect again.</span>`
+      : (g.err && (!g.last || g.err > g.last)) ? `<br><span class="gh-warn">Last attempt failed (${escapeHtml(fmtWhen(g.err))}). It tries again next time you open the app.</span>` : '';
+    body.innerHTML = `<p>On. Saves to <b>${escapeHtml(g.repo)}</b> shortly after each change and once a day. Every save is kept.<br>Last saved: <b>${g.last ? escapeHtml(fmtWhen(g.last)) : 'not yet'}</b>${warn}</p>
+      <button class="gh-btn" id="ghSaveBtn">Save now</button><button class="gh-btn ghost" id="ghHistBtn">Restore a backup</button>
+      <button class="gh-btn ghost" id="ghDiscBtn">${g.errKind === 'key' ? 'Remove old key' : 'Disconnect'}</button>`;
+    document.getElementById('ghSaveBtn').addEventListener('click', () => ghSave(true));
+    document.getElementById('ghHistBtn').addEventListener('click', ghHistory);
+    document.getElementById('ghDiscBtn').addEventListener('click', ghDisconnect);
+  }
+  document.getElementById('ghOverlay').hidden = false;
+}
+function ghClose(){ document.getElementById('ghOverlay').hidden = true; }
+document.getElementById('ghClose').addEventListener('click', ghClose);
+document.getElementById('ghOverlay').addEventListener('click', e => { if(e.target.id === 'ghOverlay') ghClose(); });
+document.getElementById('bkLine').addEventListener('click', ghOpen);
+function renderBk(){
+  const el = document.getElementById('bkLine'), g = ghCfg();
+  el.className = 'bk-line';
+  if(!g.tok){ el.classList.add('off'); el.textContent = '☁ Only saved on this device – tap to set up backup'; return; }
+  if(g.errKind === 'key'){ el.classList.add('off'); el.textContent = '☁ Backup key stopped working – tap to fix'; return; }
+  if(!g.last){ el.classList.add('late'); el.textContent = '☁ Not backed up yet'; return; }
+  const days = (Date.now() - new Date(g.last).getTime()) / 864e5;
+  if(days > 2) el.classList.add('late');
+  el.textContent = (days > 2 ? '☁ ' : '✓ ') + 'Backed up ' + fmtWhen(g.last);
+}
+try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(p => { if(!p) navigator.storage.persist(); }).catch(() => {}); }catch(e){}
+renderBk(); ghDaily();
 
 if('serviceWorker' in navigator){
   window.addEventListener('load', ()=>{

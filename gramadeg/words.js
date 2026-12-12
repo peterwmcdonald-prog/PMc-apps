@@ -7,7 +7,7 @@
    always win over vocab.json, so a new vocab.json only ever ADDS words.
    Scheduler: FSRS-6 (same algorithm as Anki's FSRS), with Anki-style learning steps,
    4am day rollover, fuzz, daily new/review limits and Hard<Good<Easy ordering.
-   Progress: localStorage 'gramadeg-words' (+ in the GitHub / Drive backup and backup file).
+   Progress: localStorage 'gramadeg-words' (+ in the GitHub backup and backup file).
    Anki history: anki-history.json (built by tools/anki_import.py), applied once.
    ===================================================================== */
 const WKEY = 'gramadeg-words', ROLL_H = 4, DAY = 864e5, LEARN_AHEAD = 20 * 60e3, ANS_CAP = 60, WLOG_MAX = 30000;
@@ -59,7 +59,8 @@ const dayRec = (n = dnum()) => W.day[n] || (W.day[n] = {n:0, r:0, ok:0});
 let WORDS = [], BYID = {}, KEYS = [], KSET = new Set();
 function wordOf(id){ return BYID[id]; }
 function rebuildWords(){
-  const base = (V && V.cards) || [];
+  // Words added on the phone may also be in vocab.json (copied into the master list); the phone's copy wins.
+  const mine = new Set(W.add.map(a => a.id)), base = ((V && V.cards) || []).filter(b => !mine.has(b.id));
   WORDS = base.concat(W.add).map(b => { const e = W.ed[b.id]; const w = Object.assign({}, b, e || {}); w._edited = !!e; w._added = b.id[0] === 'A'; return w; });
   BYID = {}; WORDS.forEach(w => BYID[w.id] = w);
   const all = WORDS.filter(w => w.status !== 'Dropped'), pri = new Set(W.pri || []);
@@ -522,7 +523,7 @@ function wSettings(){
   <div class="setrow"><b>Word list</b><p>Download every word, with your edits, as a spreadsheet file (TSV) for Claude or Excel.</p><button class="btn blue" onclick="wExportTsv()">Download word list</button></div>
   <div class="setrow"><b>Anki history</b><p>${W.anki ? `Imported ${esc(fmtWhen(W.ankiAt))}.` : 'Not imported yet. Once Claude has added it, it loads here by itself.'}${Array.isArray(c.w) ? ' Using your own FSRS settings from Anki.' : ' Using FSRS default settings.'}</p></div>
   <div class="setrow"><b>Reset word progress</b><button class="btn red" onclick="wResetAll()">Reset all word progress</button></div>
-  <button class="btn ghost" onclick="closeSheet()">Back</button>`, 'Saved on this phone and in your Drive backup.');
+  <button class="btn ghost" onclick="closeSheet()">Back</button>`, 'Saved on this phone and in your GitHub backup.');
 }
 function wResetAll(){ if(confirm('Delete all word progress on this phone? Edits and added words are kept.')){ W.c = {}; W.log = []; W.day = {}; W.secs = {}; W.extra = {}; W.anki = null; wSave(); closeSheet(); renderTab(); } }
 async function wExportTsv(){

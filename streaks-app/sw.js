@@ -1,4 +1,4 @@
-const CACHE_NAME = 'streaks-v12';
+const CACHE_NAME = 'streaks-v13';
 const APP_SHELL = [
   './',
   './index.html',
@@ -26,6 +26,7 @@ self.addEventListener('activate', event => {
 
 self.addEventListener('fetch', event => {
   if(event.request.method !== 'GET') return;
+  if(new URL(event.request.url).origin !== self.location.origin) return; // leave GitHub backup calls alone
   event.respondWith(
     fetch(event.request).then(networkResponse => {
       if(networkResponse && networkResponse.status === 200){
