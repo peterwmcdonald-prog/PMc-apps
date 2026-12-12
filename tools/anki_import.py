@@ -1,7 +1,8 @@
 """Anki review history -> gramadeg/anki-history.json (one-off move from Anki to Gramadeg Words).
 
 Usage:  python3 tools/anki_import.py "Welsh Vocab.apkg"          (deck exported WITH scheduling information)
-Needs:  pip install anki --break-system-packages                  (Anki's own engine reads the file)
+        python3 tools/anki_import.py "collection.colpkg"         (or a whole-collection export)
+Needs:  pip install anki zstandard --break-system-packages                 (Anki's own engine reads the file)
 
 What it does
   * Opens the export with Anki's own code, so card states, due dates and review log are read exactly.
@@ -13,7 +14,7 @@ What it does
   * Writes gramadeg/anki-history.json. The app applies it once (Anki's state wins for every card Anki had
     started; cards Anki never showed keep whatever the phone has).
 """
-import sys, os, json, hashlib, tempfile, datetime, collections, re
+import sys, os, json, hashlib, tempfile, datetime, collections, re, zipfile
 from zoneinfo import ZoneInfo
 from anki.collection import Collection, ImportAnkiPackageRequest, ImportAnkiPackageOptions
 
@@ -34,9 +35,21 @@ def day_start_ms(n):
 def main(src, out, optimise=True):
     raw = open(src, 'rb').read()
     tmp = tempfile.mkdtemp()
-    col = Collection(os.path.join(tmp, 'c.anki2'))
-    col.import_anki_package(ImportAnkiPackageRequest(package_path=os.path.abspath(src),
-                            options=ImportAnkiPackageOptions(with_scheduling=True, merge_notetypes=True)))
+    if src.lower().endswith('.colpkg'):
+        # Whole-collection export: unpack the collection file and open it directly.
+        z, path = zipfile.ZipFile(src), os.path.join(tmp, 'c.anki2')
+        names = z.namelist()
+        if 'collection.anki21b' in names:
+            import zstandard
+            with z.open('collection.anki21b') as f, open(path, 'wb') as o:
+                zstandard.ZstdDecompressor().copy_stream(f, o)
+        else:
+            with open(path, 'wb') as o: o.write(z.read('collection.anki21' if 'collection.anki21' in names else 'collection.anki2'))
+        col = Collection(path)
+    else:
+        col = Collection(os.path.join(tmp, 'c.anki2'))
+        col.import_anki_package(ImportAnkiPackageRequest(package_path=os.path.abspath(src),
+                                options=ImportAnkiPackageOptions(with_scheduling=True, merge_notetypes=True)))
     col.set_config('fsrs', True)
     now = int(datetime.datetime.now(TZ).timestamp() * 1000)
     today_app, today_anki = dnum(now), col.sched.today
