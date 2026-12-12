@@ -13,6 +13,7 @@ function tClean(d){
   if(d.secs && typeof d.secs === 'object') b.secs = d.secs;
   if(Array.isArray(d.topics)) b.topics = d.topics.filter(x => typeof x === 'string').slice(-30);
   if(typeof d.voice === 'string') b.voice = d.voice;
+  if(d.err && typeof d.err === 'object') b.err = d.err;
   return b;
 }
 function tLoad(){ try{ return tClean(JSON.parse(localStorage.getItem(TKEY))); }catch(e){ return tBlank(); } }
@@ -85,11 +86,21 @@ async function tWrite(){
   TX.voice = best.voice; tSave();
   return best;
 }
-// Write the next passage in the background so Start is instant.
+// Keep one passage ready in the background so Start is instant. Tried when the app opens, as soon as the
+// words have loaded, whenever the app comes back to the front, after a Words session, and when the phone is
+// back online. If writing fails it retries (30 s, 2 min, 5 min, then every 10 min while the app is open).
+let T_RETRY = null, T_FAILS = 0;
 function tPrefetch(){
-  if(TX.next || TGEN || !aiKey() || typeof V === 'undefined' || !V || tKnown().length < 60 || navigator.onLine === false) return;
-  TGEN = tWrite().then(p => { TX.next = p; tSave(); }).catch(() => {}).finally(() => { TGEN = null; if(typeof TAB !== 'undefined' && TAB === 'today' && document.querySelector('#home.on')) renderTab(); });
+  if(TX.next || TGEN || !aiKey() || typeof V === 'undefined' || !V || tKnown().length < 60) return;
+  if(navigator.onLine === false || document.hidden){ tRetryLater(); return; }
+  clearTimeout(T_RETRY); T_RETRY = null;
+  TGEN = tWrite().then(p => { TX.next = p; TX.err = null; T_FAILS = 0; tSave(); })
+    .catch(e => { T_FAILS++; TX.err = {msg: String((e && e.message) || 'Could not write a passage'), at: new Date().toISOString()}; tSave(); tRetryLater(); })
+    .finally(() => { TGEN = null; tRefreshCard(); });
+  tRefreshCard();
 }
+function tRetryLater(){ if(T_RETRY) return; const wait = [30, 120, 300][T_FAILS - 1] || (T_FAILS ? 600 : 30); T_RETRY = setTimeout(() => { T_RETRY = null; tPrefetch(); }, wait * 1000); }
+function tRefreshCard(){ if(typeof TAB !== 'undefined' && TAB === 'today' && document.querySelector('#home.on')) renderTab(); }
 
 /* ---------------- Today card ---------------- */
 function transToday(){
@@ -99,7 +110,9 @@ function transToday(){
   else if(typeof V === 'undefined' || !V){ line = 'Loading your words…'; btn = ''; }
   else if(tKnown().length < 60){ line = `Starts once you've begun 60 words (${tKnown().length} so far).`; btn = ''; }
   else if(last){ line = `Done today · ${last.score}%${mins ? ` · ${mins} min` : ''}`; btn = `<button class="btn ghost" onclick="tStart()">${icon('play')}Another passage</button>`; }
-  else { line = TX.next ? `Today: ${esc(TX.next.title_en || TX.next.title)} · about 100 words · ${Math.round((TX.next.cov || 0) * 100)}% your words` : (TGEN ? 'Writing today\'s passage…' : 'About 100 words from your vocab · ~10 min');
+  else { line = TX.next ? `Ready: ${esc(TX.next.title_en || TX.next.title)} · about 100 words · ${Math.round((TX.next.cov || 0) * 100)}% your words`
+      : TGEN ? 'Preparing today\'s passage in the background (about a minute)…'
+      : TX.err ? `Couldn't prepare a passage yet (${esc(TX.err.msg)}). It will keep trying, or tap Start.` : 'About 100 words from your vocab · ~10 min';
     btn = `<button class="btn" style="background:${TCOL}" onclick="tStart()">${icon('play')}Start translation</button>`; }
   const ringFrac = last ? 1 : 0;
   return `<div class="hub-card t"><div class="hc-top"><div class="hc-ring">${ring(ringFrac, TCOL, 54, 6)}<b>${last ? icon('check') : icon('quote')}</b></div>
@@ -117,7 +130,7 @@ async function tStart(){
   const me = TS;
   try{ let p = TGEN ? (await TGEN, TX.next) : null; if(!p) p = await tWrite();
     if(TS !== me){ if(!TX.next){ TX.next = p; tSave(); } return; }   // he left while it was being written: keep it for next time
-    if(TX.next === p){ TX.next = null; tSave(); } TS.p = p; tDraw(); tPrefetch(); }
+    if(TX.next === p) TX.next = null; TX.err = null; tSave(); TS.p = p; tDraw(); tPrefetch(); }
   catch(err){ if(TS !== me) return; $('tbody').innerHTML = `<div class="xload"><p>${esc(err.message || 'Something went wrong')}</p></div>`; $('tfoot').innerHTML = `<button class="btn" style="background:${TCOL}" onclick="tStart()">Try again</button><button class="btn ghost" onclick="tLeave()">Back</button>`; }
 }
 function tPassageHtml(p, marked){
@@ -210,5 +223,6 @@ window.addEventListener('popstate', () => { const on = document.querySelector('.
 document.body.insertAdjacentHTML('beforeend', `<section class="screen" id="trans">
   <div class="lbar"><button class="iconbtn" onclick="tLeave()" aria-label="Stop">${icon('x')}</button><div class="t-head">Translation</div><span class="timer" id="ttimer">0:00</span></div>
   <div class="qwrap" id="tbody"></div><div class="lfoot" id="tfoot"></div></section>`);
-setTimeout(tPrefetch, 4000);
-document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') setTimeout(tPrefetch, 2000); });
+setTimeout(tPrefetch, 3000);
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') setTimeout(tPrefetch, 1500); });
+window.addEventListener('online', () => setTimeout(tPrefetch, 1500));
