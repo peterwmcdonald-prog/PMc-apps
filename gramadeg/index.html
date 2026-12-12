@@ -1774,7 +1774,7 @@ function timed(url, opts, ms=25000){ const c=new AbortController(); const t=setT
 const settingsOpen = () => $('overlay').classList.contains('on') && !!$('sheet').querySelector('[data-settings]');
 // Word progress (Words tab) and Translation ride along in the same backup, under "words" and "trans".
 const withWords = () => Object.assign({}, S, (typeof W==='object' && W) ? {words:W} : {}, (typeof TX==='object' && TX) ? {trans:TX} : {});
-function takeWords(d){ if(d && d.words && typeof wClean==='function'){ W=wClean(d.words); wSave(); rebuildWords(); } if(d && d.trans && typeof tClean==='function'){ TX=tClean(d.trans); tSave(); } }
+function takeWords(d){ if(d && d.words && typeof wClean==='function'){ W=wClean(d.words); wCapIvls(); wSave(); rebuildWords(); } if(d && d.trans && typeof tClean==='function'){ TX=tClean(d.trans); tSave(); } }
 const seenCount = st => Object.values((st&&st.items)||{}).filter(x=>x&&x.seen).length;
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible'){ cloudDaily(); if(C && document.querySelector('#home.on')) renderTop(); } });
 window.addEventListener('online', ()=>cloudDaily());
@@ -1830,6 +1830,9 @@ async function ghConnect(){
   if(more && confirm('GitHub has more progress than this phone.\n\nGitHub: '+progLine(remote)+'\nThis phone: '+progLine(withWords())+'\n\nPut the GitHub copy on this phone?')){
     S=clean(remote); save(); takeWords(remote); renderTab(); toast('Restored from GitHub');
     setGh({last:new Date().toISOString(), lastDay:today()});
+  } else if(more && !confirm('Keep this phone\'s smaller progress instead, and save it to GitHub as the latest copy?\n\nEarlier saves stay in GitHub\'s history. Press Cancel to leave GitHub untouched.')){
+    try{ localStorage.removeItem(GKEY); }catch(e){}
+    toast('Not connected. Your GitHub copy is untouched.');
   } else if(await ghSave(false)) toast('Connected – first backup saved');
   else toast('Connected, but the first save failed. Check the key has Contents: Read and write');
   if(info && info.private===false) setTimeout(()=>toast('That repo is public – make it private on GitHub'),2800);
