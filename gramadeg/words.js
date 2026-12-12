@@ -145,11 +145,11 @@ function step1(key, c, g, now){
   return x;
 }
 // All four outcomes, with Anki's fuzz and its Hard < Good < Easy rules.
-function outcomes(key, now = Date.now()){
+function outcomes(key, now = Date.now(), early = false){
   const c = cs(key), o = [1, 2, 3, 4].map(g => step1(key, c, g, now)), t = dnum(now);
   const f = FUZZ_TEST != null ? FUZZ_TEST : hash(key + ':' + c.reps);
   if(c.st === 2){
-    const prev = c.ivl | 0, [h, g, e] = [o[1], o[2], o[3]];
+    const prev = early ? 0 : c.ivl | 0, [h, g, e] = [o[1], o[2], o[3]];   // reviewing ahead: no floor from the old interval
     h.ivl = withFuzz(h._iv, Math.max(minFuzz(h._iv, prev), 1), f);
     g.ivl = withFuzz(g._iv, Math.max(minFuzz(g._iv, prev), h.ivl + 1), f);
     e.ivl = withFuzz(e._iv, Math.max(minFuzz(e._iv, prev), g.ivl + 1), f);
@@ -191,15 +191,53 @@ function interleave(rev, fresh){
 }
 
 /* ---------------- review session ---------------- */
-function wStart(){
+// Modes: 'due' (today's queue), 'ahead' (real reviews of words due in the next few days),
+// 'hard' and 'dip' (practice only: answers don't change any schedule; minutes still count).
+const wPrac = () => WR && (WR.mode === 'hard' || WR.mode === 'dip');
+function wStart(mode = 'due', days = 1){
   if(!V){ toast('Words are still loading'); return; }
-  const q = counts();
-  WR = {list: interleave(q.rev, q.fresh), cur: null, flipped: false, t0: 0, hid: 0, undo: [], done: 0, ok: 0, nNew: 0, secs: 0, startSecs: wSecs(today())};
-  if(!wPick()){ toast('Nothing due right now'); WR = null; return; }
-  show('wreview'); try{ history.pushState({layer:'wreview'}, ''); }catch(e){}
+  let list;
+  if(mode === 'ahead') list = wAheadKeys(days);
+  else if(mode === 'hard') list = wHardKeys(20);
+  else if(mode === 'dip') list = wDipKeys(20);
+  else { mode = 'due'; const q = counts(); list = interleave(q.rev, q.fresh); }
+  const fromSheet = $('overlay').classList.contains('on');
+  WR = {mode, days, list, total: list.length, cur: null, flipped: false, t0: 0, hid: 0, undo: [], done: 0, ok: 0, nNew: 0, secs: 0, startSecs: wSecs(today()), seen: new Set(), missed: []};
+  if(!wPick()){ toast(mode === 'due' ? 'Nothing due right now' : mode === 'ahead' ? 'Nothing due in that time' : 'No started words yet'); WR = null; return; }
+  if(fromSheet) $('overlay').classList.remove('on');
+  show('wreview'); try{ fromSheet ? history.replaceState({layer:'wreview'}, '') : history.pushState({layer:'wreview'}, ''); }catch(e){}
   wDraw();
 }
+function wStartedKeys(){ return KEYS.filter(k => { const c = cs(k); return c.st > 0 && !c.sus && wordOf(k.slice(0, 5)); }); }
+function wOnePerWord(keys){ const seen = new Set(); return keys.filter(k => { const id = k.slice(0, 5); if(seen.has(id)) return false; seen.add(id); return true; }); }
+function wAheadKeys(days){ const t = dnum(); return wOnePerWord(KEYS.filter(k => { const c = cs(k); return c.st === 2 && !c.sus && c.due > t && c.due <= t + days; }).sort((a, b) => cs(a).due - cs(b).due)); }
+// Hardest: lapses, recent misses (last 60 days) and FSRS difficulty; the worse direction of each word.
+function wHardKeys(n){
+  const t = dnum(), miss = {};
+  for(let i = W.log.length - 1; i >= 0; i--){ const e = W.log[i]; if(t - dnum(e[0]) > 60) break; if(e[2] === 1) miss[e[1]] = (miss[e[1]] || 0) + 1; }
+  const best = {};
+  wStartedKeys().forEach(k => { const c = cs(k), sc = (c.lapses || 0) * 3 + (miss[k] || 0) * 2 + (c.d || 5) + (c.st === 3 ? 3 : 0), id = k.slice(0, 5);
+    if(!best[id] || sc > best[id].sc) best[id] = {k, sc}; });
+  return shuffle(Object.values(best).sort((a, b) => b.sc - a.sc).slice(0, n).map(x => x.k));
+}
+function wDipKeys(n){ return wOnePerWord(shuffle(wStartedKeys())).slice(0, n); }
+function wAheadSheet(){
+  const n = d => wAheadKeys(d).length;
+  openSheet('Review ahead', `<div class="sub">Real reviews of words that are coming up, done early. Their next dates are worked out from today.</div>
+    ${[[1, 'Tomorrow\'s words'], [3, 'Next 3 days'], [7, 'Next 7 days']].map(([d, l]) => { const c = n(d);
+      return `<button class="mode sm${c ? '' : ' disabled'}" onclick="${c ? `wStart('ahead',${d})` : `toast('Nothing due then')`}"><div class="ic" style="background:#0A66C2">${icon('repeat')}</div><div class="tx"><b>${l}</b><span>${c} word${c === 1 ? '' : 's'}</span></div></button>`; }).join('')}
+    <button class="btn ghost" onclick="closeSheet()">Back</button>`);
+}
+function wPracticeHtml(){
+  const ahead = wAheadKeys(1).length, started = wStartedKeys().length;
+  const m = (ic, col, t, s, act, dis) => `<button class="mode sm${dis ? ' disabled' : ''}" onclick="${dis ? `toast('${dis}')` : act}"><div class="ic" style="background:${col}">${icon(ic)}</div><div class="tx"><b>${t}</b><span>${s}</span></div></button>`;
+  return `<div class="sec-h">Extra practice</div>
+    ${m('repeat', '#0A66C2', 'Review ahead', `Do upcoming reviews early. ${ahead} due tomorrow.`, 'wAheadSheet()', started ? '' : 'No words started yet')}
+    ${m('target', '#C9372C', 'Hardest words', 'Your 20 most-missed words. Doesn\'t change their schedule.', "wStart('hard')", started ? '' : 'No words started yet')}
+    ${m('shuffle', '#6B4FA8', 'Lucky dip', '20 random words you\'ve started. Doesn\'t change their schedule.', "wStart('dip')", started ? '' : 'No words started yet')}`;
+}
 function wPick(){
+  if(wPrac()){ const k = WR.list.shift(); if(!k) return false; WR.cur = k; WR.flipped = false; WR.t0 = performance.now(); WR.hid = 0; return true; }
   const now = Date.now(), t = dnum(now);
   const learnDue = KEYS.filter(k => { const c = cs(k); return (c.st === 1 || c.st === 3) && !c.sus && c.due <= now; }).sort((a, b) => cs(a).due - cs(b).due);
   let k = learnDue[0];
@@ -217,7 +255,15 @@ function wRemaining(){
 }
 function wAnswer(g){
   if(!WR || !WR.cur || !WR.flipped) return;
-  const k = WR.cur, now = Date.now(), prev = cs(k), o = outcomes(k, now)[g - 1], t = dnum(now);
+  if(wPrac()){   // practice: tally only; a miss comes back once at the end
+    const k = WR.cur, d = today(), secs = Math.min(ANS_CAP, Math.max(0, (performance.now() - WR.t0 - WR.hid) / 1000)), first = !WR.seen.has(k);
+    WR.seen.add(k); W.secs[d] = Math.round(wSecs(d) + secs); WR.secs += secs;
+    WR.undo.push({k, g, first, secs, d, back: g === 1 && first}); if(WR.undo.length > 20) WR.undo.shift();
+    if(first){ WR.done++; if(g > 1) WR.ok++; else WR.missed.push(k); }
+    if(g === 1 && first) WR.list.push(k);
+    wSave(); if(!wPick()) return wFinish(); return wDraw();
+  }
+  const k = WR.cur, now = Date.now(), prev = cs(k), o = outcomes(k, now, WR.mode === 'ahead')[g - 1], t = dnum(now);
   const secs = Math.min(ANS_CAP, Math.max(0, (performance.now() - WR.t0 - WR.hid) / 1000));
   const rec = dayRec(t), d = today();
   WR.undo.push({k, prev: W.c[k] ? Object.assign({}, W.c[k]) : null, rec: Object.assign({}, rec), t, secs, d, fromList: prev.st === 0 || prev.st === 2});
@@ -233,6 +279,12 @@ function wAnswer(g){
 }
 function wUndo(){
   if(!WR || !WR.undo.length) return;
+  if(wPrac()){ const u = WR.undo.pop();
+    if(u.back){ const i = WR.list.lastIndexOf(u.k); if(i >= 0) WR.list.splice(i, 1); }
+    if(u.first){ WR.seen.delete(u.k); WR.done--; if(u.g > 1) WR.ok--; else WR.missed.pop(); }
+    W.secs[u.d] = Math.max(0, Math.round(wSecs(u.d) - u.secs)); WR.secs -= u.secs;
+    if(WR.cur && WR.cur !== u.k) WR.list.unshift(WR.cur);
+    WR.cur = u.k; WR.flipped = true; WR.t0 = performance.now(); WR.hid = 0; wSave(); show('wreview'); wDraw(); toast('Undone'); return; }
   const u = WR.undo.pop();
   if(u.prev) W.c[u.k] = u.prev; else delete W.c[u.k];
   W.day[u.t] = u.rec; W.log.pop(); W.secs[u.d] = Math.max(0, Math.round(wSecs(u.d) - u.secs)); WR.secs -= u.secs; WR.done--;
@@ -243,6 +295,17 @@ function wUndo(){
 function wFlip(){ if(!WR || WR.flipped) return; WR.flipped = true; wDraw(); }
 function wFinish(){
   wSave(); try{ cloudSave(); }catch(e){}
+  if(wPrac()){
+    const mins = Math.round(WR.secs / 60), tot = welshMinsToday(), mode = WR.mode;
+    const missed = WR.missed.map(k => wordOf(k.slice(0, 5))).filter(Boolean);
+    $('wbody').innerHTML = `<div class="w-done">${mascot('cheer', 'm')}<h1 class="h-title">${WR.ok === WR.done ? 'Perffaith!' : 'Da iawn!'}</h1>
+      <p>${WR.ok} of ${WR.done} right first time · ${mins} min</p><p class="w-dim">Practice only: no schedules changed.</p>
+      ${missed.length ? `<div class="card" style="text-align:left"><h3>Missed</h3><div class="w-list">${missed.map(w => `<button onclick="wEdit('${w.id}')"><span><b>${esc(w.cy)}</b> ${esc(w.en)}</span></button>`).join('')}</div></div>` : ''}
+      ${tot ? `<button class="btn ghost" onclick="logToStreaks(${tot})">${icon('flame')}Log ${tot} min Welsh in Streaks</button>` : ''}
+      <button class="btn ghost" onclick="wStart('${mode}')">${icon('shuffle')}Another round</button>
+      <button class="btn" onclick="wLeave()">Done</button></div>`;
+    $('wfoot').innerHTML = ''; $('wcounts').innerHTML = ''; WR.cur = null; return;
+  }
   const mins = Math.round(WR.secs / 60), pct = WR.done ? Math.round(WR.ok / WR.done * 100) : 0, later = laterLearning();
   const tot = welshMinsToday();
   $('wbody').innerHTML = `<div class="w-done">${mascot('cheer', 'm')}<h1 class="h-title">${WR.done ? 'Da iawn!' : 'All done'}</h1>
@@ -280,14 +343,19 @@ function frontHtml(w, dir){
 }
 function wDraw(){
   const k = WR.cur, w = wordOf(k.slice(0, 5)), dir = k.slice(-1), c = cs(k), rem = wRemaining();
-  const kind = c.st === 0 ? 'n' : c.st === 2 ? 'r' : 'l';
+  const kind = c.st === 0 ? 'n' : c.st === 2 ? 'r' : 'l', prac = wPrac();
+  if(prac){ $('wcounts').innerHTML = `<span class="w-prac">${WR.mode === 'hard' ? 'Hardest words' : 'Lucky dip'} · ${WR.list.length + 1} left</span>`; $('wundo').disabled = !WR.undo.length;
+    if(!w){ WR.cur = null; if(!wPick()) return wFinish(); return wDraw(); }
+    $('wbody').innerHTML = `<div class="w-stage" onclick="wFlip()"><span class="w-tag w-tag-p">Practice</span>${WR.flipped ? backHtml(w, dir) : frontHtml(w, dir)}</div>`;
+    $('wfoot').innerHTML = WR.flipped ? `<div class="w-grades w-grades2"><button class="w-gr w-gr1" onclick="wAnswer(1)">Missed it</button><button class="w-gr w-gr3" onclick="wAnswer(3)">Got it</button></div>` : `<button class="btn blue" onclick="wFlip()">Show answer</button>`;
+    return; }
   $('wcounts').innerHTML = `<span class="wn ${kind === 'n' ? 'on' : ''}">${rem.n + (kind === 'n' ? 1 : 0)}</span><span class="wl ${kind === 'l' ? 'on' : ''}">${rem.l}</span><span class="wr ${kind === 'r' ? 'on' : ''}">${rem.r + (kind === 'r' ? 1 : 0)}</span>`;
   $('wundo').disabled = !WR.undo.length;
   if(!w){ WR.cur = null; if(!wPick()) return wFinish(); return wDraw(); }
-  const tag = c.st === 0 ? '<span class="w-tag w-tag-n">New</span>' : c.st === 2 ? '' : `<span class="w-tag w-tag-l">${c.st === 3 ? 'Relearning' : 'Learning'}</span>`;
+  const tag = c.st === 0 ? '<span class="w-tag w-tag-n">New</span>' : c.st === 2 ? (WR.mode === 'ahead' ? '<span class="w-tag w-tag-p">Early review</span>' : '') : `<span class="w-tag w-tag-l">${c.st === 3 ? 'Relearning' : 'Learning'}</span>`;
   $('wbody').innerHTML = `<div class="w-stage" onclick="wFlip()">${tag}${WR.flipped ? backHtml(w, dir) : frontHtml(w, dir)}</div>`;
   if(!WR.flipped){ $('wfoot').innerHTML = `<button class="btn blue" onclick="wFlip()">Show answer</button>`; return; }
-  const now = Date.now(), o = outcomes(k, now), lab = ['Again', 'Hard', 'Good', 'Easy'];
+  const now = Date.now(), o = outcomes(k, now, WR.mode === 'ahead'), lab = ['Again', 'Hard', 'Good', 'Easy'];
   $('wfoot').innerHTML = `<div class="w-grades">${o.map((x, i) => `<button class="w-gr w-gr${i + 1}" onclick="wAnswer(${i + 1})"><small>${fmtWait(x, now)}</small>${lab[i]}</button>`).join('')}</div>`;
 }
 function wChecked(id){ const w = wordOf(id); if(!w) return; wSetEdit(id, {status:'Draft'}); if(WR && WR.cur) wDraw(); toast('Marked as checked'); }
@@ -329,7 +397,7 @@ function wordsToday(){
     : x.later.length ? `Done for now · ${x.later.length} back at ${new Date(x.later[0]).toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'})}` : `Done for today${mins ? ` · ${mins} min` : ''}`;
   return `<div class="hub-card w"><div class="hc-top"><div class="hc-ring">${ring(x.any ? x.frac : 1, '#0A66C2', 54, 6)}<b>${x.any ? x.r + x.n + x.lNow : icon('check')}</b></div>
     <div><h3>Words</h3><p>${line}</p></div></div>
-    ${x.any ? `<button class="btn blue" onclick="wStart()">${icon('play')}${x.answered ? 'Continue words' : 'Start words'}</button>` : `<button class="btn ghost" onclick="wMore()">${icon('plus')}Learn 10 more words</button>`}</div>`;
+    ${x.any ? `<button class="btn blue" onclick="wStart()">${icon('play')}${x.answered ? 'Continue words' : 'Start words'}</button>` : `<button class="btn ghost" onclick="wMore()">${icon('plus')}Learn 10 more words</button><button class="btn ghost" onclick="go('words')">${icon('target')}More practice</button>`}</div>`;
 }
 function renderWords(){
   const el = $('tab-words'); if(!el) return;
@@ -343,6 +411,7 @@ function renderWords(){
     <p>${x.any ? `About ${x.est} min.` : (later.length ? `Done for now. ${later.length} learning card${later.length > 1 ? 's' : ''} back at ${new Date(later[0]).toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'})}.` : 'All done for today.')}${mins ? ` ${mins} min of words today.` : ''}</p>
     ${x.any ? `<button class="btn" onclick="wStart()">${icon('play')}Start</button>` : `<button class="btn" onclick="wMore()">${icon('plus')}Learn 10 more new words today</button>`}
   </div>
+  ${wPracticeHtml()}
   <div class="w-search"><input id="wq" type="search" placeholder="Find a word (English or Welsh)" autocomplete="off" autocapitalize="off" spellcheck="false" oninput="WQ=this.value;renderWords()" value="">
     <button class="btn sm blue" onclick="wEdit(null)" aria-label="Add a word">${icon('plus')}Add</button></div>
   ${check.length ? `<div class="card"><h3>To check (${check.length})</h3><p class="w-dim">Drafted from your snaps. Open one to fix it, or tick it off on the card.</p><div class="w-list">${check.slice(0, 12).map(w => `<button onclick="wEdit('${w.id}')"><span><b>${esc(w.cy)}</b> ${esc(w.en)}</span>${wStateLabel(w.id + ':f')}</button>`).join('')}</div></div>` : ''}

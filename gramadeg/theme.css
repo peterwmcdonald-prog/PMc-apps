@@ -151,3 +151,8 @@ svg.i{stroke-width:2}
 #lesson.on{height:calc(100vh - env(safe-area-inset-top));height:calc(100dvh - env(safe-area-inset-top));min-height:0}
 #lesson .qwrap{min-height:0;-webkit-overflow-scrolling:touch}
 #lesson .lfoot{position:static}
+
+/* Words extra practice */
+.w-tag-p{background:#EFEAF8;color:#5A3F94}
+.w-prac{font-size:14px;font-weight:600;color:var(--dim)}
+.w-grades2{grid-template-columns:1fr 1fr!important}
