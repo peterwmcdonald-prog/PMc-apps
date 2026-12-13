@@ -52,8 +52,8 @@ svg.i{stroke-width:2}
 .today-h span{font-size:15px}
 .hc-top h3{font-size:20px}
 .hc-top p{color:var(--dim)}
-.hub-card.w .btn{background:var(--blue)}
-.hub-card.g .btn{background:var(--green)}
+.hub-card.w .btn:not(.ghost){background:var(--blue)}
+.hub-card.g .btn:not(.ghost){background:var(--green)}
 
 /* coloured hero blocks become flat area colour */
 .daily{background:var(--green)}

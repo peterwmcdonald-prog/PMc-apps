@@ -1939,7 +1939,7 @@ function resetAll(){ if(confirm('Delete all progress? This cannot be undone.')){
 /* ================= Explain a screenshot ================= */
 // Tap camera → pick screenshot → explanation. Calls the Claude API straight from the phone with the
 // owner's own key. The key lives only in this phone's storage (not in progress backups).
-const AIKEY='gramadeg-ai', BUILD='10 Dec v5';
+const AIKEY='gramadeg-ai', BUILD='13 Dec v1';
 const aiKey = () => { try{ return localStorage.getItem(AIKEY)||''; }catch(e){ return ''; } };
 let SHOT=null; // {url, b64, idx}
 function shotStart(){ if(!aiKey()) return aiSetup(); $('shotFile').click(); }
@@ -1992,7 +1992,7 @@ async function aiCall(body){
     const model=list.find(m=>!tried.includes(m));
     if(!model){ if(!listed){ listed=true; list=await aiModels(); continue; } break; }
     tried.push(model);
-    let r; try{ r=await timed('https://api.anthropic.com/v1/messages',{method:'POST',headers:AIHDR(),body:JSON.stringify(Object.assign({model},body))},90000); }
+    let r; try{ r=await timed('https://api.anthropic.com/v1/messages',{method:'POST',headers:AIHDR(),body:JSON.stringify(Object.assign({model},body))},180000); }
     catch(e){ throw new Error('No connection, or it took too long. Try again.'); }
     const j=await r.json().catch(()=>({}));
     if(r.ok){ try{ localStorage.setItem(AIMODEL,model); }catch(e){} return j; }
