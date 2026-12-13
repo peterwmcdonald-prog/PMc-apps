@@ -193,17 +193,90 @@ function tDraw(){
   $('tbody').innerHTML = `<div class="qkicker" style="color:${TCOL}">${icon('quote')} Translation · ${Math.round((p.cov || 0) * 100)}% your words</div>
     <div class="t-title">${esc(p.title)}</div>
     ${p.sentences.map((s, i) => `<div class="t-item"><div class="t-cy"><i>${i + 1}</i>${esc(s.cy)}</div>
-      <div class="t-ans"><textarea class="typein t-box" data-i="${i}" rows="2" placeholder="Your English" autocapitalize="sentences">${esc(TS.parts[i])}</textarea></div></div>`).join('')}`;
+      <div class="t-ans"><textarea class="typein t-box" data-i="${i}" rows="2" placeholder="Your English" autocapitalize="sentences">${esc(TS.parts[i])}</textarea>
+      <button class="t-mic" data-i="${i}" aria-label="Record sentence ${i + 1}">🎤</button></div></div>`).join('')}`;
   $('tbody').querySelectorAll('.t-box').forEach(el => {
     tGrow(el);
     el.addEventListener('input', () => tSet(+el.dataset.i, el.value));
     el.addEventListener('focus', () => setTimeout(() => el.closest('.t-item').scrollIntoView({block: 'nearest'}), 350));
   });
+  $('tbody').querySelectorAll('.t-mic').forEach(btn => btn.addEventListener('click', () => tMic(+btn.dataset.i, btn)));
   $('trans').classList.add('writing'); tFit();
   $('tfoot').innerHTML = `<button class="btn" style="background:${TCOL}" onclick="tMark()">Mark it</button>`;
 }
 function tGrow(el){ el.style.height = 'auto'; el.style.height = (el.scrollHeight + 2) + 'px'; }
 function tSet(i, v){ TS.parts[i] = v; TS.txt = TS.parts.some(x => x.trim()) ? TS.parts.map((x, n) => `${n + 1}. ${x.trim()}`).join('\n') : ''; }
+/* ---------------- dictation: record here, transcribe with Groq's Whisper ---------------- */
+// iOS refuses its own speech recognition to home-screen apps but allows recording. The key stays on this
+// phone (not in backups) and only the recording of his English is sent.
+const TGKEY = 'cymraeg-groq';
+const tGroqKey = () => { try{ return localStorage.getItem(TGKEY) || ''; }catch(e){ return ''; } };
+let TREC = null, TBUSY = 0;
+function tKeySheet(msg){
+  openSheet('Dictation key', `${msg ? `<p><b>${esc(msg)}</b></p>` : ''}<p>Free, no card needed. Once only:</p>
+    <ol><li>Open <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a> and sign up (Google sign-in works).</li>
+    <li>Tap <b>Create API Key</b>, name it Cymraeg, then copy it.</li><li>Come back and paste it here.</li></ol>
+    <input id="tgk" class="typein" placeholder="gsk_…" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <button class="btn blue" style="margin-top:12px" onclick="tKeySave()">Save key</button><button class="btn ghost" onclick="closeSheet()">Cancel</button>`);
+}
+function tKeySave(){
+  const k = $('tgk').value.trim(); if(!/^gsk_\w{20,}$/.test(k)){ toast('That does not look like a Groq key (starts gsk_)'); return; }
+  try{ localStorage.setItem(TGKEY, k); }catch(e){ toast('Could not save on this phone'); return; }
+  closeSheet(); toast('Saved. Tap a mic to record.');
+}
+function tNote(btn, text){
+  const item = btn.closest('.t-item'); let n = item.querySelector('.t-note');
+  if(!text){ if(n) n.remove(); return; }
+  if(!n) n = item.appendChild(Object.assign(document.createElement('div'), {className: 't-note'}));
+  n.textContent = text;
+}
+// keep = false throws the recording away (leaving or marking).
+function tMicStop(keep){
+  const r = TREC; if(!r) return; r.keep = keep !== false;
+  if(r.rec && r.rec.state !== 'inactive') r.rec.stop(); else r.end();
+}
+async function tMic(i, btn){
+  if(TREC){ const same = TREC.btn === btn; tMicStop(); if(same) return; }
+  if(!tGroqKey()){ tKeySheet(); return; }
+  if(!navigator.mediaDevices || !window.MediaRecorder){ tNote(btn, 'This phone cannot record here. Use the keyboard mic.'); return; }
+  const me = TS, chunks = [], r = {btn, keep: true};
+  r.end = () => { clearTimeout(r.max); clearInterval(r.beat); btn.classList.remove('on'); btn.textContent = '🎤'; if(TREC === r) TREC = null; if(r.stream) r.stream.getTracks().forEach(x => x.stop()); };
+  TREC = r;
+  if(document.activeElement) document.activeElement.blur();
+  tNote(btn, 'Starting…');
+  try{
+    r.stream = await navigator.mediaDevices.getUserMedia({audio: true});
+    if(TREC !== r){ r.stream.getTracks().forEach(x => x.stop()); tNote(btn, ''); return; }   // stopped before it started
+    r.rec = new MediaRecorder(r.stream);
+    r.rec.ondataavailable = e => { if(e.data && e.data.size) chunks.push(e.data); };
+    r.rec.onstop = () => { r.end(); if(r.keep && TS === me) tHear(i, btn, new Blob(chunks, {type: r.rec.mimeType || 'audio/mp4'})); else tNote(btn, ''); };
+    r.rec.start();
+  }catch(e){ r.end(); tNote(btn, e && e.name === 'NotAllowedError' ? 'Microphone not allowed. Say yes when the phone asks, or check Settings.' : 'Could not start recording. Use the keyboard mic.'); return; }
+  btn.classList.add('on'); btn.textContent = '■'; tNote(btn, 'Recording. Tap ■ when done.');
+  r.beat = setInterval(() => { LAST_ACT = Date.now(); }, 5000); LAST_ACT = Date.now();
+  r.max = setTimeout(() => tMicStop(), 60000);
+}
+async function tHear(i, btn, blob){
+  const me = TS;
+  if(blob.size < 1000){ tNote(btn, 'Nothing recorded. Try again.'); return; }
+  const f = new FormData();
+  f.append('file', blob, /webm/.test(blob.type) ? 'a.webm' : /ogg/.test(blob.type) ? 'a.ogg' : 'a.m4a');
+  f.append('model', 'whisper-large-v3'); f.append('language', 'en'); f.append('temperature', '0');
+  tNote(btn, 'Writing it out…'); TBUSY++;
+  try{
+    const r = await timed('https://api.groq.com/openai/v1/audio/transcriptions', {method: 'POST', headers: {'Authorization': 'Bearer ' + tGroqKey()}, body: f}, 30000);
+    if(r.status === 401){ try{ localStorage.removeItem(TGKEY); }catch(e){} tNote(btn, 'Key refused.'); tKeySheet('Groq did not accept that key.'); return; }
+    if(r.status === 429){ tNote(btn, 'Free limit reached for now. Use the keyboard mic.'); return; }
+    if(!r.ok) throw new Error('error ' + r.status);
+    const said = String((await r.json()).text || '').trim();
+    if(TS !== me) return;
+    if(!said){ tNote(btn, 'Heard nothing. Try again.'); return; }
+    const el = $('tbody').querySelector(`.t-box[data-i="${i}"]`); if(!el) return;
+    el.value = (el.value.trim() ? el.value.trim() + ' ' : '') + said; tSet(i, el.value); tGrow(el); tNote(btn, ''); LAST_ACT = Date.now();
+  }catch(e){ tNote(btn, `Could not transcribe (${e.name === 'AbortError' ? 'took too long' : e.message}).`); }
+  finally{ TBUSY--; }
+}
+
 const T_MARK = `You mark Peter's English translation of a Welsh passage. He is an adult learner between Sylfaen and Canolradd. He dictated his English, so ignore punctuation, capitals, filler words and slips that are clearly the phone mishearing English.
 
 Mark meaning, not style: any natural English that carries the same meaning is right, and close paraphrase is fine. What matters: who is doing what, tense and time, negatives and questions, numbers, and the meaning of each content word.
@@ -219,6 +292,7 @@ const T_MTOOL = {name: 'mark', description: 'Return the marking.', input_schema:
   missed: {type: 'array', items: {type: 'object', properties: {seen: {type: 'string'}, cy: {type: 'string'}, id: {type: 'string', description: 'Id from the word list, or an empty string.'}, why: {type: 'string'}}, required: ['seen', 'cy', 'id', 'why']}}},
   required: ['score', 'summary', 'sentences', 'missed']}};
 async function tMark(){
+  if(TREC || TBUSY){ tMicStop(); toast('Just finishing your recording. Tap Mark it again.'); return; }
   const txt = (TS.txt || '').trim();
   if((TS.parts || []).join(' ').trim().split(/\s+/).length < 8){ toast('Say or type your English translation first'); return; }
   const p = TS.p, body = `PASSAGE (numbered, with a reference translation):\n${p.sentences.map((s, i) => `${i + 1}. ${s.cy}\n   ${s.en}`).join('\n')}\n\nWORDS:\n${(p.words || []).map(w => `${w.seen} = ${w.cy} (${w.id || 'new'}) ${w.en}`).join('\n')}\n\nPETER'S TRANSLATION (numbered to match; a blank number means he skipped it):\n${txt}`;
@@ -290,12 +364,14 @@ function tFit(){
 }
 if(window.visualViewport){ visualViewport.addEventListener('resize', tFit); visualViewport.addEventListener('scroll', tFit); }
 function tLeave(){
+  tMicStop(false);
   try{ cloudSave(); }catch(e){}
   if(TS && !TS.res && TS.txt && !confirm('Leave this passage? Your translation so far will be lost.')) return;
   tCount(); TS = null; clearInterval(T_TICK); show('home'); renderTab();
   if(history.state && history.state.layer === 'trans'){ SKIP_POP = true; history.back(); }
 }
-window.addEventListener('popstate', () => { const on = document.querySelector('.screen.on'); if(on && on.id === 'trans' && !$('overlay').classList.contains('on')){ if(TS && !TS.res && TS.txt && !confirm('Leave this passage? Your translation so far will be lost.')){ try{ history.pushState({layer: 'trans'}, ''); }catch(e){} return; } tCount(); TS = null; show('home'); renderTab(); } });
+window.addEventListener('popstate', () => { if(history.state && history.state.layer === 'trans') return;   // only a sheet closed over this screen
+  const on = document.querySelector('.screen.on'); if(on && on.id === 'trans' && !$('overlay').classList.contains('on')){ if(TS && !TS.res && TS.txt && !confirm('Leave this passage? Your translation so far will be lost.')){ try{ history.pushState({layer: 'trans'}, ''); }catch(e){} return; } tCount(); TS = null; show('home'); renderTab(); } });
 
 document.body.insertAdjacentHTML('beforeend', `<section class="screen" id="trans">
   <div class="lbar"><button class="iconbtn" onclick="tLeave()" aria-label="Stop">${icon('x')}</button><div class="t-head">Translation</div><span class="timer" id="ttimer">0:00</span></div>
