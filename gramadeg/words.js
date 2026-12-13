@@ -295,6 +295,7 @@ function wUndo(){
 function wFlip(){ if(!WR || WR.flipped) return; WR.flipped = true; wDraw(); }
 function wFinish(){
   wSave(); try{ cloudSave(); }catch(e){}
+  if(typeof tPrefetch === 'function') tPrefetch();
   if(wPrac()){
     const mins = Math.round(WR.secs / 60), tot = welshMinsToday(), mode = WR.mode;
     const missed = WR.missed.map(k => wordOf(k.slice(0, 5))).filter(Boolean);
