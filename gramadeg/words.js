@@ -318,6 +318,7 @@ function wFinish(){
 }
 function wLeave(){
   if(typeof tPrefetch === 'function') setTimeout(tPrefetch, 500);
+  if(WR && WR.done){ try{ cloudSave(); }catch(e){} }
   WR = null; show('home'); renderTab();
   if(history.state && history.state.layer === 'wreview'){ SKIP_POP = true; history.back(); }
 }

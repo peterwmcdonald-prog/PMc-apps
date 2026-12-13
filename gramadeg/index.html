@@ -900,7 +900,7 @@ function renderToday(){
   h+= (typeof wordsToday==='function') ? wordsToday() : '';
   h+= grammarToday();
   h+= (typeof transToday==='function') ? transToday() : '';
-  if(mins) h+=`<button class="btn ghost" onclick="logToStreaks(${mins})">${icon('flame')}Log ${mins} min Welsh in Streaks</button>`;
+  if(mins) h+=`<button class="btn ghost" onclick="logToStreaks(${mins})">${icon('flame')}Send ${mins} min Welsh to Streaks</button>`;
   h+=`<button class="mode snapmode" onclick="shotStart()"><div class="ic" style="background:#0A66C2;box-shadow:0 4px 0 #08519B">${icon('camera')}</div><div class="tx"><b>Snap some Welsh</b><span>Photo or screenshot: get the grammar explained and pick out new words to learn.</span></div></button>`;
   if(S.explains.length) h+=`<div class="sec-h">Recent snaps</div><div class="card">${S.explains.slice().reverse().slice(0,5).map((e,k)=>`<button class="xhist" onclick="openExplain(${S.explains.length-1-k})"><b>${esc(e.r.welsh||'(photo)')}</b><span>${esc(e.r.english||'')} · ${esc(fmtWhen(e.at))}</span></button>`).join('')}${S.explains.length>5?`<button class="btn sm ghost" style="margin-top:8px" onclick="allSnaps()">All ${S.explains.length} snaps</button>`:''}</div>`;
   h+= C ? examCard() : '';
@@ -1758,6 +1758,7 @@ function confetti(){ return;  // no confetti (Dec 2026)
    Home-screen apps on an iPhone can't see each other's storage, so the minutes go across on the clipboard:
    copy here, then tap 'Add Welsh minutes from Cymraeg' in Streaks. Streaks only ever adds the difference, so pasting twice is safe. */
 async function logToStreaks(mins){
+  if(ghCfg().tok){ const ok=await ghSave(false); toast(ok?'Saved. Open Streaks and the minutes appear.':'Could not save just now. Try again in a moment.'); return; }
   const txt=`PMC-GRAMADEG ${today()} ${mins}`;
   try{ await navigator.clipboard.writeText(txt); toast(`Copied ${mins} min. In Streaks, tap “Add Welsh minutes from Cymraeg”.`); }
   catch(e){ toast('Could not copy. Type '+mins+' min into Welsh in Streaks.'); }
@@ -1939,7 +1940,7 @@ function resetAll(){ if(confirm('Delete all progress? This cannot be undone.')){
 /* ================= Explain a screenshot ================= */
 // Tap camera → pick screenshot → explanation. Calls the Claude API straight from the phone with the
 // owner's own key. The key lives only in this phone's storage (not in progress backups).
-const AIKEY='gramadeg-ai', BUILD='13 Dec v3';
+const AIKEY='gramadeg-ai', BUILD='13 Dec v4';
 const aiKey = () => { try{ return localStorage.getItem(AIKEY)||''; }catch(e){ return ''; } };
 let SHOT=null; // {url, b64, idx}
 function shotStart(){ if(!aiKey()) return aiSetup(); $('shotFile').click(); }
@@ -1987,9 +1988,9 @@ async function aiModels(){
 }
 // Replies are streamed: iPhone drops a request that stays silent for about a minute. Gives up only if nothing
 // arrives for 90 seconds (or after 5 minutes), and rebuilds the same object a non-streamed reply would give.
-async function aiSend(body){
+async function aiSend(body, ms){
   const c=new AbortController(); let idle; const poke=()=>{ clearTimeout(idle); idle=setTimeout(()=>c.abort(),90000); };
-  const cap=setTimeout(()=>c.abort(),300000); poke();
+  const cap=setTimeout(()=>c.abort(),ms||300000); poke();
   try{
     const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:AIHDR(),body:JSON.stringify(Object.assign({},body,{stream:true})),signal:c.signal});
     if(!r.ok) return {r, j:await r.json().catch(()=>({}))};
@@ -2010,16 +2011,18 @@ async function aiSend(body){
     j.content=j.content.filter(Boolean); return {r, j};
   } finally { clearTimeout(idle); clearTimeout(cap); }
 }
-async function aiCall(body){
+async function aiCall(body, opts={}){
   let cached=''; try{ cached=localStorage.getItem(AIMODEL)||''; }catch(e){}
+  if(opts.prefer) cached='';
   let list=cached?[cached]:await aiModels(), tried=[], listed=!cached;
+  if(opts.prefer) list=list.filter(m=>opts.prefer.test(m)).concat(list.filter(m=>!opts.prefer.test(m)));
   for(let n=0; n<8; n++){
     const model=list.find(m=>!tried.includes(m));
     if(!model){ if(!listed){ listed=true; list=await aiModels(); continue; } break; }
     tried.push(model);
-    let r, j; try{ ({r, j}=await aiSend(Object.assign({model},body))); }
+    let r, j; try{ ({r, j}=await aiSend(Object.assign({model},body), opts.cap)); }
     catch(e){ throw new Error('No connection, or it took too long. Try again.'); }
-    if(r.ok){ try{ localStorage.setItem(AIMODEL,model); }catch(e){} return j; }
+    if(r.ok){ if(!opts.prefer){ try{ localStorage.setItem(AIMODEL,model); }catch(e){} } return j; }
     const et=(j.error&&j.error.type)||'', m=(j.error&&j.error.message)||('error '+r.status);
     if(r.status===401) throw new Error('The API key was not accepted. Check the key in Settings.');
     if(/credit balance/i.test(m)) throw new Error('Your Anthropic account is out of credit. Add some under Billing in the console.');

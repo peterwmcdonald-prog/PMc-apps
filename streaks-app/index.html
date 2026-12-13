@@ -388,7 +388,7 @@
   </div>
 
   <div class="habit-list" id="habitList"></div>
-  <button class="gram-paste" id="gramPaste">📋 Add Welsh minutes from Cymraeg</button>
+  <button class="gram-paste" id="gramPaste">Get Welsh minutes from Cymraeg</button>
   <div class="gram-msg" id="gramMsg"></div>
 
   <div class="cal-card">
@@ -1359,6 +1359,7 @@ document.getElementById('tabWeight').addEventListener('click', ()=>showView('wei
 // last paste is added, so pasting again later in the day never double-counts.
 function gramMsg(t){ const m = document.getElementById('gramMsg'); m.textContent = t; m.classList.add('on'); clearTimeout(m._h); m._h = setTimeout(()=>m.classList.remove('on'), 4000); }
 document.getElementById('gramPaste').addEventListener('click', async ()=>{
+  if(ghCfg().tok){ pullWelsh(true); return; }
   let txt = '';
   try{ txt = await navigator.clipboard.readText(); }catch(e){ gramMsg('Could not read the clipboard. Tap “Log in Streaks” in Cymraeg first.'); return; }
   const m = /PMC-GRAMADEG (\d{4}-\d{2}-\d{2}) (\d{1,4})/.exec(txt || '');
@@ -1373,6 +1374,36 @@ document.getElementById('gramPaste').addEventListener('click', async ()=>{
   selectedDate = date; justToggledId = was ? null : id; render(); justToggledId = null;
   gramMsg(add ? `Added ${add} min of grammar to Welsh${date === todayStr() ? '' : ' on ' + date}.` : 'Already added. Nothing new since last time.');
 });
+
+// Welsh minutes straight from the Cymraeg backup on GitHub (same key as this app's own backup). As with
+// pasting, gm records what has already been counted, so nothing is ever added twice.
+function addWelsh(date, mins){
+  if(!state.entries[date]) state.entries[date] = {};
+  const cur = { ...(state.entries[date].h1 || {}) }, add = Math.max(0, mins - (cur.gm || 0));
+  if(!add) return 0;
+  cur.amount = (Number(cur.amount) || 0) + add; cur.gm = mins; cur.done = true;
+  state.entries[date].h1 = cur; return add;
+}
+let CY_BUSY = false;
+async function pullWelsh(manual){
+  const g = ghCfg(); if(!g.tok || !g.repo || CY_BUSY) return false; CY_BUSY = true;
+  try{
+    const r = await timed(GH_API + '/repos/' + g.repo + '/contents/cymraeg/backup.json', { headers:ghHead(g.tok, 'application/vnd.github.raw+json'), cache:'no-store' }, 45000);
+    if(!r.ok) throw r.status;
+    const d = await r.json(), sets = [d.secs, d.words && d.words.secs, d.trans && d.trans.secs].filter(Boolean);
+    let total = 0;
+    new Set(sets.flatMap(s => Object.keys(s))).forEach(date => {
+      if(!isValidDateKey(date)) return;
+      const mins = Math.min(1440, Math.floor(sets.reduce((n, s) => n + (Number(s[date]) || 0), 0) / 60));
+      total += addWelsh(date, mins);
+    });
+    if(total){ saveState(); render(); }
+    if(total || manual) gramMsg(total ? `Added ${total} min from Cymraeg to Welsh.` : 'Up to date. Nothing new from Cymraeg.');
+    return true;
+  }catch(e){ if(manual) gramMsg('Could not fetch from Cymraeg. Check your signal and try again.'); return false; }
+  finally{ CY_BUSY = false; }
+}
+document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') pullWelsh(false); });
 
 function render(){
   renderPushups();
@@ -1633,6 +1664,7 @@ if('serviceWorker' in navigator){
 }
 
 loadState();
+pullWelsh(false);
 </script>
 </body>
 </html>

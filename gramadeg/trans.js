@@ -8,7 +8,7 @@ let TX = tLoad(), TS = null, TGEN = null;   // TS = the session on screen, TGEN 
 function tBlank(){ return {next: null, log: [], secs: {}, topics: []}; }
 function tClean(d){
   const b = tBlank(); if(!d || typeof d !== 'object' || Array.isArray(d)) return b;
-  if(d.next && Array.isArray(d.next.sentences)) b.next = d.next;
+  if(d.next && d.next.v === 2 && Array.isArray(d.next.sentences)) b.next = d.next;
   if(Array.isArray(d.log)) b.log = d.log.filter(x => x && x.at).slice(-200);
   if(d.secs && typeof d.secs === 'object') b.secs = d.secs;
   if(Array.isArray(d.topics)) b.topics = d.topics.filter(x => typeof x === 'string').slice(-30);
@@ -26,6 +26,7 @@ function tKnown(){ return (typeof WORDS !== 'undefined' ? WORDS : []).filter(w =
 function tWordLine(w){ return `${w.id} ${w.cy}${w.n ? ' ~ ' + w.n : ''}${w.s ? ' ~ ' + w.s : ''} = ${w.en}${w.sense ? ' (' + w.sense + ')' : ''}`; }
 
 /* ---------------- writing a passage ---------------- */
+const T_PROOF = `You are a meticulous Welsh proofreader. You are given a passage written for a learner (Sylfaen to Canolradd), its translation and its word list, plus the VOICE it should be in. Check every sentence for: soft, nasal and aspirate mutations; gender and agreement; verb forms and tense; bod constructions; preposition forms; and anything a fluent speaker would find unnatural or translated from English. Correct what is wrong or awkward. Change nothing that is already right, keep the variety of sentence shapes and the new (unknown) words, and keep the translation and word list in step with the Welsh. Return the whole passage, changed or not, by calling the passage tool.`;
 const T_WRITE = `You write Welsh reading passages for Peter, an adult learner between Sylfaen and Canolradd level who is working towards the Canolradd exam. He reads the Welsh and dictates an English translation, so the passage is recognition practice.
 
 Rules:
@@ -33,9 +34,11 @@ Rules:
 - Register: natural, standard modern Welsh as heard on Radio Cymru or read in a learners' magazine. Not formal or literary, and not slangy or full of English.
 - VOICE (given below) says whether this passage is in southern Welsh, northern Welsh, or a conversation between a southern and a northern speaker. Keep each speaker consistent: a southern speaker uses forms like gyda fi, moyn, nawr, mas, mam-gu, o'n i; a northern speaker uses gen i, isio, rŵan, allan, nain, ro'n i, efo.
 - Spelling: standard written forms with the everyday contractions learners see in course books (dw i, mae'n, i'r, o'r); no phonetic dialect spellings.
-- Vocabulary: at least 90% of the content words (nouns, verbs, adjectives, adverbs) must come from KNOWN, in any form. The rest should be guessable. Function words (articles, pronouns, prepositions, conjunctions, forms of bod, particles, numbers) do not count.
+- Vocabulary: about 90% of the content words (nouns, verbs, adjectives, adverbs) come from KNOWN, in any form. About 10% (roughly 5 to 8 words) must deliberately be words NOT in KNOWN, that he can work out from context. Do not write a passage made only of KNOWN words. Function words (articles, pronouns, prepositions, conjunctions, forms of bod, particles, numbers) do not count.
 - Use known words in changed forms on purpose: soft, nasal and aspirate mutations, plurals, conjugated and short-form verbs, contractions ('n, i'r, o'r, mae'n), adjectives after feminine nouns. Recognising known words in disguise is the point.
 - Include several FOCUS words if you can.
+- Vary the sentences. No two in a row may start the same way or have the same shape, and no more than three may be a simple main clause. Across the passage use at least five of: a question; a negative; a clause with pan, os, tra, achos or er; a relative clause (sy, a, lle); rhaid i / cyn i / ar ôl i; a conditional (baswn, byddwn, taswn); an indirect statement (bod, fod); a comparative; a command. Vary sentence length, from about 4 words to about 20.
+- The piece should have a point: something happens, changes or is revealed. Avoid a list of routine actions.
 - Grammar up to Canolradd level: present, short-form past, imperfect, future, conditional, perfect, possessives, prepositions with pronouns.
 - Accuracy matters most. Only write Welsh you are confident is correct.
 
@@ -73,17 +76,29 @@ async function tWrite(){
   const VOICES = ['southern', 'northern', 'a conversation between a southern and a northern speaker'];
   const voice = VOICES[(VOICES.indexOf(TX.voice) + 1) % VOICES.length];
   const user = `VOICE: ${voice}\n\nKNOWN (${known.length} words; id headword ~ other forms = English):\n${known.map(tWordLine).join('\n')}\n\nFOCUS (recently practised): ${focus.map(w => w.cy).join(', ')}\n\nRecent topics to avoid: ${TX.topics.slice(-12).join('; ') || 'none yet'}\n\nWrite today's passage.`;
-  let best = null;
-  for(let n = 0; n < 2; n++){
-    let j; try{ j = await aiCall({max_tokens: 12000, output_config: {effort: 'medium'}, system: T_WRITE, tools: [T_TOOL], tool_choice: {type: 'auto'}, messages: [{role: 'user', content: user}]}); }
-    catch(e){ if(best) break; throw e; }
+  // Draft (a second go if the share of known words is well off 90%), then proofread. Opus at high effort.
+  const ask = async (system, content) => {
+    const j = await aiCall({max_tokens: 20000, output_config: {effort: 'high'}, system, tools: [T_TOOL], tool_choice: {type: 'auto'}, messages: [{role: 'user', content}]}, {prefer: /opus/i, cap: 600000});
     const t = (j.content || []).find(c => c.type === 'tool_use');
-    if(!t || !t.input || !Array.isArray(t.input.sentences) || !t.input.sentences.length) continue;
-    const p = tCheckIds(Object.assign(t.input, {voice, made: new Date().toISOString()})); p.cov = tCoverage(p);
-    if(!best || p.cov > best.cov) best = p;
-    if(p.cov >= 0.85) break;   // close enough to 90%: the gloss may miss a few of his words
+    if(!t || !t.input || !Array.isArray(t.input.sentences) || !t.input.sentences.length) return null;
+    const p = tCheckIds(Object.assign(t.input, {voice, v: 2, made: new Date().toISOString()})); p.cov = tCoverage(p);
+    return p;
+  };
+  const off = p => Math.abs(p.cov - 0.9);
+  let best = null, note = '';
+  for(let n = 0; n < 2; n++){
+    let p; try{ p = await ask(T_WRITE, user + note); } catch(e){ if(best) break; throw e; }
+    if(!p) continue;
+    if(!best || off(p) < off(best)) best = p;
+    if(off(p) <= 0.06) break;
+    note = `\n\nYour last draft had ${Math.round(p.cov * 100)}% of its content words from KNOWN. Aim for 90%: use ${p.cov > 0.9 ? 'more' : 'fewer'} new words.`;
   }
   if(!best) throw new Error('Could not write a passage. Try again.');
+  try{
+    const {title, title_en, topic, sentences, words} = best;
+    const p = await ask(T_PROOF, `VOICE: ${voice}\n\nKNOWN ids:\n${known.map(w => `${w.id} ${w.cy}`).join('\n')}\n\nPASSAGE:\n${JSON.stringify({title, title_en, topic, sentences, words})}`);
+    if(p && p.sentences.length >= sentences.length - 1 && (p.words || []).length) best = p;
+  }catch(e){}   // proofreading failed: keep the draft
   TX.voice = best.voice; tSave();
   return best;
 }
@@ -112,7 +127,7 @@ function transToday(){
   else if(tKnown().length < 60){ line = `Starts once you've begun 60 words (${tKnown().length} so far).`; btn = ''; }
   else if(last){ line = `Done today · ${last.score}%${mins ? ` · ${mins} min` : ''}`; btn = `<button class="btn ghost" onclick="tStart()">${icon('play')}Another passage</button>`; }
   else { line = TX.next ? `Ready: ${esc(TX.next.title_en || TX.next.title)} · about 100 words · ${Math.round((TX.next.cov || 0) * 100)}% your words`
-      : TGEN ? 'Preparing today\'s passage in the background (about a minute)…'
+      : TGEN ? 'Preparing today\'s passage in the background (a few minutes)…'
       : TX.err ? `Couldn't prepare a passage yet (${esc(TX.err.msg)}). It will keep trying, or tap Start.` : 'About 100 words from your vocab · ~10 min';
     btn = `<button class="btn" style="background:${TCOL}" onclick="tStart()">${icon('play')}Start translation</button>`; }
   const ringFrac = last ? 1 : 0;
@@ -123,11 +138,11 @@ function transToday(){
 /* ---------------- the session ---------------- */
 async function tStart(){
   if(!aiKey()){ openSettings(); return; }
-  show('trans'); try{ history.pushState({layer: 'trans'}, ''); }catch(e){}
+  $('trans').classList.remove('writing'); show('trans'); try{ history.pushState({layer: 'trans'}, ''); }catch(e){}
   TS = {p: null, txt: '', res: null, t0: performance.now(), hid: 0, counted: 0};
   tTick();
   if(TX.next){ TS.p = TX.next; TX.next = null; tSave(); tDraw(); tPrefetch(); return; }
-  $('tbody').innerHTML = `<div class="xload"><div class="spin"></div><p>Writing a passage from your words…</p><p class="w-dim">Takes about half a minute.</p></div>`; $('tfoot').innerHTML = '';
+  $('tbody').innerHTML = `<div class="xload"><div class="spin"></div><p>Writing and proofreading a passage…</p><p class="w-dim">Takes a few minutes. Keep the screen on.</p></div>`; $('tfoot').innerHTML = '';
   const me = TS;
   try{ let p = TGEN ? (await TGEN, TX.next) : null; if(!p) p = await tWrite();
     if(TS !== me){ if(!TX.next){ TX.next = p; tSave(); } return; }   // he left while it was being written: keep it for next time
@@ -142,8 +157,9 @@ function tDraw(){
   $('tbody').innerHTML = `<div class="qkicker" style="color:${TCOL}">${icon('quote')} Translation · ${Math.round((p.cov || 0) * 100)}% your words</div>
     ${tPassageHtml(p)}
     <label class="t-lab" for="tin">Your English</label>
-    <textarea id="tin" class="typein t-in" placeholder="Tap here, then the mic on the keyboard, and say your English. Fix any slips before marking." autocapitalize="sentences">${esc(TS.txt)}</textarea>`;
+    <textarea id="tin" class="typein t-in" placeholder="Type or dictate your English" autocapitalize="sentences">${esc(TS.txt)}</textarea>`;
   $('tin').addEventListener('input', e => { TS.txt = e.target.value; });
+  $('trans').classList.add('writing'); tFit();
   $('tfoot').innerHTML = `<button class="btn" style="background:${TCOL}" onclick="tMark()">Mark it</button>`;
 }
 const T_MARK = `You mark Peter's English translation of a Welsh passage. He is an adult learner between Sylfaen and Canolradd. He dictated his English, so ignore punctuation, capitals, filler words and slips that are clearly the phone mishearing English.
@@ -181,6 +197,7 @@ async function tMark(){
 }
 const T_VERD = {right: 'Right', mostly: 'Nearly', wrong: 'Missed', missing: 'Skipped'};
 function tResults(){
+  $('trans').classList.remove('writing');
   const p = TS.p, r = TS.res, byN = TS.byN, known = new Set(tKnown().map(w => w.id));
   const recent = TX.log.slice(-6, -1).map(x => x.score);
   const missed = (r.missed || []).map((m, i) => { const w = m.id && typeof wordOf === 'function' ? wordOf(m.id) : null, k = w && known.has(w.id);
@@ -214,7 +231,16 @@ let T_TICK = null;
 function tTick(){ clearInterval(T_TICK); T_TICK = setInterval(() => { if(!TS || !$('trans').classList.contains('on')){ clearInterval(T_TICK); return; } tCount();
   const m = Math.floor(TS.counted / 60), s = Math.floor(TS.counted % 60); $('ttimer').textContent = m + ':' + String(s).padStart(2, '0'); }, 1000); }
 document.addEventListener('visibilitychange', () => { if(!TS) return; if(document.hidden){ tCount(); TS._h = performance.now(); } else if(TS._h){ TS.hid += performance.now() - TS._h; TS._h = 0; } });
+// While the iPhone keyboard is up, shrink the screen to what is actually visible so the passage stays on show.
+function tFit(){
+  const el = $('trans'), vv = window.visualViewport; if(!el || !vv) return;
+  const kb = el.classList.contains('writing') && el.classList.contains('on') && window.innerHeight - vv.height > 120;
+  el.classList.toggle('kb', kb);
+  el.style.height = kb ? vv.height + 'px' : ''; el.style.top = kb ? vv.offsetTop + 'px' : '';
+}
+if(window.visualViewport){ visualViewport.addEventListener('resize', tFit); visualViewport.addEventListener('scroll', tFit); }
 function tLeave(){
+  try{ cloudSave(); }catch(e){}
   if(TS && !TS.res && TS.txt && !confirm('Leave this passage? Your translation so far will be lost.')) return;
   tCount(); TS = null; clearInterval(T_TICK); show('home'); renderTab();
   if(history.state && history.state.layer === 'trans'){ SKIP_POP = true; history.back(); }
