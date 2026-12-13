@@ -5,10 +5,12 @@
    and missed words link back to Words. State: localStorage 'cymraeg-trans', included in backups as "trans". */
 const TKEY = 'cymraeg-trans', TCOL = '#6B4FA8';
 let TX = tLoad(), TS = null, TGEN = null;   // TS = the session on screen, TGEN = a passage being written
-function tBlank(){ return {next: null, log: [], secs: {}, topics: []}; }
+function tBlank(){ return {stock: [], used: [], log: [], secs: {}, topics: []}; }
 function tClean(d){
   const b = tBlank(); if(!d || typeof d !== 'object' || Array.isArray(d)) return b;
-  if(d.next && d.next.v === 2 && Array.isArray(d.next.sentences)) b.next = d.next;
+  // Spares waiting to be read (older saves held just one, as "next").
+  b.stock = (Array.isArray(d.stock) ? d.stock : d.next ? [d.next] : []).filter(p => p && p.v === 2 && Array.isArray(p.sentences));
+  if(Array.isArray(d.used)) b.used = d.used.filter(x => typeof x === 'string').slice(-200);
   if(Array.isArray(d.log)) b.log = d.log.filter(x => x && x.at).slice(-200);
   if(d.secs && typeof d.secs === 'object') b.secs = d.secs;
   if(Array.isArray(d.topics)) b.topics = d.topics.filter(x => typeof x === 'string').slice(-30);
@@ -106,17 +108,45 @@ async function tWrite(){
 // words have loaded, whenever the app comes back to the front, after a Words session, and when the phone is
 // back online. If writing fails it retries (30 s, 2 min, 5 min, then every 10 min while the app is open).
 let T_RETRY = null, T_FAILS = 0;
-function tPrefetch(){
-  if(TX.next || TGEN || !aiKey() || typeof V === 'undefined' || !V || tKnown().length < 60) return;
+async function tPrefetch(){
+  if(typeof V === 'undefined' || !V || tKnown().length < 60) return;
   if(navigator.onLine === false || document.hidden){ tRetryLater(); return; }
+  await tPull();   // ready-written ones first: they cost nothing
+  if(TX.stock.length >= T_SPARES || TGEN || !aiKey() || document.hidden) return;
   clearTimeout(T_RETRY); T_RETRY = null;
-  TGEN = tWrite().then(p => { TX.next = p; TX.err = null; T_FAILS = 0; tSave(); })
+  let ok = false;
+  TGEN = tWrite().then(p => { TX.stock.push(p); TX.err = null; T_FAILS = 0; ok = true; tSave(); })
     .catch(e => { T_FAILS++; TX.err = {msg: String((e && e.message) || 'Could not write a passage'), at: new Date().toISOString()}; tSave(); tRetryLater(); })
-    .finally(() => { TGEN = null; tRefreshCard(); });
+    .finally(() => { TGEN = null; tRefreshCard(); if(ok) setTimeout(tPrefetch, 2000); });
   tRefreshCard();
 }
 function tRetryLater(){ if(T_RETRY) return; const wait = [30, 120, 300][T_FAILS - 1] || (T_FAILS ? 600 : 30); T_RETRY = setTimeout(() => { T_RETRY = null; tPrefetch(); }, wait * 1000); }
 function tRefreshCard(){ if(typeof TAB !== 'undefined' && TAB === 'today' && document.querySelector('#home.on')) renderTab(); }
+
+/* ---------------- ready-written spares ---------------- */
+// A weekly Claude task writes passages into the private backup repo (cymraeg/passages.json). The phone only
+// reads that file, and remembers what it has used. tools/passages.py is the other half.
+let T_PULL = null;
+function tPull(){
+  if(T_PULL) return T_PULL;
+  const g = typeof ghCfg === 'function' ? ghCfg() : {};
+  if(!g.tok || !g.repo || typeof V === 'undefined' || !V || navigator.onLine === false) return Promise.resolve();
+  T_PULL = timed(`https://api.github.com/repos/${g.repo}/contents/cymraeg/passages.json`, {headers: {'Authorization': 'Bearer ' + g.tok, 'Accept': 'application/vnd.github.raw+json'}, cache: 'no-store'}, 20000)
+    .then(r => r.ok ? r.json() : null).then(d => {
+      const have = new Set(TX.used.concat(TX.stock.map(p => p.id))); let n = 0;
+      ((d && d.passages) || []).forEach(p => {
+        if(!p || !p.id || have.has(p.id) || !Array.isArray(p.sentences) || !p.sentences.length) return;
+        const q = tCheckIds(Object.assign({}, p, {v: 2, batch: true})); q.cov = tCoverage(q); TX.stock.push(q); n++; });
+      if(n){ TX.err = null; tSave(); tRefreshCard(); }
+    }).catch(() => {}).finally(() => { T_PULL = null; });
+  return T_PULL;
+}
+function tTake(){
+  const p = TX.stock.shift(); if(!p) return null;
+  if(p.id) TX.used = TX.used.concat(p.id).slice(-200);
+  tSave(); return p;
+}
+const T_SPARES = 3;
 
 /* ---------------- Today card ---------------- */
 function transToday(){
@@ -126,7 +156,8 @@ function transToday(){
   else if(typeof V === 'undefined' || !V){ line = 'Loading your words…'; btn = ''; }
   else if(tKnown().length < 60){ line = `Starts once you've begun 60 words (${tKnown().length} so far).`; btn = ''; }
   else if(last){ line = `Done today · ${last.score}%${mins ? ` · ${mins} min` : ''}`; btn = `<button class="btn ghost" onclick="tStart()">${icon('play')}Another passage</button>`; }
-  else { line = TX.next ? `Ready: ${esc(TX.next.title_en || TX.next.title)} · about 100 words · ${Math.round((TX.next.cov || 0) * 100)}% your words`
+  else { const nx = TX.stock[0];
+    line = nx ? `Ready: ${esc(nx.title_en || nx.title)} · ${TX.stock.length} waiting`
       : TGEN ? 'Preparing today\'s passage in the background (a few minutes)…'
       : TX.err ? `Couldn't prepare a passage yet (${esc(TX.err.msg)}). It will keep trying, or tap Start.` : 'About 100 words from your vocab · ~10 min';
     btn = `<button class="btn" style="background:${TCOL}" onclick="tStart()">${icon('play')}Start translation</button>`; }
@@ -141,12 +172,14 @@ async function tStart(){
   $('trans').classList.remove('writing'); show('trans'); try{ history.pushState({layer: 'trans'}, ''); }catch(e){}
   TS = {p: null, txt: '', res: null, t0: performance.now(), hid: 0, counted: 0};
   tTick();
-  if(TX.next){ TS.p = TX.next; TX.next = null; tSave(); tDraw(); tPrefetch(); return; }
+  if(TX.stock.length){ TS.p = tTake(); tDraw(); tPrefetch(); return; }
   $('tbody').innerHTML = `<div class="xload"><div class="spin"></div><p>Writing and proofreading a passage…</p><p class="w-dim">Takes a few minutes. Keep the screen on.</p></div>`; $('tfoot').innerHTML = '';
   const me = TS;
-  try{ let p = TGEN ? (await TGEN, TX.next) : null; if(!p) p = await tWrite();
-    if(TS !== me){ if(!TX.next){ TX.next = p; tSave(); } return; }   // he left while it was being written: keep it for next time
-    if(TX.next === p) TX.next = null; TX.err = null; tSave(); TS.p = p; tDraw(); tPrefetch(); }
+  try{ await tPull();
+    if(!TX.stock.length && TGEN) await TGEN;
+    let p = TX.stock.length ? null : await tWrite();
+    if(TS !== me){ if(p){ TX.stock.push(p); tSave(); } return; }   // he left while it was being written: keep it for next time
+    TS.p = p || tTake(); TX.err = null; tSave(); tDraw(); tPrefetch(); }
   catch(err){ if(TS !== me) return; $('tbody').innerHTML = `<div class="xload"><p>${esc(err.message || 'Something went wrong')}</p></div>`; $('tfoot').innerHTML = `<button class="btn" style="background:${TCOL}" onclick="tStart()">Try again</button><button class="btn ghost" onclick="tLeave()">Back</button>`; }
 }
 function tPassageHtml(p, marked){
