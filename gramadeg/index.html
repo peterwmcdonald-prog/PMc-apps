@@ -1939,7 +1939,7 @@ function resetAll(){ if(confirm('Delete all progress? This cannot be undone.')){
 /* ================= Explain a screenshot ================= */
 // Tap camera → pick screenshot → explanation. Calls the Claude API straight from the phone with the
 // owner's own key. The key lives only in this phone's storage (not in progress backups).
-const AIKEY='gramadeg-ai', BUILD='13 Dec v2';
+const AIKEY='gramadeg-ai', BUILD='13 Dec v3';
 const aiKey = () => { try{ return localStorage.getItem(AIKEY)||''; }catch(e){ return ''; } };
 let SHOT=null; // {url, b64, idx}
 function shotStart(){ if(!aiKey()) return aiSetup(); $('shotFile').click(); }
@@ -1985,6 +1985,31 @@ async function aiModels(){
   const ids=(j.data||[]).map(m=>m.id);
   return ids.filter(id=>/sonnet/i.test(id)).concat(ids.filter(id=>/opus/i.test(id)), ids.filter(id=>!/sonnet|opus/i.test(id)));
 }
+// Replies are streamed: iPhone drops a request that stays silent for about a minute. Gives up only if nothing
+// arrives for 90 seconds (or after 5 minutes), and rebuilds the same object a non-streamed reply would give.
+async function aiSend(body){
+  const c=new AbortController(); let idle; const poke=()=>{ clearTimeout(idle); idle=setTimeout(()=>c.abort(),90000); };
+  const cap=setTimeout(()=>c.abort(),300000); poke();
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:AIHDR(),body:JSON.stringify(Object.assign({},body,{stream:true})),signal:c.signal});
+    if(!r.ok) return {r, j:await r.json().catch(()=>({}))};
+    const j={content:[]}, part=[]; let buf='', done=false;
+    const take=line=>{ if(!line.startsWith('data:')) return; const e=JSON.parse(line.slice(5));
+      if(e.type==='content_block_start'){ j.content[e.index]=Object.assign({},e.content_block); part[e.index]=''; }
+      else if(e.type==='content_block_delta'){ const d=e.delta;
+        if(d.type==='text_delta') j.content[e.index].text+=d.text; else if(d.type==='input_json_delta') part[e.index]+=d.partial_json; }
+      else if(e.type==='content_block_stop'){ const b=j.content[e.index]; if(b.type==='tool_use' && part[e.index]){ try{ b.input=JSON.parse(part[e.index]); }catch(x){ b.input=null; } } }
+      else if(e.type==='message_delta') j.stop_reason=e.delta.stop_reason;
+      else if(e.type==='message_stop') done=true;
+      else if(e.type==='error') throw new Error('stream');
+    };
+    const rd=r.body.getReader(), dec=new TextDecoder();
+    for(;;){ const x=await rd.read(); if(x.done) break; poke(); buf+=dec.decode(x.value,{stream:true});
+      const lines=buf.split('\n'); buf=lines.pop(); lines.forEach(take); }
+    if(!done) throw new Error('cut off');
+    j.content=j.content.filter(Boolean); return {r, j};
+  } finally { clearTimeout(idle); clearTimeout(cap); }
+}
 async function aiCall(body){
   let cached=''; try{ cached=localStorage.getItem(AIMODEL)||''; }catch(e){}
   let list=cached?[cached]:await aiModels(), tried=[], listed=!cached;
@@ -1992,15 +2017,15 @@ async function aiCall(body){
     const model=list.find(m=>!tried.includes(m));
     if(!model){ if(!listed){ listed=true; list=await aiModels(); continue; } break; }
     tried.push(model);
-    let r; try{ r=await timed('https://api.anthropic.com/v1/messages',{method:'POST',headers:AIHDR(),body:JSON.stringify(Object.assign({model},body))},180000); }
+    let r, j; try{ ({r, j}=await aiSend(Object.assign({model},body))); }
     catch(e){ throw new Error('No connection, or it took too long. Try again.'); }
-    const j=await r.json().catch(()=>({}));
     if(r.ok){ try{ localStorage.setItem(AIMODEL,model); }catch(e){} return j; }
     const et=(j.error&&j.error.type)||'', m=(j.error&&j.error.message)||('error '+r.status);
     if(r.status===401) throw new Error('The API key was not accepted. Check the key in Settings.');
     if(/credit balance/i.test(m)) throw new Error('Your Anthropic account is out of credit. Add some under Billing in the console.');
     if(r.status===404 || et==='not_found_error'){ if(model===cached){ try{ localStorage.removeItem(AIMODEL); }catch(e){} } continue; }  // that model isn't available: try the next
     if(r.status===429 || r.status===529) throw new Error('Anthropic is busy right now. Try again in a minute.');
+    if(body.output_config && r.status===400 && /effort|output_config/i.test(m)){ body=Object.assign({},body); delete body.output_config; tried.pop(); continue; }
     throw new Error(`Anthropic said (${r.status}, ${model}): ${m}`);
   }
   throw new Error('None of these models worked: '+(tried.join(', ')||'none listed')+'. Check Billing in the console.');

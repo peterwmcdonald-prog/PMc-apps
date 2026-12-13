@@ -75,7 +75,7 @@ async function tWrite(){
   const user = `VOICE: ${voice}\n\nKNOWN (${known.length} words; id headword ~ other forms = English):\n${known.map(tWordLine).join('\n')}\n\nFOCUS (recently practised): ${focus.map(w => w.cy).join(', ')}\n\nRecent topics to avoid: ${TX.topics.slice(-12).join('; ') || 'none yet'}\n\nWrite today's passage.`;
   let best = null;
   for(let n = 0; n < 2; n++){
-    let j; try{ j = await aiCall({max_tokens: 12000, system: T_WRITE, tools: [T_TOOL], tool_choice: {type: 'auto'}, messages: [{role: 'user', content: user}]}); }
+    let j; try{ j = await aiCall({max_tokens: 12000, output_config: {effort: 'medium'}, system: T_WRITE, tools: [T_TOOL], tool_choice: {type: 'auto'}, messages: [{role: 'user', content: user}]}); }
     catch(e){ if(best) break; throw e; }
     const t = (j.content || []).find(c => c.type === 'tool_use');
     if(!t || !t.input || !Array.isArray(t.input.sentences) || !t.input.sentences.length) continue;
@@ -166,7 +166,7 @@ async function tMark(){
   const p = TS.p, body = `PASSAGE (numbered, with a reference translation):\n${p.sentences.map((s, i) => `${i + 1}. ${s.cy}\n   ${s.en}`).join('\n')}\n\nWORDS:\n${(p.words || []).map(w => `${w.seen} = ${w.cy} (${w.id || 'new'}) ${w.en}`).join('\n')}\n\nPETER'S TRANSLATION:\n${txt}`;
   $('tfoot').innerHTML = `<button class="btn" style="background:${TCOL}" disabled>Marking…</button>`;
   try{
-    const j = await aiCall({max_tokens: 8000, system: T_MARK, tools: [T_MTOOL], tool_choice: {type: 'auto'}, messages: [{role: 'user', content: body}]});
+    const j = await aiCall({max_tokens: 8000, output_config: {effort: 'low'}, system: T_MARK, tools: [T_MTOOL], tool_choice: {type: 'auto'}, messages: [{role: 'user', content: body}]});
     const t = (j.content || []).find(c => c.type === 'tool_use'); if(!t || !t.input) throw new Error('The marking did not come back. Try again.');
     if(!TS || TS.p !== p) return;   // he left while it was marking
     TS.res = t.input; tCount();
