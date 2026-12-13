@@ -187,52 +187,23 @@ function tPassageHtml(p, marked){
   return `<div class="t-pass"><div class="t-title">${esc(p.title)}</div>${p.sentences.map((s, i) => `<span class="t-s${marked ? ' v-' + ((marked[i] || {}).verdict || 'none') : ''}">${esc(s.cy)}</span>`).join(' ')}</div>`;
 }
 // One box per sentence, directly under the Welsh (side by side in landscape), so both stay in view and are easy to edit.
-const tHasSR = () => !!(window.SpeechRecognition || window.webkitSpeechRecognition);
 function tDraw(){
   LAST_ACT = Date.now();
   const p = TS.p; TS.parts = TS.parts || p.sentences.map(() => '');
   $('tbody').innerHTML = `<div class="qkicker" style="color:${TCOL}">${icon('quote')} Translation · ${Math.round((p.cov || 0) * 100)}% your words</div>
     <div class="t-title">${esc(p.title)}</div>
     ${p.sentences.map((s, i) => `<div class="t-item"><div class="t-cy"><i>${i + 1}</i>${esc(s.cy)}</div>
-      <div class="t-ans"><textarea class="typein t-box" data-i="${i}" rows="2" placeholder="Your English" autocapitalize="sentences">${esc(TS.parts[i])}</textarea>
-      ${tHasSR() ? `<button class="t-mic" data-i="${i}" aria-label="Dictate sentence ${i + 1} (test)">🎤</button>` : ''}</div></div>`).join('')}`;
+      <div class="t-ans"><textarea class="typein t-box" data-i="${i}" rows="2" placeholder="Your English" autocapitalize="sentences">${esc(TS.parts[i])}</textarea></div></div>`).join('')}`;
   $('tbody').querySelectorAll('.t-box').forEach(el => {
     tGrow(el);
     el.addEventListener('input', () => tSet(+el.dataset.i, el.value));
     el.addEventListener('focus', () => setTimeout(() => el.closest('.t-item').scrollIntoView({block: 'nearest'}), 350));
   });
-  $('tbody').querySelectorAll('.t-mic').forEach(btn => btn.addEventListener('click', () => tMic(+btn.dataset.i, btn)));
   $('trans').classList.add('writing'); tFit();
   $('tfoot').innerHTML = `<button class="btn" style="background:${TCOL}" onclick="tMark()">Mark it</button>`;
 }
 function tGrow(el){ el.style.height = 'auto'; el.style.height = (el.scrollHeight + 2) + 'px'; }
 function tSet(i, v){ TS.parts[i] = v; TS.txt = TS.parts.some(x => x.trim()) ? TS.parts.map((x, n) => `${n + 1}. ${x.trim()}`).join('\n') : ''; }
-// Test: Apple's in-browser speech recognition. It is patchy in home-screen apps, so say so plainly if it does nothing.
-let TREC = null;
-function tMicStop(){ if(TREC){ try{ TREC.stop(); }catch(e){} } }
-function tMic(i, btn){
-  if(TREC){ const same = TREC.btn === btn; tMicStop(); if(same) return; }
-  const SR = window.SpeechRecognition || window.webkitSpeechRecognition, me = TS;
-  const el = $('tbody').querySelector(`.t-box[data-i="${i}"]`), before = el.value.trim();
-  const item = btn.closest('.t-item'), note = item.querySelector('.t-note') || item.appendChild(Object.assign(document.createElement('div'), {className: 't-note'}));
-  const seen = [], say = w => { seen.push(w); note.textContent = 'Mic test: ' + seen.join(' › '); };
-  let rec, quiet, over = false, heard = false;
-  const done = why => { if(over) return; over = true; clearTimeout(quiet); btn.classList.remove('on'); if(TREC === rec) TREC = null;
-    if(why) say(why); if(heard) note.remove(); else say('nothing heard'); };
-  const poke = ms => { clearTimeout(quiet); quiet = setTimeout(() => { try{ rec.abort(); }catch(e){} done('timed out'); }, ms); };
-  try{
-    try{ if(navigator.audioSession) navigator.audioSession.type = 'play-and-record'; }catch(e){}
-    rec = new SR(); rec.lang = 'en-GB'; rec.interimResults = true; rec.continuous = false; rec.btn = btn;
-    rec.onstart = () => say('started'); rec.onaudiostart = () => say('mic on'); rec.onspeechstart = () => say('speech');
-    rec.onresult = e => { if(TS !== me || over) return; heard = true; LAST_ACT = Date.now(); poke(6000);
-      const said = Array.from(e.results).map(r => r[0].transcript).join(' ').replace(/\s+/g, ' ').trim();
-      el.value = (before ? before + ' ' : '') + said; tSet(i, el.value); tGrow(el); };
-    rec.onerror = e => say('error ' + (e.error || ''));
-    rec.onend = () => done();
-    if(document.activeElement) document.activeElement.blur();
-    TREC = rec; btn.classList.add('on'); say('tapped'); rec.start(); poke(10000);
-  }catch(e){ done('could not start: ' + e.message); }
-}
 const T_MARK = `You mark Peter's English translation of a Welsh passage. He is an adult learner between Sylfaen and Canolradd. He dictated his English, so ignore punctuation, capitals, filler words and slips that are clearly the phone mishearing English.
 
 Mark meaning, not style: any natural English that carries the same meaning is right, and close paraphrase is fine. What matters: who is doing what, tense and time, negatives and questions, numbers, and the meaning of each content word.
@@ -248,7 +219,6 @@ const T_MTOOL = {name: 'mark', description: 'Return the marking.', input_schema:
   missed: {type: 'array', items: {type: 'object', properties: {seen: {type: 'string'}, cy: {type: 'string'}, id: {type: 'string', description: 'Id from the word list, or an empty string.'}, why: {type: 'string'}}, required: ['seen', 'cy', 'id', 'why']}}},
   required: ['score', 'summary', 'sentences', 'missed']}};
 async function tMark(){
-  tMicStop();
   const txt = (TS.txt || '').trim();
   if((TS.parts || []).join(' ').trim().split(/\s+/).length < 8){ toast('Say or type your English translation first'); return; }
   const p = TS.p, body = `PASSAGE (numbered, with a reference translation):\n${p.sentences.map((s, i) => `${i + 1}. ${s.cy}\n   ${s.en}`).join('\n')}\n\nWORDS:\n${(p.words || []).map(w => `${w.seen} = ${w.cy} (${w.id || 'new'}) ${w.en}`).join('\n')}\n\nPETER'S TRANSLATION (numbered to match; a blank number means he skipped it):\n${txt}`;
@@ -320,7 +290,6 @@ function tFit(){
 }
 if(window.visualViewport){ visualViewport.addEventListener('resize', tFit); visualViewport.addEventListener('scroll', tFit); }
 function tLeave(){
-  tMicStop();
   try{ cloudSave(); }catch(e){}
   if(TS && !TS.res && TS.txt && !confirm('Leave this passage? Your translation so far will be lost.')) return;
   tCount(); TS = null; clearInterval(T_TICK); show('home'); renderTab();
