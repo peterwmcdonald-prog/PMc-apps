@@ -157,12 +157,19 @@ svg.i{stroke-width:2}
 .w-prac{font-size:14px;font-weight:600;color:var(--dim)}
 .w-grades2{grid-template-columns:1fr 1fr!important}
 
-/* Translation answer screen: passage scrolls on its own, answer box stays below it */
-#trans.writing .qwrap{display:flex;flex-direction:column;overflow:hidden;padding-bottom:8px}
-#trans.writing .qwrap>*{flex:none}
-#trans.writing .qwrap .t-pass{flex:1 1 0;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;margin:6px 0 10px}
-#trans.writing .t-in{height:130px;min-height:0;resize:none}
+/* Translation answer screen: each sentence with its own box; two columns in landscape */
+#trans .t-item{background:#fff;border-radius:14px;padding:12px;margin-bottom:10px}
+#trans .t-item .t-cy{font-size:18px;font-weight:500;line-height:1.5;margin-bottom:8px}
+#trans .t-item .t-cy i{font-style:normal;font-size:12px;color:var(--dim);margin-right:6px}
+#trans .t-ans{display:flex;gap:8px;align-items:flex-start}
+#trans .t-box{flex:1;min-width:0;font-size:17px;line-height:1.4;padding:10px 12px;resize:none;overflow:hidden;background:#F2F2F7}
+#trans .t-mic{flex:none;width:44px;height:44px;border:0;border-radius:12px;background:#F2F2F7;font-size:20px}
+#trans .t-mic.on{background:#FBEAE8;box-shadow:inset 0 0 0 2px #A12A21}
+@media (orientation:landscape){
+  #trans.writing.on{max-width:none;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+  #trans .t-item{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  #trans .t-item .t-cy{margin:0}
+  #trans.kb .lbar{display:none}
+}
 #trans.kb.on{position:fixed;left:0;right:0;z-index:5;background:var(--bg,#F2F2F7);min-height:0}
-#trans.kb .lfoot,#trans.kb .qkicker,#trans.kb .t-lab{display:none}
-#trans.kb .t-pass{font-size:17px;line-height:1.5;padding:12px}
-#trans.kb .t-in{height:100px}
+#trans.kb .lfoot{display:none}

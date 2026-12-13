@@ -152,15 +152,49 @@ async function tStart(){
 function tPassageHtml(p, marked){
   return `<div class="t-pass"><div class="t-title">${esc(p.title)}</div>${p.sentences.map((s, i) => `<span class="t-s${marked ? ' v-' + ((marked[i] || {}).verdict || 'none') : ''}">${esc(s.cy)}</span>`).join(' ')}</div>`;
 }
+// One box per sentence, directly under the Welsh (side by side in landscape), so both stay in view and are easy to edit.
+const tHasSR = () => !!(window.SpeechRecognition || window.webkitSpeechRecognition);
 function tDraw(){
-  const p = TS.p;
+  const p = TS.p; TS.parts = TS.parts || p.sentences.map(() => '');
   $('tbody').innerHTML = `<div class="qkicker" style="color:${TCOL}">${icon('quote')} Translation · ${Math.round((p.cov || 0) * 100)}% your words</div>
-    ${tPassageHtml(p)}
-    <label class="t-lab" for="tin">Your English</label>
-    <textarea id="tin" class="typein t-in" placeholder="Type or dictate your English" autocapitalize="sentences">${esc(TS.txt)}</textarea>`;
-  $('tin').addEventListener('input', e => { TS.txt = e.target.value; });
+    <div class="t-title">${esc(p.title)}</div>
+    ${p.sentences.map((s, i) => `<div class="t-item"><div class="t-cy"><i>${i + 1}</i>${esc(s.cy)}</div>
+      <div class="t-ans"><textarea class="typein t-box" data-i="${i}" rows="2" placeholder="Your English" autocapitalize="sentences">${esc(TS.parts[i])}</textarea>
+      ${tHasSR() ? `<button class="t-mic" data-i="${i}" aria-label="Dictate sentence ${i + 1} (test)">🎤</button>` : ''}</div></div>`).join('')}`;
+  $('tbody').querySelectorAll('.t-box').forEach(el => {
+    tGrow(el);
+    el.addEventListener('input', () => tSet(+el.dataset.i, el.value));
+    el.addEventListener('focus', () => setTimeout(() => el.closest('.t-item').scrollIntoView({block: 'nearest'}), 350));
+  });
+  $('tbody').querySelectorAll('.t-mic').forEach(btn => btn.addEventListener('click', () => tMic(+btn.dataset.i, btn)));
   $('trans').classList.add('writing'); tFit();
   $('tfoot').innerHTML = `<button class="btn" style="background:${TCOL}" onclick="tMark()">Mark it</button>`;
+}
+function tGrow(el){ el.style.height = 'auto'; el.style.height = (el.scrollHeight + 2) + 'px'; }
+function tSet(i, v){ TS.parts[i] = v; TS.txt = TS.parts.some(x => x.trim()) ? TS.parts.map((x, n) => `${n + 1}. ${x.trim()}`).join('\n') : ''; }
+// Test: Apple's in-browser speech recognition. It is patchy in home-screen apps, so say so plainly if it does nothing.
+let TREC = null;
+function tMicStop(){ if(TREC){ try{ TREC.stop(); }catch(e){} } }
+function tMic(i, btn){
+  if(TREC){ const same = TREC.btn === btn; tMicStop(); if(same) return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition, me = TS;
+  const el = $('tbody').querySelector(`.t-box[data-i="${i}"]`), before = el.value.trim();
+  let rec, heard = false, failed = '', quiet;
+  const end = () => { clearTimeout(quiet); btn.classList.remove('on'); if(TREC === rec) TREC = null; };
+  const poke = ms => { clearTimeout(quiet); quiet = setTimeout(() => { if(!heard) failed = 'silent'; try{ rec.abort(); }catch(e){} done(); }, ms); };
+  let over = false;
+  const done = () => { if(over) return; over = true; end();
+    if(failed && failed !== 'aborted') toast(`Mic test: nothing came through (${failed}). Use the keyboard mic.`); };
+  try{
+    rec = new SR(); rec.lang = 'en-GB'; rec.interimResults = true; rec.continuous = true; rec.btn = btn;
+    rec.onresult = e => { if(TS !== me || over) return; heard = true; poke(6000);
+      const said = Array.from(e.results).map(r => r[0].transcript).join(' ').replace(/\s+/g, ' ').trim();
+      el.value = (before ? before + ' ' : '') + said; tSet(i, el.value); tGrow(el); };
+    rec.onerror = e => { if(!heard) failed = e.error || 'error'; };
+    rec.onend = done;
+    if(document.activeElement) document.activeElement.blur();
+    TREC = rec; btn.classList.add('on'); rec.start(); poke(8000);
+  }catch(e){ failed = 'could not start'; done(); }
 }
 const T_MARK = `You mark Peter's English translation of a Welsh passage. He is an adult learner between Sylfaen and Canolradd. He dictated his English, so ignore punctuation, capitals, filler words and slips that are clearly the phone mishearing English.
 
@@ -177,9 +211,10 @@ const T_MTOOL = {name: 'mark', description: 'Return the marking.', input_schema:
   missed: {type: 'array', items: {type: 'object', properties: {seen: {type: 'string'}, cy: {type: 'string'}, id: {type: 'string', description: 'Id from the word list, or an empty string.'}, why: {type: 'string'}}, required: ['seen', 'cy', 'id', 'why']}}},
   required: ['score', 'summary', 'sentences', 'missed']}};
 async function tMark(){
+  tMicStop();
   const txt = (TS.txt || '').trim();
-  if(txt.split(/\s+/).length < 8){ toast('Say or type your English translation first'); return; }
-  const p = TS.p, body = `PASSAGE (numbered, with a reference translation):\n${p.sentences.map((s, i) => `${i + 1}. ${s.cy}\n   ${s.en}`).join('\n')}\n\nWORDS:\n${(p.words || []).map(w => `${w.seen} = ${w.cy} (${w.id || 'new'}) ${w.en}`).join('\n')}\n\nPETER'S TRANSLATION:\n${txt}`;
+  if((TS.parts || []).join(' ').trim().split(/\s+/).length < 8){ toast('Say or type your English translation first'); return; }
+  const p = TS.p, body = `PASSAGE (numbered, with a reference translation):\n${p.sentences.map((s, i) => `${i + 1}. ${s.cy}\n   ${s.en}`).join('\n')}\n\nWORDS:\n${(p.words || []).map(w => `${w.seen} = ${w.cy} (${w.id || 'new'}) ${w.en}`).join('\n')}\n\nPETER'S TRANSLATION (numbered to match; a blank number means he skipped it):\n${txt}`;
   $('tfoot').innerHTML = `<button class="btn" style="background:${TCOL}" disabled>Marking…</button>`;
   try{
     const j = await aiCall({max_tokens: 8000, output_config: {effort: 'low'}, system: T_MARK, tools: [T_MTOOL], tool_choice: {type: 'auto'}, messages: [{role: 'user', content: body}]});
@@ -240,6 +275,7 @@ function tFit(){
 }
 if(window.visualViewport){ visualViewport.addEventListener('resize', tFit); visualViewport.addEventListener('scroll', tFit); }
 function tLeave(){
+  tMicStop();
   try{ cloudSave(); }catch(e){}
   if(TS && !TS.res && TS.txt && !confirm('Leave this passage? Your translation so far will be lost.')) return;
   tCount(); TS = null; clearInterval(T_TICK); show('home'); renderTab();
