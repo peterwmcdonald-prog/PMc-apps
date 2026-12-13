@@ -173,3 +173,4 @@ svg.i{stroke-width:2}
 }
 #trans.kb.on{position:fixed;left:0;right:0;z-index:5;background:var(--bg,#F2F2F7);min-height:0}
 #trans.kb .lfoot{display:none}
+#trans .t-note{font-size:12px;color:var(--dim);margin-top:6px;grid-column:1/-1}

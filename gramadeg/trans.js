@@ -10,6 +10,7 @@ function tClean(d){
   const b = tBlank(); if(!d || typeof d !== 'object' || Array.isArray(d)) return b;
   // Spares waiting to be read (older saves held just one, as "next").
   b.stock = (Array.isArray(d.stock) ? d.stock : d.next ? [d.next] : []).filter(p => p && p.v === 2 && Array.isArray(p.sentences));
+  if(d.fixed) b.fixed = 1;
   if(Array.isArray(d.used)) b.used = d.used.filter(x => typeof x === 'string').slice(-200);
   if(Array.isArray(d.log)) b.log = d.log.filter(x => x && x.at).slice(-200);
   if(d.secs && typeof d.secs === 'object') b.secs = d.secs;
@@ -188,6 +189,7 @@ function tPassageHtml(p, marked){
 // One box per sentence, directly under the Welsh (side by side in landscape), so both stay in view and are easy to edit.
 const tHasSR = () => !!(window.SpeechRecognition || window.webkitSpeechRecognition);
 function tDraw(){
+  LAST_ACT = Date.now();
   const p = TS.p; TS.parts = TS.parts || p.sentences.map(() => '');
   $('tbody').innerHTML = `<div class="qkicker" style="color:${TCOL}">${icon('quote')} Translation · ${Math.round((p.cov || 0) * 100)}% your words</div>
     <div class="t-title">${esc(p.title)}</div>
@@ -212,22 +214,24 @@ function tMic(i, btn){
   if(TREC){ const same = TREC.btn === btn; tMicStop(); if(same) return; }
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition, me = TS;
   const el = $('tbody').querySelector(`.t-box[data-i="${i}"]`), before = el.value.trim();
-  let rec, heard = false, failed = '', quiet;
-  const end = () => { clearTimeout(quiet); btn.classList.remove('on'); if(TREC === rec) TREC = null; };
-  const poke = ms => { clearTimeout(quiet); quiet = setTimeout(() => { if(!heard) failed = 'silent'; try{ rec.abort(); }catch(e){} done(); }, ms); };
-  let over = false;
-  const done = () => { if(over) return; over = true; end();
-    if(failed && failed !== 'aborted') toast(`Mic test: nothing came through (${failed}). Use the keyboard mic.`); };
+  const item = btn.closest('.t-item'), note = item.querySelector('.t-note') || item.appendChild(Object.assign(document.createElement('div'), {className: 't-note'}));
+  const seen = [], say = w => { seen.push(w); note.textContent = 'Mic test: ' + seen.join(' › '); };
+  let rec, quiet, over = false, heard = false;
+  const done = why => { if(over) return; over = true; clearTimeout(quiet); btn.classList.remove('on'); if(TREC === rec) TREC = null;
+    if(why) say(why); if(heard) note.remove(); else say('nothing heard'); };
+  const poke = ms => { clearTimeout(quiet); quiet = setTimeout(() => { try{ rec.abort(); }catch(e){} done('timed out'); }, ms); };
   try{
-    rec = new SR(); rec.lang = 'en-GB'; rec.interimResults = true; rec.continuous = true; rec.btn = btn;
-    rec.onresult = e => { if(TS !== me || over) return; heard = true; poke(6000);
+    try{ if(navigator.audioSession) navigator.audioSession.type = 'play-and-record'; }catch(e){}
+    rec = new SR(); rec.lang = 'en-GB'; rec.interimResults = true; rec.continuous = false; rec.btn = btn;
+    rec.onstart = () => say('started'); rec.onaudiostart = () => say('mic on'); rec.onspeechstart = () => say('speech');
+    rec.onresult = e => { if(TS !== me || over) return; heard = true; LAST_ACT = Date.now(); poke(6000);
       const said = Array.from(e.results).map(r => r[0].transcript).join(' ').replace(/\s+/g, ' ').trim();
       el.value = (before ? before + ' ' : '') + said; tSet(i, el.value); tGrow(el); };
-    rec.onerror = e => { if(!heard) failed = e.error || 'error'; };
-    rec.onend = done;
+    rec.onerror = e => say('error ' + (e.error || ''));
+    rec.onend = () => done();
     if(document.activeElement) document.activeElement.blur();
-    TREC = rec; btn.classList.add('on'); rec.start(); poke(8000);
-  }catch(e){ failed = 'could not start'; done(); }
+    TREC = rec; btn.classList.add('on'); say('tapped'); rec.start(); poke(10000);
+  }catch(e){ done('could not start: ' + e.message); }
 }
 const T_MARK = `You mark Peter's English translation of a Welsh passage. He is an adult learner between Sylfaen and Canolradd. He dictated his English, so ignore punctuation, capitals, filler words and slips that are clearly the phone mishearing English.
 
@@ -293,12 +297,20 @@ function tReview(id, el){ const k = id + ':f', c = W.c[k]; if(c && c.st === 2){ 
 function tNext(id, el){ W.pri = (W.pri || []).filter(x => x !== id).concat(id); wSave(); rebuildWords(); wBadge(); el.outerHTML = '<span class="w-st">learning next</span>'; }
 
 /* ---------------- time on task (only while on screen and visible) ---------------- */
-function tCount(){ if(!TS || !TS.t0) return; const now = performance.now(), s = Math.max(0, (now - TS.t0 - TS.hid) / 1000); TS.t0 = now; TS.hid = 0;
-  const add = Math.min(s, 15 * 60); TS.counted += add; const d = today(); TX.secs[d] = (TX.secs[d] || 0) + add; tSave(); }
+// Time counts only while a passage is on screen and he is doing something: not while one is being written,
+// and not after 90 seconds without a touch, a key or dictated words.
+const T_IDLE = 90000;
+function tCount(){ if(TS) tSave(); }
 let T_TICK = null;
-function tTick(){ clearInterval(T_TICK); T_TICK = setInterval(() => { if(!TS || !$('trans').classList.contains('on')){ clearInterval(T_TICK); return; } tCount();
+function tTick(){ clearInterval(T_TICK); T_TICK = setInterval(() => { if(!TS || !$('trans').classList.contains('on')){ clearInterval(T_TICK); return; }
+  if(!TS.p || document.hidden || Date.now() - LAST_ACT > T_IDLE) return;
+  TS.counted++; const d = today(); TX.secs[d] = (TX.secs[d] || 0) + 1; if(TS.counted % 10 === 0) tSave();
   const m = Math.floor(TS.counted / 60), s = Math.floor(TS.counted % 60); $('ttimer').textContent = m + ':' + String(s).padStart(2, '0'); }, 1000); }
-document.addEventListener('visibilitychange', () => { if(!TS) return; if(document.hidden){ tCount(); TS._h = performance.now(); } else if(TS._h){ TS.hid += performance.now() - TS._h; TS._h = 0; } });
+addEventListener('scroll', () => { if(TS) LAST_ACT = Date.now(); }, {capture: true, passive: true});
+// Before 13 Dec the clock ran while passages were being written and while the app sat idle: put that day right once.
+(() => { const d = '2026-12-13'; if(TX.fixed || !TX.secs[d]) return;
+  const logged = TX.log.filter(x => x.day === d).reduce((n, x) => n + (x.secs || 0), 0);
+  TX.secs[d] = Math.min(TX.secs[d], logged); TX.fixed = 1; tSave(); })();
 // While the iPhone keyboard is up, shrink the screen to what is actually visible so the passage stays on show.
 function tFit(){
   const el = $('trans'), vv = window.visualViewport; if(!el || !vv) return;
