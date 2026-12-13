@@ -1773,7 +1773,11 @@ try{ localStorage.removeItem('gramadeg-drive'); }catch(e){}
 function timed(url, opts, ms=25000){ const c=new AbortController(); const t=setTimeout(()=>c.abort(),ms); return fetch(url, Object.assign({signal:c.signal},opts||{})).finally(()=>clearTimeout(t)); }
 const settingsOpen = () => $('overlay').classList.contains('on') && !!$('sheet').querySelector('[data-settings]');
 // Word progress (Words tab) and Translation ride along in the same backup, under "words" and "trans".
-const withWords = () => Object.assign({}, S, (typeof W==='object' && W) ? {words:W} : {}, (typeof TX==='object' && TX) ? {trans:TX} : {});
+// If words.js / trans.js haven't run yet (e.g. the daily save as the app opens), read their saved copies,
+// so a backup never goes out without them (bug seen 13 Dec 2026).
+const lsJson = k => { try{ const v=JSON.parse(localStorage.getItem(k)); return v && typeof v==='object' ? v : null; }catch(e){ return null; } };
+const withWords = () => { const w=(typeof W==='object' && W) ? W : lsJson('gramadeg-words'), t=(typeof TX==='object' && TX) ? TX : lsJson('cymraeg-trans');
+  return Object.assign({}, S, w ? {words:w} : {}, t ? {trans:t} : {}); };
 function takeWords(d){ if(d && d.words && typeof wClean==='function'){ W=wClean(d.words); wCapIvls(); wSave(); rebuildWords(); } if(d && d.trans && typeof tClean==='function'){ TX=tClean(d.trans); tSave(); } }
 const seenCount = st => Object.values((st&&st.items)||{}).filter(x=>x&&x.seen).length;
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible'){ cloudDaily(); if(C && document.querySelector('#home.on')) renderTop(); } });
@@ -2075,7 +2079,7 @@ async function askFollow(i){
 /* ================= boot ================= */
 $('brandMascot').innerHTML=mascot('happy','mini');
 renderNav();
-cloudDaily();
+window.addEventListener('load', ()=>cloudDaily());   // after words.js and trans.js have loaded
 function loadContent(){
   renderTab();
   timed('content.json',{cache:'no-cache'}).then(r=>{ if(!r.ok) throw 0; return r.json(); }).then(d=>{ if(!d||!Array.isArray(d.units)||!Array.isArray(d.sections)) throw 0; C=d; areaColours(C); if(S.placed && S.placeV<2){ const rows=applyPlacement(placementFromLog(),'place'); S.placeV=2; save(); const n=rows.reduce((a,x)=>a+x.n,0); if(n) setTimeout(()=>toast('Placement re-applied: '+n+' questions moved on'),600); } renderTab(); })
