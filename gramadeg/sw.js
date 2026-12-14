@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gramadeg-v54';
+const CACHE_NAME = 'gramadeg-v55';
 const APP_SHELL = [
   './',
   './index.html',
