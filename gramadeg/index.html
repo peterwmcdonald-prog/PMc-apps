@@ -1976,15 +1976,15 @@ $('shotFile').onchange=async e=>{ const f=e.target.files[0]; e.target.value=''; 
   }catch(err){ openSheet('Snap', `<div class="xload"><p>${esc(err.message||'Something went wrong')}</p><p style="font-size:12px">App version ${BUILD}</p></div><button class="btn blue" onclick="shotStart()">Try another photo</button>${/key/i.test(err.message||'')?'<button class="btn ghost" onclick="aiSetup()">Check the key</button>':''}<button class="btn ghost" onclick="closeSheet()">Close</button>`); }
 };
 const AIHDR = () => ({'content-type':'application/json','x-api-key':aiKey(),'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'});
-const AIMODEL='gramadeg-ai-model';
-// Ask the account which models it can use (newest first). Sonnet first, then the rest.
+const AIMODEL='gramadeg-ai-model-2';   // new name so a remembered Sonnet isn't reused
+// Ask the account which models it can use (newest first). Opus first, then the rest.
 async function aiModels(){
   let r; try{ r=await timed('https://api.anthropic.com/v1/models?limit=100',{headers:AIHDR()},20000); }catch(e){ throw new Error('No connection. Check your signal and try again.'); }
   const j=await r.json().catch(()=>({}));
   if(r.status===401) throw new Error('The API key was not accepted. Check the key in Settings.');
   if(!r.ok) throw new Error('Could not list models: '+((j.error&&j.error.message)||('error '+r.status)));
   const ids=(j.data||[]).map(m=>m.id);
-  return ids.filter(id=>/sonnet/i.test(id)).concat(ids.filter(id=>/opus/i.test(id)), ids.filter(id=>!/sonnet|opus/i.test(id)));
+  return ids.filter(id=>/opus/i.test(id)).concat(ids.filter(id=>/sonnet/i.test(id)), ids.filter(id=>!/sonnet|opus/i.test(id)));
 }
 // Replies are streamed: iPhone drops a request that stays silent for about a minute. Gives up only if nothing
 // arrives for 90 seconds (or after 5 minutes), and rebuilds the same object a non-streamed reply would give.
@@ -2064,7 +2064,7 @@ async function aiExplain(b64){
     tip:{type:'string',description:'One memorable tip. Optional.'},
     units:{type:'array',items:{type:'string'},description:'0–3 unit ids from the list that practise this.'}
   },required:['welsh','english','words','grammar','units']}};
-  const j=await aiCall({max_tokens:6000,system:AI_SYSTEM+units+(mine?`\n\nPeter's word list (headwords he already has as flashcards):\n${mine}`:'')+'\n\nAlways reply by calling the explain tool exactly once. Do not write any other text.',tools:[tool],tool_choice:{type:'auto'},
+  const j=await aiCall({max_tokens:12000,system:AI_SYSTEM+units+(mine?`\n\nPeter's word list (headwords he already has as flashcards):\n${mine}`:'')+'\n\nAlways reply by calling the explain tool exactly once. Do not write any other text.',tools:[tool],tool_choice:{type:'auto'},
     messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:b64}},{type:'text',text:'Explain this using the explain tool.'}]}]});
   const t=(j.content||[]).find(c=>c.type==='tool_use'); if(t&&t.input) return t.input;
   // Fallback: the model answered in text instead. Use JSON if it gave some, otherwise show the text.
@@ -2097,7 +2097,7 @@ async function askFollow(i){
     const ctx=`Earlier you explained a screenshot. Your explanation (JSON): ${JSON.stringify(e.r)}\n${e.fu.map(x=>`Q: ${x.q}\nA: ${x.a}`).join('\n')}\nPeter's follow-up question: ${q}\nAnswer in plain text, short (under 150 words), no markdown.`;
     const content=[{type:'text',text:ctx}];
     if(SHOT && SHOT.idx===i) content.unshift({type:'image',source:{type:'base64',media_type:'image/jpeg',data:SHOT.b64}});
-    const j=await aiCall({max_tokens:700,system:AI_SYSTEM,messages:[{role:'user',content}]});
+    const j=await aiCall({max_tokens:4000,system:AI_SYSTEM,messages:[{role:'user',content}]});
     const a=(j.content||[]).filter(c=>c.type==='text').map(c=>c.text).join('\n').trim()||'(no answer)';
     e.fu.push({q,a}); save(); openExplain(i, true);
     setTimeout(()=>{ const qa=document.querySelectorAll('.xqa'); if(qa.length) qa[qa.length-1].scrollIntoView({block:'center'}); },50);
