@@ -1,0 +1,131 @@
+id	en	sense	cy	type	g	pl	n	s	exCy	exEn	notes	also	hook
+V0653	taxi		tacsi	noun	m	tacsis			Galw tacsi.	Call a taxi.			
+V0654	airport		maes awyr	noun	m	meysydd awyr			Maes Awyr Caerdydd.	Cardiff Airport.			maes (field) + awyr (air) = AIRPORT.
+V0655	ticket		tocyn	noun	m	tocynnau			Tocyn dwyffordd.	A return ticket.	tocyn unffordd = single ticket		TOCK-in: handing the ferryman your TOKEN — the TICKET.
+V0656	journey		taith	noun	f	teithiau			Taith dda!	Have a good journey!	Also = trip, tour, walk		taith (JOURNEY) → teithio (to travel). Taith dda! = Have a good trip!
+V0657	trip	outing	trip	noun	m	tripiau			Trip ysgol.	A school trip.			
+V0658	map		map	noun	m	mapiau			Ar y map.	On the map.			
+V0659	passport		pasbort	noun	m	pasbortau			Ble mae fy mhasbort?	Where's my passport?			
+V0660	suitcase		cês	noun	m	cesys			Cês trwm.	A heavy suitcase.			cês = CASE (suitcase).
+V0661	traffic		traffig	noun	m				Traffig trwm.	Heavy traffic.			
+V0662	driver		gyrrwr	noun	m	gyrwyr			Gyrrwr bws.	A bus driver.	Feminine gyrwraig		gyrru (drive) → gyrrwr = DRIVER.
+V0663	petrol		petrol	noun	m				Mae angen petrol.	We need petrol.			
+V0664	seat		sedd	noun	f	seddi			Ydy'r sedd hon yn rhydd?	Is this seat free?			SEDD: the teacher SAID "SIT" — and every SEAT was taken.
+V0665	platform		platfform	noun	m	platfformau			Platfform dau.	Platform two.			
+V0666	timetable		amserlen	noun	f	amserlenni			Amserlen y bysiau.	The bus timetable.			amser (time) + llen (sheet) = TIMETABLE.
+V0667	distance		pellter	noun	m	pellteroedd			Pellter hir.	A long distance.			pell (far) → pellter = DISTANCE.
+V0668	mile		milltir	noun	f	milltiroedd			Tair milltir.	Three miles.			mil (thousand) + tir (land) = MILE (a thousand paces).
+V0669	walk	noun	tro	noun	m	troeon			Mynd am dro.	Go for a walk.	tro = turn, time, walk		TRO: a WALK — THROW a stick on the walk.
+V0670	tourist		twrist	noun	m	twristiaid			Llawer o dwristiaid.	Lots of tourists.	Also ymwelydd		
+V0671	work	the activity	gwaith	noun	m	gweithiau			Dw i yn y gwaith.	I'm at work.			gwaith (WORK) → gweithio (to work), gweithiwr (worker).
+V0672	job	employment	swydd	noun	f	swyddi			Swydd newydd.	A new job.			swydd (JOB) → swyddfa (office: the job place).
+V0673	company		cwmni	noun	m	cwmnïau			Cwmni mawr.	A big company.	Also = company (people)		cwmni = COMPANY.
+V0674	business		busnes	noun	m	busnesau			Busnes lleol.	A local business.			
+V0675	boss		bòs	noun	m	bosys			Fy mòs.	My boss.	pennaeth = head, chief		
+V0676	colleague		cydweithiwr	noun	m	cydweithwyr			Fy nghydweithwyr.	My colleagues.			cyd (together) + gweithiwr (worker) = COLLEAGUE.
+V0677	meeting		cyfarfod	noun	m	cyfarfodydd			Mae gen i gyfarfod.	I've got a meeting.			cyfarfod (to meet) = MEETING.
+V0678	teacher		athro	noun	m	athrawon			Athro Cymraeg.	A Welsh teacher.	Feminine athrawes		ATH-ro: a TEACHER in a tracksuit, whistle in mouth, coaching the ATHLETES.
+V0679	student		myfyriwr	noun	m	myfyrwyr			Myfyriwr prifysgol.	A university student.	Feminine myfyrwraig		myfyrio (to ponder) → myfyriwr: a STUDENT lost in thought.
+V0680	pupil		disgybl	noun	m	disgyblion			Disgyblion yr ysgol.	The school's pupils.			disgybl ≈ DISCIPLE = PUPIL.
+V0681	class	the group of people learning	dosbarth	noun	m	dosbarthiadau			Mae deg o bobl yn y dosbarth.	There are ten people in the class.	Dosbarth = the class you belong to or go to (the group). Gwers = one lesson, what you're taught. Cwrs = the whole course.		DOSS-barth: CLASS — DOZE in class.
+V0682	lesson	one session's teaching	gwers	noun	f	gwersi			Yn y wers heddiw, dyn ni'n dysgu'r amser gorffennol.	In today's lesson, we're learning the past tense.	Gwers = one lesson (also a lesson learnt). Feminine: y wers. Dosbarth = the class (the group).		GWERS: the WORST LESSON ever — double maths on a Friday.
+V0683	course	a whole series of lessons	cwrs	noun	m	cyrsiau			Cwrs Sylfaen.	Foundation course.			
+V0684	university		prifysgol	noun	f	prifysgolion			Prifysgol Caerdydd.	Cardiff University.			prif (chief) + ysgol (school) = UNIVERSITY.
+V0685	college		coleg	noun	m	colegau			Yn y coleg.	At college.			
+V0686	exam		arholiad	noun	m	arholiadau			Arholiad Sylfaen.	Foundation exam.			ar-HOL-yad: rows of silent desks in the EXAM HALL.
+V0687	test		prawf	noun	m	profion			Prawf gyrru.	Driving test.			prawf ≈ PROOF = TEST.
+V0688	homework		gwaith cartref	noun	m				Gwnewch eich gwaith cartref.	Do your homework.			gwaith (work) + cartref (home) = HOMEWORK.
+V0689	book		llyfr	noun	m	llyfrau			Llyfr da.	A good book.			llyfr ≈ LIBER (Latin) / LIBRARY = BOOK.
+V0690	page		tudalen	noun	f	tudalennau			Tudalen deg.	Page ten.			tid-AL-en: the PAGES of a book riffling like a TIDE coming in.
+V0691	paper		papur	noun	m	papurau			Darn o bapur.	A piece of paper.	papur newydd = newspaper		
+V0692	pen		beiro	noun	m	beiros			Oes beiro gyda ti?	Have you got a pen?	Also pen ysgrifennu		beiro = BIRO = PEN.
+V0693	pencil		pensil	noun	m	pensiliau			Pensil a phapur.	Pencil and paper.			
+V0694	word		gair	noun	m	geiriau			Gair newydd.	A new word.			gair (WORD) → geiriadur (dictionary), cyfrinair (password: secret word).
+V0695	sentence		brawddeg	noun	f	brawddegau			Brawddeg fer.	A short sentence.			BRAU-theg: your BROTHER in the dock as the judge reads his SENTENCE.
+V0696	question		cwestiwn	noun	m	cwestiynau			Mae gen i gwestiwn.	I've got a question.			
+V0697	answer		ateb	noun	m	atebion			Yr ateb cywir.	The right answer.			AT-eb: the tide table gives the ANSWER: low water AT EBB.
+V0698	language		iaith	noun	f	ieithoedd			Iaith Gymraeg.	The Welsh language.			iaith (LANGUAGE) → cyfieithu (translate), ieithoedd (languages).
+V0699	learner		dysgwr	noun	m	dysgwyr			Dysgwr Cymraeg.	A Welsh learner.	Feminine dysgwraig		dysgu (learn) → dysgwr = LEARNER.
+V0700	mistake		camgymeriad	noun	m	camgymeriadau			Dim ots am gamgymeriadau.	Never mind mistakes.			cam (wrong) + gymeriad (taking) = MISTAKE (mis-take!).
+V0701	example		enghraifft	noun	f	enghreifftiau			Er enghraifft.	For example.			ENG-hryfft: EXAMPLE — ENGLISH RIFF.
+V0702	problem		problem	noun	f	problemau			Dim problem!	No problem!			
+V0703	idea		syniad	noun	m	syniadau			Syniad da!	Good idea!			SUN-yad: IDEA — SUNNY idea.
+V0704	information		gwybodaeth	noun	f				Mwy o wybodaeth.	More information.			gwybod (know) → gwybodaeth = INFORMATION.
+V0705	list		rhestr	noun	f	rhestrau			Rhestr siopa.	Shopping list.			HRESTR: a shopping LIST stuck on the dashboard at a motorway REST stop.
+V0706	form	document	ffurflen	noun	f	ffurflenni			Llenwch y ffurflen.	Fill in the form.			ffurflen ≈ FORM.
+V0707	email		e-bost	noun	m	e-byst			Anfonwch e-bost.	Send an email.			e-bost = E-POST = EMAIL.
+V0708	letter	mail	llythyr	noun	m	llythyrau			Llythyr pwysig.	An important letter.			llythyr ≈ LITERA = LETTER (mail).
+V0709	letter	of alphabet	llythyren	noun	f	llythrennau			Llythyren fawr.	A capital letter.			llythyren: one LETTER of the alphabet (-en = one).
+V0710	message		neges	noun	f	negeseuon			Neges destun.	A text message.			NEG-es: a NEGATIVE MESSAGE pinging on your phone.
+V0711	government		llywodraeth	noun	f	llywodraethau			Llywodraeth Cymru.	Welsh Government.			llywodraethu (govern) → llywodraeth = GOVERNMENT.
+V0712	salary		cyflog	noun	m	cyflogau			Cyflog da.	A good salary.			KUV-log: a Dutch worker paid his SALARY in CLOGS.
+V0713	money		arian	noun	m				Does dim arian gyda fi.	I don't have any money.	Also = silver		AR-yan: MONEY — silver, ARGENT.
+V0714	price		pris	noun	m	prisiau			Beth yw'r pris?	What's the price?			
+V0715	pound	money	punt	noun	f	punnoedd			Pum punt.	Five pounds.	After numbers stays singular: deg punt		
+V0716	penny		ceiniog	noun	f	ceiniogau			Deg ceiniog.	Ten pence.			KAIN-yog: a shiny PENNY — a COIN dropped in your YOGURT.
+V0717	change	coins back	newid	noun	m				Cadwch y newid.	Keep the change.			NEW-id: CHANGE — something NEW.
+V0718	card	bank card	cerdyn	noun	m	cardiau			Cerdyn banc.	Bank card.	Also = greetings card: cerdyn pen-blwydd		
+V0719	cash		arian parod	noun	m				Arian parod neu gerdyn?	Cash or card?			arian (money) + parod (ready) = ready money = CASH.
+V0720	receipt		derbynneb	noun	f	derbynebau			Ga i dderbynneb?	Can I have a receipt?			derbyn (receive) → derbynneb = RECEIPT.
+V0721	bill		bil	noun	m	biliau			Ga i'r bil, plîs?	Can I have the bill, please?			
+V0722	sale	discount	sêl	noun	f	sêls			Mae sêl yn y siop.	There's a sale in the shop.			sêl = SALE.
+V0723	present	gift	anrheg	noun	f	anrhegion			Anrheg Nadolig.	A Christmas present.			AN-rheg: you unwrap the PRESENT — inside is AN EGG.
+V0724	size	clothes, shoes	maint	noun	m	meintiau			Pa faint?	What size?		size (how big)	maint (SIZE) → faint? (how much? = what size?).
+V0725	shopping		siopa	noun	m				Mynd i siopa.	Go shopping.	Also verb siopa = to shop	to shop	siopa = SHOP-ping.
+V0726	customer		cwsmer	noun	m	cwsmeriaid			Cwsmer hapus.	A happy customer.			
+V0727	kilo		cilo	noun	m	cilos			Cilo o datws.	A kilo of potatoes.			
+V0728	piece		darn	noun	m	darnau			Darn o gacen.	A piece of cake.			DARN: a PIECE — DARN, it broke.
+V0729	bit		tipyn	noun	m				Tipyn bach.	A little bit.	Also: bach o, ychydig		TIP-in: just a BIT left in the TIP jar.
+V0730	hobby		diddordeb	noun	m	diddordebau			Beth yw dy ddiddordebau?	What are your hobbies?	Lit. interest		diddorol (interesting) → diddordeb = HOBBY, interest.
+V0731	game		gêm	noun	f	gemau			Gêm rygbi.	A rugby match.	Also = match	match	gêm = GAME.
+V0732	match		gêm	noun	f	gemau			Gêm bêl-droed.	A football match.	Same as game		gêm = GAME = MATCH.
+V0733	sport		chwaraeon	noun	pl				Dw i'n hoffi chwaraeon.	I like sport.			chwarae (play) → chwaraeon = SPORT.
+V0734	team		tîm	noun	m	timau			Tîm Cymru.	The Wales team.			tîm = TEAM.
+V0735	football		pêl-droed	noun	f				Chwarae pêl-droed.	Play football.			pêl (ball) + troed (foot) = FOOTBALL.
+V0736	rugby		rygbi	noun	m				Gêm rygbi.	A rugby match.			
+V0737	ball		pêl	noun	f	peli			Taflwch y bêl.	Throw the ball.			pêl ≈ BALL (pelota).
+V0738	race		ras	noun	f	rasys			Ras hir.	A long race.			ras = RACE.
+V0739	walking	hill walking	cerdded	noun	m				Dw i'n mwynhau cerdded.	I enjoy walking.			KER-thed: a dog dragging you along the KERB on a WALK.
+V0740	music		cerddoriaeth	noun	f				Cerddoriaeth Gymraeg.	Welsh music.	miwsig (colloquial)		cerdd (song, poem) → cerddoriaeth = MUSIC.
+V0741	song		cân	noun	f	caneuon			Cân newydd.	A new song.			cân (SONG) → canu (to sing), caneuon (songs).
+V0742	choir		côr	noun	m	corau			Côr meibion.	Male voice choir.			
+V0743	film		ffilm	noun	f	ffilmiau			Ffilm dda.	A good film.			
+V0744	programme		rhaglen	noun	f	rhaglenni			Rhaglen deledu.	A TV programme.			HRAG-len: a TV PROGRAMME about RAGLAN Castle.
+V0745	story		stori	noun	f	straeon			Stori dda.	A good story.			
+V0746	party		parti	noun	m	partïon			Parti pen-blwydd.	A birthday party.			
+V0747	festival		gŵyl	noun	f	gwyliau			Gŵyl gerddoriaeth.	A music festival.	Eisteddfod = cultural festival		gŵyl (FESTIVAL, feast day) → gwyliau (holidays).
+V0748	concert		cyngerdd	noun	m	cyngherddau			Cyngerdd yn y capel.	A concert in the chapel.			cyngerdd: cyn (together) + cerdd (music) = CONCERT.
+V0749	fun		hwyl	noun	f				Pob hwyl!	All the best! / Bye!	cael hwyl = have fun. Hwyl fawr = goodbye		HOOIL: a Ferris WHEEL at the fair — what FUN! Also = a sail.
+V0750	photo		llun	noun	m	lluniau			Tynnu llun.	Take a photo.	Same as picture		HLEEN: a PHOTO LEANING on the mantelpiece.
+V0751	radio		radio	noun	m				Radio Cymru.	Radio Cymru.			
+V0752	newspaper		papur newydd	noun	m	papurau newydd			Darllen y papur newydd.	Read the newspaper.			papur (paper) + newydd (new) = NEWSPAPER.
+V0753	news		newyddion	noun	pl				Newyddion da!	Good news!			newydd (new) → newyddion = NEWS.
+V0754	internet		rhyngrwyd	noun	f				Ar y we.	On the internet.	y we (the web) in speech		rhyng (inter) + rhwyd (net) = INTERNET.
+V0755	swimming pool		pwll nofio	noun	m	pyllau nofio			Yn y pwll nofio.	At the swimming pool.			pwll (pool) + nofio (swim) = SWIMMING POOL.
+V0756	gym		campfa	noun	f	campfeydd			Mynd i'r gampfa.	Going to the gym.			camp (feat) + -fa (place) = GYM.
+V0757	weather		tywydd	noun	m				Sut mae'r tywydd?	What's the weather like?			TUH-with: WEATHER — WITH the weather.
+V0758	sun		haul	noun	m				Mae'r haul yn braf.	The sun is lovely.			Cousin of Greek HELIOS: the SUN god in his blazing chariot.
+V0759	rain		glaw	noun	m				Glaw trwm.	Heavy rain.			GLOW: streetlights GLOWING in the RAIN-soaked puddles.
+V0760	snow		eira	noun	m				Mae eira ar y mynydd.	There's snow on the mountain.			AY-ra: an ice-age ERA — everything buried under SNOW.
+V0761	wind		gwynt	noun	m	gwyntoedd			Mae'n wyntog.	It's windy.	gwyntog = windy		gwynt ≈ WIND (cognate).
+V0762	cloud		cwmwl	noun	m	cymylau			Mae'n gymylog.	It's cloudy.	cymylog = cloudy		cwmwl ≈ CUMULUS = CLOUD.
+V0763	fine	weather	braf	adj					Mae'n braf heddiw.	It's fine today.	braf does not mutate		BRAAV: FINE weather — BRAVO!
+V0764	fog		niwl	noun	m				Niwl trwchus.	Thick fog.			NEE-ool: FOG — NEW fog.
+V0765	storm		storm	noun	f	stormydd			Storm fawr.	A big storm.			
+V0766	sky		awyr	noun	f				Yr awyr las.	The blue sky.		air	awyr ≈ AIR = SKY.
+V0767	air		awyr	noun	f				Awyr iach.	Fresh air.	awyr = air and sky; aer = air (technical)		awyr ≈ AIR.
+V0768	mountain		mynydd	noun	m	mynyddoedd			Mynyddoedd Eryri.	The mountains of Snowdonia.			MUN-ith: MOUNTAIN — MANY a HEATH to cross.
+V0769	hill		bryn	noun	m	bryniau			Ar ben y bryn.	On top of the hill.	rhiw = slope, hill road		bryn = HILL (Brynmawr = big hill).
+V0770	valley		cwm	noun	m	cymoedd			Y Cymoedd.	The Valleys.	Also dyffryn (broad valley)		cwm = VALLEY (English COMBE).
+V0771	river		afon	noun	f	afonydd			Afon Taf.	The River Taff.			afon = RIVER (River AVON = river river).
+V0772	lake		llyn	noun	m	llynnoedd			Llyn Tegid.	Bala Lake.			llyn = LAKE (Scots LINN).
+V0773	sea		môr	noun	m	moroedd			Glan y môr.	The seaside.			môr ≈ MARE (Latin) / MARINE = SEA.
+V0774	beach		traeth	noun	m	traethau			Ar y traeth.	On the beach.			TRAITH: sliding down the dunes on a TRAY onto the BEACH.
+V0775	island		ynys	noun	f	ynysoedd			Ynys Môn.	Anglesey.			ynys (ISLAND) → Ynys Môn (Anglesey), Ynys Enlli (Bardsey).
+V0776	field		cae	noun	m	caeau			Cae rygbi.	A rugby pitch.			KYE: KYE (old word for cattle) grazing in a FIELD.
+V0777	farm		fferm	noun	f	ffermydd			Ar y fferm.	On the farm.			
+V0778	forest		coedwig	noun	f	coedwigoedd			Yn y goedwig.	In the forest.	coed = trees, wood		coed (trees) + -wig = FOREST.
+V0779	tree		coeden	noun	f	coed			Coeden fawr.	A big tree.			coed (trees) → coeden = one TREE.
+V0780	flower		blodyn	noun	m	blodau			Blodau hyfryd.	Lovely flowers.			BLOD-in: a BLOOD-red poppy — a FLOWER.
+V0781	grass		glaswellt	noun	m				Mae'r glaswellt yn wlyb.	The grass is wet.	gwair = grass/hay in speech		glas (green) + gwellt (straw) = GRASS.
+V0782	plant		planhigyn	noun	m	planhigion			Planhigyn tŷ.	A houseplant.			planhigyn ≈ PLANT.

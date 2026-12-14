@@ -1,0 +1,131 @@
+id	en	sense	cy	type	g	pl	n	s	exCy	exEn	notes	also	hook
+V0783	stone		carreg	noun	f	cerrig			Wal gerrig.	A stone wall.			KARR-eg: a CARRIAGE wheel crunching over STONES.
+V0784	earth	soil; the planet	daear	noun	f				Y ddaear.	The earth.	pridd = soil		
+V0785	nature		natur	noun	f				Byd natur.	The natural world.			
+V0786	star		seren	noun	f	sêr			Sêr yn yr awyr.	Stars in the sky.			seren ≈ STAR (cognate).
+V0787	moon		lleuad	noun	f	lleuadau			Lleuad lawn.	A full moon.			HLAI-ad: the MOON LAID out on the sea like a silver path.
+V0788	path		llwybr	noun	m	llwybrau			Llwybr yr arfordir.	The coast path.			Llwybr Cyhoeddus = PUBLIC FOOTPATH: the green sign on every Welsh stile.
+V0789	coast		arfordir	noun	m	arfordiroedd			Ar yr arfordir.	On the coast.			ar (on) + môr (sea) + tir (land) = land by the sea = COAST.
+V0790	animal		anifail	noun	m	anifeiliaid			Anifail anwes.	A pet.			
+V0791	dog		ci	noun	m	cŵn			Mynd â'r ci am dro.	Take the dog for a walk.			KEE: a DOG trotting off with your KEY in its mouth. cŵn = dogs.
+V0792	cat		cath	noun	f	cathod			Cath fach.	A kitten / little cat.			
+V0793	horse		ceffyl	noun	m	ceffylau			Ar gefn ceffyl.	On horseback.			ceffyl ≈ CABALLUS (Latin) / CAVALRY = HORSE.
+V0794	cow		buwch	noun	f	buchod			Buwch goch.	A red cow.			BOO-ich: a COW mooing "BOOOO" over the gate.
+V0795	sheep		dafad	noun	f	defaid			Llawer o ddefaid.	Lots of sheep.			DAV-ad: shepherd boy DAVID minding his SHEEP.
+V0796	pig		mochyn	noun	m	moch			Mochyn bach.	A piglet.			MOCH-in: a PIG wallowing happily in the MUCK.
+V0797	bird		aderyn	noun	m	adar			Adar yn canu.	Birds singing.			ad-ER-in: a BIRD swooping on an ADDER. adar = birds.
+V0798	chicken	the animal	iâr	noun	f	ieir			Ieir ar y fferm.	Hens on the farm.			YAR: a pirate's HEN on his shoulder — "YAR, me hearties!"
+V0799	duck		hwyaden	noun	f	hwyaid			Hwyaid ar y llyn.	Ducks on the lake.			hwy-AD-en: a DUCK waddling into a fox's DEN — WHY?
+V0800	mouse		llygoden	noun	f	llygod			Llygoden fach.	A little mouse.	llygoden fawr = rat		llygoden (MOUSE) → llygoden fawr = a big mouse = RAT.
+V0801	rabbit		cwningen	noun	f	cwningod			Cwningen wen.	A white rabbit.			kwn-ING-en: RABBIT — CUNNING rabbit.
+V0802	fox		cadno	noun	m	cadnoid	llwynog		Cadno coch.	A red fox.			KAD-no: a FOX in the henhouse — "CAD! NO!"
+V0803	dragon		draig	noun	f	dreigiau			Y Ddraig Goch.	The Red Dragon.			
+V0804	love	noun	cariad	noun	m				Gyda chariad.	With love.	Also = darling, boy/girlfriend		caru (love) → cariad = LOVE (noun).
+V0805	hope	noun	gobaith	noun	m	gobeithion			Does dim gobaith.	There's no hope.	gobaith = hope (noun). To hope = gobeithio		gobaith (HOPE) → gobeithio (to hope). Gobeithio! = hopefully.
+V0806	fear	noun	ofn	noun	m	ofnau			Mae ofn arna i.	I'm afraid.	Mae ofn arna i = I'm afraid. ofnus = afraid, fearful (describing)		OV-n: Hansel's FEAR as the witch opens her OVEN.
+V0807	feeling		teimlad	noun	m	teimladau			Teimlad braf.	A nice feeling.	To feel = teimlo		teimlo (feel) → teimlad = FEELING.
+V0808	worry	noun	pryder	noun	m	pryderon			Dim pryder.	No worries.	pryder = a worry (noun). To worry = poeni		PRUD-er: PRUDENCE the PRUDE, fretting over every WORRY.
+V0809	smile	noun	gwên	noun	f	gwenau			Gwên fawr.	A big smile.	To smile = gwenu		GWEN: SMILE — GWEN smiles.
+V0810	laugh	noun	chwerthin	noun	m				Tipyn o chwerthin.	A bit of a laugh.			CHWER-thin: LAUGH till your sides split.
+V0811	luck		lwc	noun	f				Pob lwc!	Good luck!			lwc = LUCK.
+V0812	welcome		croeso	noun	m				Croeso!	Welcome! / You're welcome!			KROI-so: WELCOME — CROISSANT welcome.
+V0813	patience		amynedd	noun	m				Mae angen amynedd.	You need patience.			a-MUN-eth: PATIENCE — AMEN, eventually.
+V0814	conversation		sgwrs	noun	f	sgyrsiau			Sgwrs dda.	A good chat.			SGOORS: CONVERSATION — SCOURS the gossip.
+V0815	chat		sgwrsio	verb					Dyn ni'n sgwrsio.	We're chatting.			sgwrs (a chat) → sgwrsio = to CHAT.
+V0816	opinion		barn	noun	f	barnau			Beth yw dy farn di?	What's your opinion?			BARN: farmers leaning on a gate swapping OPINIONS by the BARN.
+V0817	reason		rheswm	noun	m	rhesymau			Am ba reswm?	For what reason?			HRESH-oom: REASON — the REASON I'm in a RUSH.
+V0818	truth		gwir	noun	m				Dweud y gwir.	Tell the truth.	a dweud y gwir = to tell the truth		gwir (TRUTH) → cywir (correct). A dweud y gwir = to tell the truth.
+V0819	meaning		ystyr	noun	m	ystyron			Beth yw ystyr hwn?	What's the meaning of this?			US-tir: HISTORY books explaining the MEANING of old words.
+V0820	help	noun	help	noun	m				Diolch am eich help.	Thanks for your help.	Formal cymorth		
+V0821	thanks		diolch	noun	m	diolchiadau			Diolch yn fawr.	Thank you very much.			DEE-olch: THANKS for the DEAL.
+V0822	please		os gwelwch yn dda	phrase					Coffi, os gwelwch yn dda.	A coffee, please.	Informal: os gweli di'n dda; colloquial plîs		os (if) + gwelwch (you see) + yn dda (good) = "if you see good" = PLEASE.
+V0823	hello		helo	phrase					Helo, sut wyt ti?	Hello, how are you?	shwmae (S) / su'mae (N) = hi		
+V0824	goodbye		hwyl fawr	phrase					Hwyl fawr!	Goodbye!	Also da boch chi, ta-ra		hwyl (fun) + fawr (big) = "big fun!" = GOODBYE.
+V0825	yes	affirmative	ie	phrase					Ie, dyna fe.	Yes, that's it.	Welsh 'yes' echoes the verb: Wyt ti'n dod? Ydw.		EE-eh: YES — EH, yes.
+V0826	no	negative	na	phrase					Na, dim diolch.	No, no thanks.	Formally echoes the verb: nac ydw, nage		NAH: NO — NAH.
+V0827	OK		iawn	phrase					Iawn, dim problem.	OK, no problem.	Also = right, correct, very		YOWN: OK — YAWN, okay.
+V0828	thing		peth	noun	m	pethau			Peth da.	A good thing.			PAITH: a strange THING lying on the PATH.
+V0829	part		rhan	noun	f	rhannau			Rhan fwyaf.	The majority (most part).	y rhan fwyaf o = most of		rhan (PART) → rhannu (share out), y rhan fwyaf (most).
+V0830	end		diwedd	noun	m				Ar y diwedd.	At the end.	o'r diwedd = at last		dee-WETH: END — DEATH is the end. O'r diwedd! = at last!
+V0831	beginning		dechrau	noun	m				Ar y dechrau.	At the beginning.			DECH-rye: BEGINNING — cut the DECK.
+V0832	middle		canol	noun	m				Yn y canol.	In the middle.			KAN-ol: MIDDLE — CANAL in the middle.
+V0833	side		ochr	noun	f	ochrau			Yr ochr arall.	The other side.			OCH-r: the SIDE of the house painted OCHRE.
+V0834	top		top	noun	m				Ar y top.	On top.	Also pen: ar ben y mynydd		
+V0835	bottom		gwaelod	noun	m	gwaelodion			Ar y gwaelod.	At the bottom.			GWAIL-od: BOTTOM — WAIL from the bottom.
+V0836	front		blaen	noun	m				Yn y blaen.	At the front.	o flaen = in front of		blaen (FRONT) → o flaen (in front of), ymlaen (forward, on).
+V0837	back	rear	cefn	noun	m				Yn y cefn.	At the back.	tu ôl = behind		cefn (BACK) → cefnogi (to back someone = support), y tu cefn = at the back.
+V0838	life		bywyd	noun	m	bywydau			Dyna fywyd.	That's life.			byw (live) → bywyd = LIFE.
+V0839	death		marwolaeth	noun	f	marwolaethau			Bywyd a marwolaeth.	Life and death.			marw (die) → marwolaeth = DEATH.
+V0840	history		hanes	noun	m				Hanes Cymru.	The history of Wales.	Also = story, account		HAN-ess: an HONEST HISTORY book.
+V0841	culture		diwylliant	noun	m	diwylliannau			Diwylliant Cymru.	Welsh culture.			dee-WULL-yant: CULTURE — WILLING ANT.
+V0842	way	manner	ffordd	noun	f	ffyrdd			Ffordd o fyw.	Way of life.	Same word as road		FFORTH: the WAY FORTH.
+V0843	kind	type	math	noun	m	mathau			Pa fath o gar?	What kind of car?	Pa fath o…? = What kind of…? (math → fath after pa)		MATH: KIND — what KIND of MATHS? Pa fath? = what kind?
+V0844	group		grŵp	noun	m	grwpiau			Grŵp bach.	A small group.			
+V0845	number	quantity	nifer	noun	m	niferoedd			Nifer fawr o bobl.	A large number of people.	Gender varies		NEE-ver: NUMBER — NEVER enough.
+V0846	amount	quantity	swm	noun	m	symiau			Swm mawr.	A large amount.			swm ≈ SUM = AMOUNT.
+V0847	size	how big	maint	noun	m	meintiau			Yr un maint.	The same size.			maint (SIZE) → faint? (how much? = what size?).
+V0848	shape		siâp	noun	m	siapiau			Mewn siâp da.	In good shape.			
+V0849	line		llinell	noun	f	llinellau			Llinell syth.	A straight line.			
+V0850	change	noun	newid	noun	m	newidiadau			Newid mawr.	A big change.			NEW-id: CHANGE — something NEW.
+V0851	chance		cyfle	noun	m	cyfleoedd			Cyfle da.	A good chance.	Also = opportunity		KUV-leh: KEV LAYS his last chip on red — his CHANCE.
+V0852	choice		dewis	noun	m	dewisiadau			Dewis da.	A good choice.			DE-WISH: a genie says "make a WISH" — your CHOICE.
+V0853	plan		cynllun	noun	m	cynlluniau			Beth yw'r cynllun?	What's the plan?			KUN-hleen: PLAN — CUNNING LINE.
+V0854	job	task	tasg	noun	f	tasgau			Tasg anodd.	A hard task.			tasg = TASK.
+V0855	fact		ffaith	noun	f	ffeithiau			Mae'n ffaith.	It's a fact.			
+V0856	situation		sefyllfa	noun	f	sefyllfaoedd			Sefyllfa anodd.	A difficult situation.			sefyll (stand) → sefyllfa = SITUATION (where things stand).
+V0857	trouble		trafferth	noun	f	trafferthion			Dim trafferth.	No trouble.	Feminine: y drafferth. Mae'n werth y drafferth = It's worth the trouble. cael trafferth = to have trouble (doing something). trafferthu = to bother		TRA-ferth: TROUBLE TRAVERSING the ridge in thick fog.
+V0858	danger		perygl	noun	m	peryglon			Perygl!	Danger!			perygl ≈ PERIL = DANGER.
+V0859	accident		damwain	noun	f	damweiniau			Damwain car.	A car accident.			DAM-wine: ACCIDENT — DAMN WINE.
+V0860	noise		sŵn	noun	m	synau			Gormod o sŵn.	Too much noise.			sŵn ≈ SOUND = NOISE.
+V0861	smell		arogl	noun	m	aroglau	ogla	gwynt	Arogl hyfryd.	A lovely smell.	gwynt also = wind		AR-ogl: SMELL — the OGRE smells.
+V0862	key	answer, crucial	allwedd	noun	f	allweddi			Yr allwedd i lwyddiant.	The key to success.			ahl-HWETH: the KEY that works in ALL WEATHERS — the key to success.
+V0863	success		llwyddiant	noun	m	llwyddiannau			Llwyddiant mawr.	A great success.			llwyddo (to succeed) → llwyddiant = SUCCESS.
+V0864	rule		rheol	noun	f	rheolau			Y rheolau.	The rules.			rheol ≈ REGULA (Latin) / REGULATION = RULE.
+V0865	law		cyfraith	noun	f	cyfreithiau			Yn erbyn y gyfraith.	Against the law.			KUV-raith: a judge in a wig — the old CRAFT of LAW.
+V0866	war		rhyfel	noun	m	rhyfeloedd			Yr Ail Ryfel Byd.	The Second World War.			HRUV-el: two RIVAL armies at WAR.
+V0867	peace		heddwch	noun	m				Heddwch a chariad.	Peace and love.			hedd (peace) → heddwch = PEACE.
+V0868	energy		egni	noun	m				Llawn egni.	Full of energy.			EG-nee: raw EGGS in a glass — Rocky's ENERGY breakfast.
+V0869	power	electricity; strength	pŵer	noun	m				Toriad pŵer.	A power cut.			
+V0870	dream		breuddwyd	noun	f	breuddwydion			Breuddwyd ddrwg.	A bad dream.	Gender varies		brai-THOO-id: DREAM — BREATH... deep sleep.
+V0871	memory		cof	noun	m	cofion			Cof da.	A good memory.	atgof = a memory (of something)		cofio (remember) → cof = MEMORY.
+V0872	experience		profiad	noun	m	profiadau			Profiad da.	A good experience.			profi (experience) → profiad = EXPERIENCE.
+V0873	subject	topic	pwnc	noun	m	pynciau			Pwnc diddorol.	An interesting subject.			POONK: a PUNK with a mohican — his favourite school SUBJECT is art.
+V0874	to send a text		tecstio	verb					Tecstia fi.	Text me.			tecst = TEXT → tecstio = to TEXT.
+V0875	to switch on		troi ymlaen	phrase					Troi'r teledu ymlaen.	Switch the telly on.	Also cynnau (light, fire)		troi (turn) + ymlaen (forward, on) = SWITCH ON.
+V0876	to switch off		diffodd	verb					Diffoddwch eich ffonau.	Switch off your phones.			DIFF-oth: SWITCH OFF — DIFF-ERENT OFF.
+V0877	to download		lawrlwytho	verb					Lawrlwythwch yr ap.	Download the app.			lawr (down) + llwytho (load) = DOWNLOAD.
+V0878	to post	mail	postio	verb					Postiais i'r llythyr.	I posted the letter.			
+V0879	to print		argraffu	verb					Argraffwch y ddogfen.	Print the document.			ar-GRAFF-ee: PRINT — GRAPHIC.
+V0880	to book	reserve	bwcio	verb					Dw i wedi bwcio bwrdd.	I've booked a table.	Formal archebu		bwcio = BOOK-io.
+V0881	to order		archebu	verb					Dyn ni'n barod i archebu.	We're ready to order.			ar-CHEB-ee: ORDER — ARCH EBay.
+V0882	to rent	hire	llogi	verb					Llogon ni gar.	We hired a car.	rhentu = rent (a house)		HLOG-ee: HIRE a LOG cabin for the weekend.
+V0883	to park		parcio	verb					Ble alla i barcio?	Where can I park?			
+V0884	to miss	a bus; a person	colli	verb					Collais i'r bws.	I missed the bus.	Miss a person: gweld eisiau (S) / colli (N)		KOLL-ee: MISS the bus — your COLLIE ran off.
+V0885	to miss	long for	gweld eisiau	phrase			colli		Dw i'n gweld dy eisiau di.	I miss you.	Dw i'n gweld dy eisiau di = I miss you		gweld (see) + eisiau (want) = want to see = MISS someone.
+V0886	to pick up	lift, collect	codi	verb					Codais i'r plant o'r ysgol.	I picked the children up from school.	Same verb as get up		CODY PICKS UP the weights.
+V0887	to put on	clothes	gwisgo	verb					Gwisga dy got.	Put your coat on.	Same verb as wear		gwisg = outfit. PUT ON your gwisg.
+V0888	to take off	clothes	tynnu	verb					Tynnwch eich esgidiau.	Take your shoes off.	Same verb as pull		TUN-ee: TAKE OFF — PULL it through the TUNNEL.
+V0889	to knock		cnocio	verb					Cnociwch ar y drws.	Knock on the door.			cnocio = KNOCK.
+V0890	to ring	bell	canu	verb					Mae'r ffôn yn canu.	The phone is ringing.	Same verb as sing		cân (a song) → canu: the bell SINGS out = it RINGS.
+V0891	to boil		berwi	verb					Berwa'r tegell.	Boil the kettle.			BER-wee: BOIL — BREWING.
+V0892	to bake		pobi	verb					Dw i'n pobi bara.	I'm baking bread.			POB-ee: a baker BAKING POPPY-seed loaves.
+V0893	to fry		ffrio	verb					Ffriwch y winwns.	Fry the onions.			ffrio = FRY.
+V0894	to pour		arllwys	verb			tywallt		Arllwysa'r te.	Pour the tea.			ar-HLOO-is: tip the jug and POUR it ALL LOOSE.
+V0895	to iron		smwddio	verb					Dw i'n casáu smwddio.	I hate ironing.			SMOOTH-yo: IRON — make it SMOOTH.
+V0896	to tidy		tacluso	verb					Tacluswch eich ystafell.	Tidy your room.			tak-LISS-o: TIDY — TACKLE IT.
+V0897	to shop		siopa	verb					Dw i'n siopa ar-lein.	I shop online.			
+V0898	to relax		ymlacio	verb					Dw i'n ymlacio ar y penwythnos.	I relax at the weekend.			um-LAK-yo: RELAX — UMM, LAX.
+V0899	to celebrate		dathlu	verb					Dathlon ni'r pen-blwydd.	We celebrated the birthday.			DATH-lee: CELEBRATE — DATH LEE!
+V0900	to support	a team	cefnogi	verb					Dw i'n cefnogi Cymru.	I support Wales.			cefn (back) → cefnogi = SUPPORT (back someone).
+V0901	to score		sgorio	verb					Sgoriodd e gais.	He scored a try.	cais = try (rugby); gôl = goal		sgorio = SCORE.
+V0902	to draw	picture	tynnu llun	phrase					Mae hi'n tynnu llun.	She's drawing a picture.	Same phrase as take a photo		tynnu (pull) + llun (picture) = DRAW.
+V0903	to paint		peintio	verb					Peintion ni'r gegin.	We painted the kitchen.			
+V0904	to guess		dyfalu	verb					Dyfala!	Guess!			duh-VAL-ee: GUESS — DEVIL of a guess.
+V0905	to look after		gofalu am / edrych ar ôl	phrase					Dw i'n gofalu am y plant.	I look after the children.	Both used all over Wales; edrych ar ôl is the everyday one		gofal (care) + am (for) = LOOK AFTER.
+V0906	doctor's surgery		meddygfa	noun	f	meddygfeydd			Ffoniwch y feddygfa.	Phone the surgery.			meddyg (doctor) + -fa (place) = SURGERY.
+V0907	farmer		ffermwr	noun	m	ffermwyr			Mae e'n ffermwr.	He's a farmer.			fferm + -wr (man) = FARMER.
+V0908	shop assistant		gweithiwr siop	noun	m	gweithwyr siop			Mae hi'n gweithio mewn siop.	She works in a shop.			gweithiwr (worker) + siop = SHOP ASSISTANT.
+V0909	worker		gweithiwr	noun	m	gweithwyr			Gweithiwr caled.	A hard worker.			gweithio (work) + -wr (man) = WORKER.
+V0910	police officer		plismon	noun	m	plismyn			Plismon ar y stryd.	A policeman on the street.	Also heddwas; plismones (f)		plismon = POLICEMAN.
+V0911	civil servant		gwas sifil	noun	m	gweision sifil			Dw i'n was sifil.	I'm a civil servant.			gwas (servant) + sifil = CIVIL SERVANT.
+V0912	manager		rheolwr	noun	m	rheolwyr			Ga i siarad â'r rheolwr?	Can I speak to the manager?			rheoli (control) + -wr = MANAGER.

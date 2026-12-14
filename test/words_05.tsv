@@ -1,0 +1,131 @@
+id	en	sense	cy	type	g	pl	n	s	exCy	exEn	notes	also	hook
+V0523	plate		plât	noun	m	platiau			Plât gwag.	An empty plate.			
+V0524	knife		cyllell	noun	f	cyllyll			Cyllell a fforc.	Knife and fork.			KUH-hlehl: a chef's KNIFE: "CUT? HELL, that's sharp!"
+V0525	fork		fforc	noun	f	ffyrc			Fforc blastig.	A plastic fork.			
+V0526	spoon		llwy	noun	f	llwyau			Llwy de.	A teaspoon.			llwy garu = LOVE SPOON: the carved wooden SPOON a Welsh suitor gave his sweetheart.
+V0527	glass	for drinking	gwydr	noun	m	gwydrau			Gwydr o ddŵr.	A glass of water.	Also = glass (material)		GWID-r: a wine GLASS getting WIDER with every refill.
+V0528	bottle		potel	noun	f	poteli			Potel o win.	A bottle of wine.			potel ≈ BOTTLE.
+V0529	towel		tywel	noun	m	tywelion			Tywel glân.	A clean towel.			
+V0530	bath		bath	noun	m	bathiau			Cael bath.	Have a bath.			
+V0531	shower		cawod	noun	f	cawodydd			Cael cawod.	Have a shower.	Also = rain shower		KOW-od: SHOWER — a COW in the shower.
+V0532	soap		sebon	noun	m				Sebon a dŵr.	Soap and water.			sebon ≈ SAPO (Latin) / SOAP.
+V0533	food		bwyd	noun	m	bwydydd			Bwyd Cymreig.	Welsh food.			bwyd (FOOD) → bwyta (to eat), bwyty (restaurant: the food house).
+V0534	drink		diod	noun	f	diodydd			Diod oer.	A cold drink.			DEE-od: DRINK — DEODORANT? Don't drink that!
+V0535	meal		pryd	noun	m	prydau			Pryd o fwyd.	A meal.	Also = time, when: pryd? = when?	when (asking a question)	pryd = a time → a MEALtime. Pryd? = When?
+V0536	breakfast		brecwast	noun	m	brecwastau			Beth gest ti i frecwast?	What did you have for breakfast?			
+V0537	lunch		cinio	noun	m	ciniawau			Amser cinio.	Lunchtime.	cinio also = dinner (midday main meal)		KIN-yo: LUNCH with your KIN.
+V0538	dinner	evening meal	swper	noun	m	swperau			Beth sy i swper?	What's for supper?	Also cinio nos		swper = SUPPER = DINNER.
+V0539	water		dŵr	noun	m	dyfroedd			Gwydr o ddŵr.	A glass of water.			dŵr = WATER (DOVER = "the waters").
+V0540	tea		te	noun	m				Paned o de.	A cup of tea.	paned = cuppa		
+V0541	cuppa		paned	noun	m	paneidiau			Paned?	Cuppa?	Gender varies (f in north)		PAN-ed: a builder PANTING for his CUPPA.
+V0542	coffee		coffi	noun	m				Coffi du.	Black coffee.			
+V0543	milk		llaeth	noun	m		llefrith		Te gyda llaeth.	Tea with milk.			HLAITH ≈ LATTE: a LATTE frothing with MILK.
+V0544	juice		sudd	noun	m				Sudd oren.	Orange juice.			SEETH: a toddler SEETHING because he spilt his JUICE.
+V0545	beer		cwrw	noun	m	cwrwau			Peint o gwrw.	A pint of beer.			KOO-roo: BEER — KANGAROO beer.
+V0546	wine		gwin	noun	m	gwinoedd			Gwin coch.	Red wine.			
+V0547	bread		bara	noun	m				Bara brown.	Brown bread.	bara brith = speckled fruit bread		BAR-a: a loaf of BREAD propping up the BAR.
+V0548	butter		menyn	noun	m				Bara menyn.	Bread and butter.			MEN-in: three MEN IN a butter churn, BUTTER from head to toe.
+V0549	cheese		caws	noun	m				Caws Cymreig.	Welsh cheese.	caws pob = Welsh rarebit		caws ≈ CASEUS (Latin) / CHEESE.
+V0550	egg		wy	noun	m	wyau			Wy wedi'i ferwi.	A boiled egg.			OOee: EGG — "OOH, WEE egg!"
+V0551	meat		cig	noun	m				Dw i ddim yn bwyta cig.	I don't eat meat.			cig (MEAT) → cig moch (bacon: pig meat), cig oen (lamb), cig eidion (beef).
+V0552	chicken	food	cyw iâr	noun	m	cywion ieir			Cyw iâr a sglodion.	Chicken and chips.	iâr = hen		cyw (chick) + iâr (hen) = CHICKEN.
+V0553	beef		cig eidion	noun	m				Cig eidion Cymreig.	Welsh beef.			cig (meat) + eidion (cattle) = BEEF.
+V0554	lamb	meat	cig oen	noun	m				Cig oen Cymreig.	Welsh lamb.	oen = lamb (animal)		cig (meat) + oen (lamb) = LAMB.
+V0555	fish	food and animal	pysgodyn	noun	m	pysgod			Pysgod a sglodion.	Fish and chips.			pysgodyn ≈ PISCES (Latin) = FISH.
+V0556	chips		sglodion	noun	pl				Sglodion gyda halen.	Chips with salt.	Singular sglodyn		SGLOD-yon: soggy CHIPS SLOPPING out of the paper.
+V0557	potato		taten	noun	f	tatws			Tatws newydd.	New potatoes.	Plural tatws far commoner		taten / tatws ≈ POTATO (tater).
+V0558	vegetables		llysiau	noun	pl				Llysiau ffres.	Fresh vegetables.	Singular llysieuyn. llysieuwr = vegetarian		HLUSS-yeye: a LUSH allotment bursting with VEGETABLES.
+V0559	fruit		ffrwyth	noun	m	ffrwythau			Ffrwythau ffres.	Fresh fruit.			ffrwyth ≈ FRUCTUS / FRUIT.
+V0560	apple		afal	noun	m	afalau			Afal coch.	A red apple.			AV-al: APPLE — AVALON, the isle of APPLES.
+V0561	orange	fruit	oren	noun	m	orennau			Afal ac oren.	An apple and an orange.			
+V0562	banana		banana	noun	m	bananas			Banana i frecwast.	A banana for breakfast.			
+V0563	carrot		moronen	noun	f	moron			Cawl moron.	Carrot soup.			mor-ON-en: CARROT — MORON eats carrots.
+V0564	onion		wynionyn	noun	m	wynwyn	nionyn	wynwnsyn	Wynwyn a garlleg.	Onions and garlic.	Standard dictionary form. Speech: nionyn / nionod (N), wynwnsyn / wynwns (S)		
+V0565	leek		cenhinen	noun	f	cennin			Cawl cennin.	Leek soup.	Symbol of Wales		ken-HIN-en: a rugby fan with a giant LEEK in his hat on St David's Day. cennin = leeks.
+V0566	soup		cawl	noun	m				Cawl Cymreig.	Welsh broth.	cawl = traditional stew; also = mess (colloquial)		KOWL: a monk in a COWL stirring a big pot of cawl (SOUP).
+V0567	cake		cacen	noun	f	cacennau		teisen	Cacen ben-blwydd.	Birthday cake.			
+V0568	biscuit		bisgeden	noun	f	bisgedi			Paned a bisgeden.	A cuppa and a biscuit.			bisgeden = BISCUIT.
+V0569	chocolate		siocled	noun	m				Siocled poeth.	Hot chocolate.			siocled = CHOCOLATE.
+V0570	sugar		siwgr	noun	m				Dim siwgr, diolch.	No sugar, thanks.			
+V0571	salt		halen	noun	m				Halen a phupur.	Salt and pepper.			halen ≈ SAL / HALO- (Greek) = SALT.
+V0572	rice		reis	noun	m				Reis a chyrri.	Rice and curry.			reis = RICE.
+V0573	pasta		pasta	noun	m				Pasta gyda saws tomato.	Pasta with tomato sauce.			
+V0574	sandwich		brechdan	noun	f	brechdanau			Brechdan gaws.	A cheese sandwich.	Also frechdan / sangwej		BRECH-dan: DAN with a doorstop SANDWICH, two thick slabs of BREAD.
+V0575	ice cream		hufen iâ	noun	m				Hufen iâ siocled.	Chocolate ice cream.			hufen (cream) + iâ (ice) = ICE CREAM.
+V0576	restaurant		bwyty	noun	m	bwytai			Bwyty Eidalaidd.	An Italian restaurant.			bwyd (food) + tŷ (house) = RESTAURANT.
+V0577	menu		bwydlen	noun	f	bwydlenni			Ga i weld y fwydlen?	Can I see the menu?			bwyd (food) + llen (sheet) = MENU.
+V0578	clothes		dillad	noun	pl				Dillad newydd.	New clothes.	Singular dilledyn (rare)		DIH-lad: CLOTHES — DILAPIDATED clothes.
+V0579	coat		cot	noun	f	cotiau			Cot law.	A raincoat.			
+V0580	jumper		siwmper	noun	f	siwmperi			Siwmper gynnes.	A warm jumper.			
+V0581	shirt		crys	noun	m	crysau			Crys gwyn.	A white shirt.	crys-T = T-shirt		KRISS: SHIRT — CRISP shirt.
+V0582	trousers		trowsus	noun	m	trowsusau			Trowsus du.	Black trousers.	Singular in Welsh		
+V0583	dress		ffrog	noun	f	ffrogiau			Ffrog las.	A blue dress.			FROG: DRESS on a FROG.
+V0584	skirt		sgert	noun	f	sgertiau			Sgert hir.	A long skirt.			
+V0585	shoe		esgid	noun	f	esgidiau			Esgidiau cerdded.	Walking boots.			ESS-gid: SHOE — ESKIMO's shoe.
+V0586	sock		hosan	noun	f	sanau			Sanau cynnes.	Warm socks.			HOSS-an: SOCK — HOSE (hosiery).
+V0587	hat		het	noun	f	hetiau			Het haul.	A sun hat.			
+V0588	scarf		sgarff	noun	f	sgarffiau			Sgarff goch.	A red scarf.			
+V0589	gloves		menig	noun	pl				Pâr o fenig.	A pair of gloves.	Singular maneg (f)		MEN-ig: MEN in an IGLOO pulling on their GLOVES.
+V0590	uniform		gwisg ysgol	noun	f	gwisgoedd ysgol			Gwisg ysgol.	School uniform.	gwisg = dress, costume		gwisg (outfit) + ysgol (school) = UNIFORM.
+V0591	pocket		poced	noun	f	pocedi			Yn fy mhoced.	In my pocket.			
+V0592	place		lle	noun	m	lleoedd			Lle braf.	A nice place.	Plural lleoedd; in speech llefydd. Also = where: lle wyt ti? (colloquial)		HLEH: LAY the table — every fork in its PLACE.
+V0593	town		tref	noun	f	trefi			Dw i'n mynd i'r dre.	I'm going to town.	y dref / y dre		tref = TOWN (TREforest, TREorchy).
+V0594	city		dinas	noun	f	dinasoedd			Dinas Caerdydd.	The city of Cardiff.			DIN-as: the DIN of a CITY at rush hour.
+V0595	village		pentref	noun	m	pentrefi			Pentref bach.	A small village.			pen (end) + tref = VILLAGE.
+V0596	country	nation	gwlad	noun	f	gwledydd			Gwlad hardd.	A beautiful country.	Hen Wlad fy Nhadau = anthem		GWLAD: COUNTRY — GLAD to be home.
+V0597	countryside		cefn gwlad	noun	m				Byw yng nghefn gwlad.	Living in the countryside.			cefn (back) + gwlad (country) = COUNTRYSIDE.
+V0598	area	district	ardal	noun	f	ardaloedd			Yn yr ardal hon.	In this area.			
+V0599	street		stryd	noun	f	strydoedd			Y stryd fawr.	The high street.			stryd = STREET.
+V0600	road		ffordd	noun	f	ffyrdd			Croeswch y ffordd.	Cross the road.	Also = way, method	way (route); way (manner)	FFORTH: ROAD — go FORTH.
+V0601	way	route	ffordd	noun	f	ffyrdd			Beth yw'r ffordd i'r orsaf?	What's the way to the station?	Same word as road		FFORTH: the WAY FORTH.
+V0602	bridge		pont	noun	f	pontydd			Dros y bont.	Over the bridge.			pont ≈ PONS (Latin) / PONTOON = BRIDGE.
+V0603	corner		cornel	noun	f	corneli			Rownd y gornel.	Round the corner.			
+V0604	square	town square	sgwâr	noun	m	sgwariau			Yn y sgwâr.	In the square.		square (shape)	sgwâr = SQUARE.
+V0605	shop		siop	noun	f	siopau			Siop fara.	A bakery.			
+V0606	supermarket		archfarchnad	noun	f	archfarchnadoedd			Dw i'n mynd i'r archfarchnad.	I'm going to the supermarket.			arch- (chief) + marchnad = SUPERMARKET.
+V0607	market		marchnad	noun	f	marchnadoedd			Marchnad Caerdydd.	Cardiff Market.			marchnad ≈ MARKET.
+V0608	bank	money	banc	noun	m	banciau			Mae'r banc ar gau.	The bank is closed.			
+V0609	post office		swyddfa'r post	noun	f	swyddfeydd post			Ble mae swyddfa'r post?	Where's the post office?			swyddfa (office) + 'r (the) + post = POST OFFICE.
+V0610	library		llyfrgell	noun	f	llyfrgelloedd			Llyfrgell y dref.	The town library.			llyfr (book) + cell = LIBRARY.
+V0611	church		eglwys	noun	f	eglwysi			Hen eglwys.	An old church.			eglwys ≈ ECCLESIA (église) = CHURCH.
+V0612	chapel		capel	noun	m	capeli			Capel y pentref.	The village chapel.			
+V0613	school		ysgol	noun	f	ysgolion			Ysgol Gymraeg.	A Welsh-medium school.			ysgol ≈ SCHOOL (schola).
+V0614	pub		tafarn	noun	f	tafarndai			Yn y dafarn.	In the pub.	Gender varies; also tafarn (m)		tafarn ≈ TAVERN = PUB.
+V0615	café		caffi	noun	m	caffis			Caffi bach.	A small café.			
+V0616	hotel		gwesty	noun	m	gwestai			Gwesty moethus.	A luxury hotel.			GWESS-tee: HOTEL — GUEST.
+V0617	museum		amgueddfa	noun	f	amgueddfeydd			Amgueddfa Genedlaethol.	National Museum.			am-GWITH-va: MUSEUM — AMAZING WITH VASES.
+V0618	park		parc	noun	m	parciau			Yn y parc.	In the park.			
+V0619	car park		maes parcio	noun	m	meysydd parcio			Maes parcio am ddim.	Free car park.			maes (field) + parcio (park) = CAR PARK.
+V0620	station		gorsaf	noun	f	gorsafoedd			Gorsaf drenau.	Train station.	Also stesion (colloquial)		GOR-sav: STATION — GORSE AVENUE stop.
+V0621	office		swyddfa	noun	f	swyddfeydd			Dw i yn y swyddfa.	I'm in the office.			swydd (job) + -fa (place) = OFFICE.
+V0622	building		adeilad	noun	m	adeiladau			Adeilad newydd.	A new building.			adeiladu (to build) → adeilad = BUILDING.
+V0623	theatre		theatr	noun	f	theatrau			Theatr y Sherman.	The Sherman Theatre.			
+V0624	cinema		sinema	noun	f	sinemâu			Mynd i'r sinema.	Going to the cinema.			
+V0625	castle		castell	noun	m	cestyll			Castell Caerdydd.	Cardiff Castle.			
+V0626	police		heddlu	noun	m				Ffoniwch yr heddlu!	Call the police!			hedd (peace) + llu (force) = POLICE.
+V0627	centre		canol	noun	m				Canol y dref.	The town centre.	Also = middle	middle	KAN-ol: CENTRE — CANAL in the middle.
+V0628	north		gogledd	noun	m				Yn y gogledd.	In the north.	gog = northerner (colloquial)		GOG-leth: NORTH — the GOGS live there.
+V0629	south		de	noun	m				De Cymru.	South Wales.	Also = right (direction)	right (direction)	de = RIGHT and SOUTH: face the sunrise and the south is on your right hand.
+V0630	east		dwyrain	noun	m				Y Dwyrain Canol.	The Middle East.			DOO-ee-rine: EAST — DO RAIN in the east?
+V0631	west		gorllewin	noun	m				Gorllewin Cymru.	West Wales.			gor-HLEH-win: WEST — GORILLA WIN.
+V0632	left		chwith	noun	m				Trowch i'r chwith.	Turn left.			CHWITH: LEFT — WITH my left hand.
+V0633	right	direction	de	noun	m				Trowch i'r dde.	Turn right.	y dde = the right (soft mutation)		de = RIGHT and SOUTH: face the sunrise and the south is on your RIGHT.
+V0634	straight on		syth ymlaen	phrase					Ewch yn syth ymlaen.	Go straight on.			syth (straight) + ymlaen (forward) = STRAIGHT ON.
+V0635	here		yma	adv				fan hyn	Dewch yma.	Come here.			UM-a: HERE — UMM, A-here.
+V0636	there		yno	adv				fan'na	Dw i'n mynd yno yfory.	I'm going there tomorrow.	yno = there (that place); yna / fan'na = there (pointing)		UN-o: THERE — UNO, over there.
+V0637	inside		tu mewn	adv					Tu mewn i'r tŷ.	Inside the house.	y tu mewn = the inside (noun use). tu mewn i = inside (something): tu mewn i'r tŷ		tu (side) + mewn (in) = INSIDE.
+V0638	outside		tu allan	adv				tu fas	Mae hi'n oer tu allan.	It's cold outside.	y tu allan = the outside (noun use). tu allan i = outside (something)		tu (side) + allan (out) = OUTSIDE.
+V0639	upstairs		i fyny'r grisiau	adv				lan llofft	Mae e lan llofft.	He's upstairs.			i fyny (up) + 'r grisiau (the stairs) = UPSTAIRS.
+V0640	downstairs		i lawr y grisiau	adv				lawr llawr	Dewch lawr llawr.	Come downstairs.			i lawr (down) + y grisiau (the stairs) = DOWNSTAIRS.
+V0641	Wales		Cymru	noun	f				Croeso i Gymru!	Welcome to Wales!	Cymry = the Welsh people		Cymru: land of the Cymry (fellow-countrymen) = WALES.
+V0642	England		Lloegr	noun	f				Yn Lloegr.	In England.			HLOI-gr: ENGLAND — LOGGER.
+V0643	London		Llundain	noun	f				I Lundain.	To London.			Llundain ≈ LONDINIUM.
+V0644	Cardiff		Caerdydd	noun	f				Yng Nghaerdydd.	In Cardiff.	Nasal mutation after yn		caer (fort) + Taf (river Taff) = CARDIFF.
+V0645	world		byd	noun	m	bydoedd			Ar draws y byd.	Across the world.			BEED: the WORLD as a little blue BEAD hanging in space.
+V0646	car		car	noun	m	ceir			Yn y car.	In the car.			
+V0647	bus		bws	noun	m	bysiau			Ar y bws.	On the bus.			
+V0648	train		trên	noun	m	trenau			Ar y trên.	On the train.			
+V0649	bicycle		beic	noun	m	beiciau			Ar gefn beic.	On a bike.			beic = BIKE.
+V0650	plane		awyren	noun	f	awyrennau			Mewn awyren.	In a plane.			awyr (air) → awyren = PLANE.
+V0651	boat		cwch	noun	m	cychod			Cwch bach.	A small boat.	llong = ship		KOOCH: a BOAT shaped like a COUCH, drifting down the river.
+V0652	ship		llong	noun	f	llongau			Ar y llong.	On the ship.			HLONG: a LONG Viking SHIP, oars out.

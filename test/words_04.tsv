@@ -1,0 +1,131 @@
+id	en	sense	cy	type	g	pl	n	s	exCy	exEn	notes	also	hook
+V0392	fifty		pum deg	num					Pum deg oed.	Fifty years old.	Traditional hanner cant (= half a hundred). With nouns: pum deg o bobl		pum deg = five tens = FIFTY.
+V0393	hundred		cant	num					Cant o bobl.	A hundred people.	cant on its own; can before a singular noun: can punt. Or cant o + plural: cant o bobl. blynedd → nasal: can mlynedd		cant ≈ CENTUM = HUNDRED (cent).
+V0394	thousand		mil	num					Mil o bunnoedd.	A thousand pounds.	mil is FEMININE: dwy fil = 2,000. mil o + plural + soft mutation: mil o bunnoedd		mil ≈ MILLE = THOUSAND (millennium).
+V0395	million		miliwn	num					Miliwn o bobl.	A million people.	miliwn is feminine: dwy filiwn = 2 million. miliwn o + plural: miliwn o bobl		
+V0396	half		hanner	noun	m	haneri			Hanner awr.	Half an hour.	hanner awr wedi = half past		HAN-er: HANNAH cuts the cake exactly in HALF.
+V0397	quarter		chwarter	noun	m	chwarteri			Chwarter wedi tri.	Quarter past three.	chwarter i = quarter to		
+V0398	second	ordinal	ail	num					Yr ail dro.	The second time.	ail goes BEFORE the noun and soft mutates it, m and f: yr ail dro, yr ail ferch. Same form for m and f		ail (SECOND) → ailadrodd (repeat: tell a second time).
+V0399	third		trydydd	num					Y trydydd dydd.	The third day.	trydydd (m) / trydedd (f). Goes BEFORE the noun. Feminine: the ordinal mutates after y, and so does the noun: y trydydd dyn, y drydedd ferch. Same pattern: pedwerydd / pedwaredd (4th)		tri (three) → trydydd = THIRD.
+V0400	number	digit, phone number	rhif	noun	m	rhifau			Beth yw dy rif ffôn?	What's your phone number?	nifer = quantity, number of		HREEV: a diver counting fish on a coral REEF — NUMBER 1, 2, 3...
+V0401	colour		lliw	noun	m	lliwiau			Pa liw yw e?	What colour is it?			HLEE-oo: LEO the decorator splashing every COLOUR on the walls.
+V0402	red		coch	adj					Draig goch.	A red dragon.			KOCH: RED like a COCK's comb.
+V0403	blue		glas	adj					Awyr las.	A blue sky.	Also used for green of grass, and = new recruit		GLAS: BLUE GLASS.
+V0404	green		gwyrdd	adj					Cae gwyrdd.	A green field.	Feminine gwerdd is formal and rare. Speech just mutates: ffrog wyrdd		GWIRTH: GREEN EARTH.
+V0405	yellow		melyn	adj					Blodau melyn.	Yellow flowers.	Feminine melen → felen: ffrog felen. Still common in speech		MEL-in: YELLOW MELON.
+V0406	black		du	adj					Cath ddu.	A black cat.	Every adjective soft mutates after a feminine singular noun: cath ddu. Not after plurals: cathod du		DEE: BLACK as a DEEp pit.
+V0407	white		gwyn	adj					Eira gwyn.	White snow.	Feminine gwen → wen after a feminine noun: carreg wen, Eira Wen (Snow White). Still common in speech		gwyn (WHITE) → Gwen, Gwyn: names meaning fair. Eira Wen = Snow White.
+V0408	brown		brown	adj					Esgidiau brown.	Brown shoes.	Also gwinau / llwyd (for some things)		
+V0409	grey		llwyd	adj					Diwrnod llwyd.	A grey day.			llwyd (GREY) → the surname LLOYD: picture grey-haired Mr Lloyd.
+V0410	orange	colour	oren	adj					Siwmper oren.	An orange jumper.		orange (fruit)	
+V0411	pink		pinc	adj					Ffrog binc.	A pink dress.			
+V0412	purple		porffor	adj					Grug porffor.	Purple heather.	Also piws		POR-for: PURPLE PORPHYRY stone.
+V0413	person		person	noun	m	personau			Mae e'n berson neis.	He's a nice person.	Plural usually pobl		
+V0414	people		pobl	noun	f	pobloedd			Llawer o bobl.	Lots of people.	Singular in grammar: y bobl hon		
+V0415	man		dyn	noun	m	dynion			Pwy yw'r dyn 'na?	Who's that man?			DEEN: a MAN at DINNER. dynol = human.
+V0416	woman		menyw	noun	f	menywod	dynes		Mae'r fenyw'n athrawes.	The woman is a teacher.	gwraig = wife (also woman, formal)		MEN-oo: a WOMAN studying the MENU while the MEN wait to order.
+V0417	child		plentyn	noun	m	plant			Mae dau o blant gyda fi.	I've got two children.			PLENT-in: a CHILD — PLENTY IN the house.
+V0418	baby		babi	noun	m	babis			Babi bach.	A little baby.	Also baban		
+V0419	boy		bachgen	noun	m	bechgyn	hogyn	crwt / bachan	Bachgen bach.	A little boy.			BACH-gen: BOY — little (bach) GENT.
+V0420	girl		merch	noun	f	merched	hogan	croten	Merch fach.	A little girl.	merch also = daughter	daughter	MERCH: a GIRL in a band T-shirt queuing for MERCH at the gig.
+V0421	family		teulu	noun	m	teuluoedd			Fy nheulu.	My family.			tŷ (house) + llu (crowd, host): a whole houseful = FAMILY.
+V0422	mother		mam	noun	f	mamau			Mae Mam yn y gegin.	Mum is in the kitchen.			mam = MUM.
+V0423	father		tad	noun	m	tadau			Fy nhad.	My father.	Dad = Dad		TAD: DAD, a TAD grumpy before his coffee.
+V0424	parent		rhiant	noun	m	rhieni			Fy rhieni.	My parents.			HREE-ant: PARENT — a GIANT to a child.
+V0425	son		mab	noun	m	meibion			Fy mab.	My son.			mab = SON (MacDonald = son of Donald; Welsh ap / ab).
+V0426	daughter		merch	noun	f	merched			Fy merch.	My daughter.	Same word as girl		MERCH: your DAUGHTER spending her pocket money on band MERCH.
+V0427	brother		brawd	noun	m	brodyr			Mae gen i frawd.	I've got a brother.			BROWD: a big BROTHER with BROAD shoulders. brodyr = brothers.
+V0428	sister		chwaer	noun	f	chwiorydd			Fy chwaer fach.	My little sister.			CHWAIR: your SISTER singing the solo in the CHOIR.
+V0429	husband		gŵr	noun	m	gwŷr			Fy ngŵr.	My husband.	Also = man (formal)		GOOR: a HUSBAND meditating like a GURU on the sofa.
+V0430	wife		gwraig	noun	f	gwragedd			Fy ngwraig.	My wife.			GWRAIG: WIFE — GRAIG (a rock) of the family.
+V0431	partner		partner	noun	m	partneriaid			Fy mhartner.	My partner.			
+V0432	grandmother		mam-gu	noun	f		nain		Mae Mam-gu yn wyth deg.	Grandma is eighty.			mam (mother) + cu (dear) = GRANDMOTHER.
+V0433	grandfather		tad-cu	noun	m		taid		Tad-cu.	Grandad.			tad (father) + cu (dear) = GRANDFATHER.
+V0434	grandchild		ŵyr	noun	m	wyrion			Mae ganddi hi bump o wyrion.	She has five grandchildren.	Feminine wyres		OO-ir: Grandma cooing "OOH, HERE's my GRANDCHILD!"
+V0435	uncle		ewythr	noun	m	ewythrod	yncl	wncwl	Fy ewythr.	My uncle.			e-WITH-ur: UNCLE always turns up WITH a bottle and a bad joke.
+V0436	aunt		modryb	noun	f	modrybedd			Fy modryb.	My aunt.			MOD-rib: AUNTIE carving the ROAST RIB at Sunday dinner.
+V0437	cousin		cefnder	noun	m	cefndyr			Fy nghefnder.	My cousin (male).	Female: cyfnither		KEV-ner: COUSIN KEVIN.
+V0438	friend		ffrind	noun	m	ffrindiau			Fy ffrind gorau.	My best friend.	cyfaill is more formal		
+V0439	neighbour		cymydog	noun	m	cymdogion			Ein cymdogion.	Our neighbours.	Feminine cymdoges		KUM-id-og: the NEIGHBOUR leaning over the fence: "COME and see my DOG!"
+V0440	boyfriend		cariad	noun	m	cariadon			Ei chariad.	Her boyfriend.	cariad = partner, love, girlfriend or boyfriend	love (noun)	cariad from caru (love) = BOYFRIEND, girlfriend, darling.
+V0441	name		enw	noun	m	enwau			Beth yw dy enw di?	What's your name?	N: Be ydy dy enw di?		enw (NAME) → enwog (famous: a name everyone knows).
+V0442	age		oed	noun	m				Faint yw dy oed di?	How old are you?	oedran = age (formal)		oed (AGE) → oedolyn (adult: one who's come of age).
+V0443	adult		oedolyn	noun	m	oedolion			Tocyn oedolyn.	Adult ticket.			oed (age) → oedolyn = one of age = ADULT.
+V0444	teenager		arddegwr	noun	m	arddegwyr			Mae e'n ei arddegau.	He's in his teens.	yn ei arddegau = in his teens		arddegau = the -teens; arddegwr = TEENAGER.
+V0445	guest	visitor	ymwelydd	noun	m	ymwelwyr			Mae ymwelwyr gyda ni.	We have visitors.	gwestai = guest		ymweld (visit) → ymwelydd = VISITOR, guest.
+V0446	stranger		dieithryn	noun	m	dieithriaid			Paid â siarad â dieithriaid.	Don't talk to strangers.			dieithr (strange) → dieithryn = STRANGER.
+V0447	body		corff	noun	m	cyrff			Y corff dynol.	The human body.			corff ≈ CORPSE / CORPUS = BODY.
+V0448	head		pen	noun	m	pennau			Mae pen tost gyda fi.	I've got a headache.	N: Mae gen i gur pen		pen = HEAD (PENarth, PEN y Fan = headland, peak).
+V0449	face		wyneb	noun	m	wynebau			Golcha dy wyneb.	Wash your face.			WIN-eb: the WINNER's FACE, beaming on the podium.
+V0450	eye		llygad	noun	m	llygaid			Llygaid glas.	Blue eyes.	Gender varies (f in some areas)		HLUG-ad: EYE — LUGGAGE under your eyes.
+V0451	ear		clust	noun	f	clustiau			Clust dost.	Earache (a sore ear).			KLIST: the doctor CLICKS on her torch and peers into your EAR.
+V0452	nose		trwyn	noun	m	trwynau			Trwyn coch.	A red nose.			TROO-in: NOSE — a TROWEL nose.
+V0453	mouth		ceg	noun	f	cegau			Agorwch eich ceg.	Open your mouth.			KEG: a giant MOUTH glugging straight from a beer KEG.
+V0454	tooth		dant	noun	m	dannedd			Brwsiwch eich dannedd.	Brush your teeth.			dant ≈ DENTAL = TOOTH.
+V0455	hair	on the head	gwallt	noun	m				Gwallt hir.	Long hair.	The hair on your head. Body hair, fur = blew; one single hair = blewyn		GWALLT: a HAIRDO piled as tall as a WALL.
+V0456	neck		gwddf	noun	m	gyddfau	gwddw	gwddwg	Gwddf tost.	A sore throat / neck.	gwddf = neck and throat		GOOTH-v: NECK — the GOOSE's long neck.
+V0457	shoulder		ysgwydd	noun	f	ysgwyddau			Fy ysgwydd.	My shoulder.			us-GOO-ith: SHOULDER — SQUEEZE it.
+V0458	arm		braich	noun	f	breichiau			Torrodd e ei fraich.	He broke his arm.			braich ≈ BRACHIUM (Latin) / BRACELET = ARM.
+V0459	hand		llaw	noun	f	dwylo			Llaw dde, llaw chwith.	Right hand, left hand.	Plural dwylo is irregular		HLAU: a LOW five — HANDS slapped down by the floor.
+V0460	finger		bys	noun	m	bysedd			Bys bawd.	Thumb.	bys troed = toe		BEESS: a BEE settling on the tip of your FINGER.
+V0461	back	of the body	cefn	noun	m	cefnau			Poen cefn.	Back pain.		back (rear)	cefn (BACK) → cefnogi (to back someone = support), cefn gwlad (the back country).
+V0462	stomach		bol	noun	m	boliau			Mae bola tost gyda fi.	I've got a stomach ache.	Also stumog. bola (S)		BOL: a round STOMACH, full as a BOWL of porridge. bola (S).
+V0463	leg		coes	noun	f	coesau			Coes dost.	A sore leg.			KOYS: the COY dancer shows a LEG.
+V0464	knee		pen-glin	noun	m	pengliniau		pen-lin	Fy mhen-glin.	My knee.			pen (head, top) + glin (knee) = KNEE (knee-cap).
+V0465	foot		troed	noun	f	traed			Ar droed.	On foot.			TROID: you TROD on it with your FOOT. pêl-droed = football.
+V0466	heart		calon	noun	f	calonnau			O waelod calon.	From the bottom of my heart.			KAL-on: a Valentine with a big red HEART: "CALL ON me."
+V0467	blood		gwaed	noun	m				Prawf gwaed.	A blood test.			GWIDE: a WIDE gash pouring BLOOD.
+V0468	skin		croen	noun	m	crwyn			Croen sych.	Dry skin.	Also peel/rind		KROIN: orange peel (SKIN) curled up into a little CROWN.
+V0469	voice		llais	noun	m	lleisiau			Llais hyfryd.	A lovely voice.			HLICE: you can hear the LIES in his VOICE.
+V0470	health		iechyd	noun	m				Iechyd da!	Cheers! (Good health!)			iach (healthy) → iechyd = HEALTH. Iechyd da = cheers!
+V0471	illness	being ill, in general	salwch	noun	m				Salwch y môr.	Seasickness.	salwch = ILLNESS in general (from sâl = ill): salwch y môr = seasickness. A cold = annwyd; a cough = peswch. I'm ill = Dw i'n sâl (S: tost)		sâl (ill) → salwch (ILLNESS in general). Picture a ferry rail lined with SEASICK passengers: salwch y môr.
+V0472	pain		poen	noun	m	poenau			Mae poen yn fy mraich.	There's a pain in my arm.	dolur = sore, hurt		poen ≈ PAIN.
+V0473	cold	illness: sniffles, blocked nose	annwyd	noun	m	anwydau			Mae annwyd arna i.	I've got a cold.	annwyd = a COLD, the sniffly illness. Not oer (cold temperature). Uses ar: Mae annwyd arna i = I've got a cold. Cough = peswch; illness in general = salwch		ANN-wid: red nose, box of tissues, sneezing and ANNOYED — another COLD.
+V0474	cough	a cough	peswch	noun	m				Mae peswch cas arna i.	I've got a nasty cough.	peswch = a COUGH (noun); pesychu = to cough. Uses ar: Mae peswch arna i. Cold = annwyd; illness in general = salwch		PESS-ooch: a PESKY tickle — one COUGH after another in a silent theatre.
+V0475	temperature	fever	gwres	noun	m				Mae gwres arno fe.	He's got a temperature.	tymheredd = temperature (weather)		GWRESS: hot and sweaty, WRESTLING the duvet with a TEMPERATURE.
+V0476	doctor		meddyg / doctor	noun	m	meddygon			Mae angen meddyg arna i.	I need a doctor.	Both used all over Wales; doctor is the everyday one		meddyg ≈ MEDIC = DOCTOR.
+V0477	nurse		nyrs	noun	f	nyrsys			Mae hi'n nyrs.	She's a nurse.			
+V0478	hospital		ysbyty	noun	m	ysbytai			Yn yr ysbyty.	In hospital.			ysbyty ≈ HOSPITIUM (Latin) = HOSPITAL.
+V0479	medicine		moddion	noun	m				Cymerwch y moddion.	Take the medicine.	Also meddyginiaeth		MOTH-yon: you open the MEDICINE bottle and a MOTH flutters out.
+V0480	tablet	pill	tabled	noun	f	tabledi			Dwy dabled.	Two tablets.			
+V0481	dentist		deintydd	noun	m	deintyddion			Dw i'n mynd at y deintydd.	I'm going to the dentist.			dant (tooth) → deintydd = DENTIST.
+V0482	chemist		fferyllfa	noun	f	fferyllfeydd			Ble mae'r fferyllfa?	Where's the chemist?			fferyllfa: fferyllydd (pharmacist) + -fa (place) = CHEMIST.
+V0483	appointment		apwyntiad	noun	m	apwyntiadau			Mae gen i apwyntiad am ddeg.	I have an appointment at ten.			apwyntiad = APPOINTMENT, Welsh-style.
+V0484	glasses		sbectol	noun	f	sbectolau			Ble mae fy sbectol?	Where are my glasses?	Singular noun in Welsh		sbectol = SPECTACLES.
+V0485	sleep	noun	cwsg	noun	m				Noson o gwsg.	A night's sleep.			cwsg (SLEEP) → cysgu (to sleep).
+V0486	house		tŷ	noun	m	tai			Tŷ mawr.	A big house.			TEE: a HOUSE with a TEA pot on the roof.
+V0487	home	a home; also at home, going home	cartref	noun	m	cartrefi			Croeso i'n cartref.	Welcome to our home.	cartref = a HOME (noun): Croeso i'n cartref. AT home = gartref (S speech: gartre; N: adra): Dw i gartre heddiw. TO home = adref (S: adre): mynd adref = go home		tref once meant HOME. Your front door: cartref = HOME, gartref = AT home, adref = (going) home.
+V0489	flat	apartment	fflat	noun	f	fflatiau			Fflat fach.	A small flat.			
+V0490	room		ystafell	noun	f	ystafelloedd	stafell	stafell	Ystafell wely.	Bedroom.			us-TAV-ehl: the STAFF ROOM — the one ROOM pupils can't enter.
+V0491	kitchen		cegin	noun	f	ceginau			Yn y gegin.	In the kitchen.			cegin (KITCHEN) → coginio (to cook), cogydd (a cook).
+V0492	bedroom		ystafell wely	noun	f	ystafelloedd gwely			Mae tair ystafell wely.	There are three bedrooms.			ystafell (room) + gwely (bed) = BEDROOM.
+V0493	bathroom		ystafell ymolchi	noun	f	ystafelloedd ymolchi			Ble mae'r ystafell ymolchi?	Where's the bathroom?			ystafell (room) + ymolchi (wash yourself) = BATHROOM.
+V0494	toilet		tŷ bach / toiled	noun	m	tai bach			Ble mae'r tŷ bach?	Where's the toilet?	Both used all over Wales		tŷ (house) + bach (little) = the little house = TOILET.
+V0495	living room		lolfa	noun	f	lolfeydd			Yn y lolfa.	In the living room.	Also ystafell fyw		lolfa from lolian (lounge about) + -fa (place) = LIVING ROOM.
+V0496	garden		gardd	noun	f	gerddi			Yn yr ardd.	In the garden.			
+V0497	door		drws	noun	m	drysau			Caewch y drws.	Close the door.			drws ≈ DOOR (Greek thyra).
+V0498	window		ffenest	noun	f	ffenestri			Agorwch y ffenest.	Open the window.	Formal ffenestr		ffenest ≈ FENESTRA (Latin) = WINDOW.
+V0499	wall		wal	noun	f	waliau			Llun ar y wal.	A picture on the wall.	mur = wall (formal/outer)		
+V0500	floor		llawr	noun	m	lloriau			Ar y llawr.	On the floor.	Also = storey: llawr gwaelod = ground floor		HLOWR: the LOWER level of the house = the FLOOR.
+V0501	stairs		grisiau	noun	pl				Lan y grisiau.	Upstairs.	lan llofft (S) / i fyny grisiau (N) = upstairs		GRISH-yeye: STAIRS — GREASY stairs.
+V0502	roof		to	noun	m	toeon			Mae'r to'n gollwng.	The roof is leaking.			TOH: a cat on the ROOF, dangling one TOE over the gutter.
+V0503	key	for a lock	allwedd	noun	f	allweddi	goriad		Ble mae'r allweddi?	Where are the keys?		key (answer, crucial)	ahl-HWETH: the one KEY that works in ALL WEATHERS.
+V0504	table		bwrdd	noun	m	byrddau			Ar y bwrdd.	On the table.			bwrdd ≈ BOARD = TABLE.
+V0505	chair		cadair	noun	f	cadeiriau			Eisteddwch ar y gadair.	Sit on the chair.			
+V0506	bed		gwely	noun	m	gwelyau			Yn y gwely.	In bed.			GWEL-ee: BED — WELLY in bed.
+V0507	sofa		soffa	noun	f	soffas			Ar y soffa.	On the sofa.			
+V0508	cupboard		cwpwrdd	noun	m	cypyrddau			Yn y cwpwrdd.	In the cupboard.			cwpwrdd = CUPBOARD.
+V0509	shelf		silff	noun	f	silffoedd			Ar y silff.	On the shelf.			
+V0510	light	lamp	golau	noun	m	goleuadau			Diffoddwch y golau.	Turn off the light.	cynnau'r golau = turn on the light		GOL-eye: a GOLD light shining in your EYE. goleuadau traffig = traffic lights.
+V0511	fire		tân	noun	m	tanau			Tân yn y grât.	A fire in the grate.			TAHN: toes by the FIRE till you get a TAN.
+V0512	television		teledu	noun	m	setiau teledu			Ar y teledu.	On the telly.			TEL-eh-dee: the TELLY = TELEVISION.
+V0513	phone		ffôn	noun	m	ffonau			Ffôn symudol.	Mobile phone.			ffôn = PHONE.
+V0514	computer		cyfrifiadur	noun	m	cyfrifiaduron			Ar y cyfrifiadur.	On the computer.			cyfrif (count) + -iadur (machine) = COMPUTER.
+V0515	picture		llun	noun	m	lluniau			Tynnu llun.	Take a photo.	llun = picture, photo, drawing	photo	HLEEN: a PICTURE LEANING on the wall.
+V0516	box		bocs	noun	m	bocsys			Bocs mawr.	A big box.	blwch (formal)		bocs = BOX.
+V0517	bag		bag	noun	m	bagiau			Bag siopa.	Shopping bag.			
+V0518	bin		bin	noun	m	biniau			Rhowch e yn y bin.	Put it in the bin.			
+V0519	washing machine		peiriant golchi	noun	m	peiriannau golchi			Mae'r peiriant golchi wedi torri.	The washing machine has broken.			peiriant (machine) + golchi (wash) = WASHING MACHINE.
+V0520	fridge		oergell / ffrij	noun	f	oergelloedd			Yn yr oergell.	In the fridge.	Both used all over Wales; ffrij is the everyday one		oer (cold) + cell = FRIDGE.
+V0521	oven		ffwrn	noun	f	ffyrnau			Yn y ffwrn.	In the oven.	popty also used		ffwrn ≈ FURNACE = OVEN.
+V0522	cup		cwpan	noun	m	cwpanau			Cwpan o de.	A cup of tea.	Gender varies. paned = cuppa		cwpan ≈ CUP.

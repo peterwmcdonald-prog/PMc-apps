@@ -1,0 +1,1039 @@
+id	en	sense	cy	type
+V0001	to be		bod	verb
+V0002	to have	possess	cael	verb
+V0003	to do	perform	gwneud	verb
+V0004	to make	create	gwneud	verb
+V0005	to say		dweud	verb
+V0006	to tell		dweud wrth	phrase
+V0007	to go		mynd	verb
+V0008	to come		dod	verb
+V0009	to get	obtain, receive	cael	verb
+V0010	to get	arrive at	cyrraedd	verb
+V0011	to know	a fact	gwybod	verb
+V0012	to know	a person or place	adnabod	verb
+V0013	to think		meddwl	verb
+V0014	to see	notice with the eyes	gweld	verb
+V0015	to look	with the eyes	edrych	verb
+V0016	to look	appear, seem	edrych	verb
+V0017	to watch		gwylio	verb
+V0018	to want		eisiau	noun
+V0019	to need		angen	noun
+V0020	to give	hand to someone	rhoi	verb
+V0021	to put	place somewhere	rhoi	verb
+V0022	to take	take hold of	cymryd	verb
+V0023	to take	carry to a place	mynd â	phrase
+V0024	to bring		dod â	phrase
+V0025	to use		defnyddio	verb
+V0026	to find		dod o hyd i / ffeindio	phrase
+V0027	to lose		colli	verb
+V0028	to work		gweithio	verb
+V0029	to live	reside	byw	verb
+V0030	to stay	remain	aros	verb
+V0031	to wait		aros	verb
+V0032	to start		dechrau	verb
+V0033	to finish		gorffen	verb
+V0034	to stop		stopio	verb
+V0035	to open	a door, a window	agor	verb
+V0036	to close	a door, a window	cau	verb
+V0037	to ask	a question	gofyn	verb
+V0039	to answer		ateb	verb
+V0040	to help		helpu	verb
+V0041	to try		trio / ceisio	verb
+V0042	to learn		dysgu	verb
+V0043	to teach		dysgu	verb
+V0044	to understand		deall	verb
+V0045	to remember		cofio	verb
+V0046	to forget		anghofio	verb
+V0047	to speak		siarad	verb
+V0048	to talk		siarad	verb
+V0049	to read		darllen	verb
+V0050	to write		ysgrifennu	verb
+V0051	to listen		gwrando	verb
+V0052	to hear		clywed	verb
+V0053	to eat		bwyta	verb
+V0054	to drink		yfed	verb
+V0055	to sleep		cysgu	verb
+V0056	to wake up		deffro	verb
+V0057	to get up		codi	verb
+V0058	to go to bed		mynd i'r gwely	phrase
+V0059	to wash		golchi	verb
+V0060	to cook		coginio	verb
+V0061	to clean		glanhau	verb
+V0062	to buy		prynu	verb
+V0063	to sell		gwerthu	verb
+V0064	to pay		talu	verb
+V0065	to cost		costio	verb
+V0066	to spend	money	gwario	verb
+V0067	to spend	time	treulio	verb
+V0068	to save	money	cynilo	verb
+V0069	to save	rescue	achub	verb
+V0070	to walk		cerdded	verb
+V0071	to run		rhedeg	verb
+V0072	to sit		eistedd	verb
+V0073	to stand		sefyll	verb
+V0074	to lie	lie down	gorwedd	verb
+V0075	to fall		cwympo	verb
+V0076	to drive		gyrru	verb
+V0077	to travel		teithio	verb
+V0078	to arrive		cyrraedd	verb
+V0079	to leave	depart	gadael	verb
+V0080	to leave	leave behind	gadael	verb
+V0081	to return	go/come back	dod yn ôl	verb
+V0082	to return	give back	rhoi yn ôl	phrase
+V0083	to send		anfon	verb
+V0084	to receive		derbyn	verb
+V0085	to carry		cario	verb
+V0086	to hold		dal	verb
+V0087	to catch		dal	verb
+V0088	to throw		taflu	verb
+V0089	to pull		tynnu	verb
+V0090	to push		gwthio	verb
+V0091	to cut		torri	verb
+V0092	to break		torri	verb
+V0093	to fix		trwsio	verb
+V0094	to build		adeiladu	verb
+V0095	to grow	become bigger	tyfu	verb
+V0096	to grow	cultivate	tyfu	verb
+V0097	to change		newid	verb
+V0098	to move	move house	symud	verb
+V0099	to turn		troi	verb
+V0100	to happen		digwydd	verb
+V0101	to become		dod yn	phrase
+V0102	to seem		ymddangos	verb
+V0103	to feel		teimlo	verb
+V0104	to like		hoffi	verb
+V0105	to love		caru	verb
+V0106	to hate		casáu	verb
+V0107	to prefer		bod yn well gan	phrase
+V0108	to enjoy		mwynhau	verb
+V0109	to hope		gobeithio	verb
+V0110	to believe		credu	verb
+V0111	to decide		penderfynu	verb
+V0112	to choose		dewis	verb
+V0113	to agree		cytuno	verb
+V0114	to explain		esbonio	verb
+V0115	to show		dangos	verb
+V0116	to call	phone	ffonio	verb
+V0117	to call	name	galw	verb
+V0118	to meet		cwrdd â	phrase
+V0119	to visit		ymweld â	phrase
+V0120	to invite		gwahodd	verb
+V0121	to play	a game or sport	chwarae	verb
+V0122	to play	an instrument	canu	verb
+V0123	to sing		canu	verb
+V0124	to dance		dawnsio	verb
+V0125	to swim		nofio	verb
+V0126	to win		ennill	verb
+V0127	to earn		ennill	verb
+V0128	to count		cyfrif	verb
+V0129	to wear		gwisgo	verb
+V0130	to get dressed		gwisgo	verb
+V0131	to rain		bwrw glaw	phrase
+V0132	to snow		bwrw eira	phrase
+V0133	to shine		disgleirio	verb
+V0134	to rest		gorffwys	verb
+V0135	to smile		gwenu	verb
+V0136	to laugh		chwerthin	verb
+V0137	to cry		crio	verb
+V0138	to shout		gweiddi	verb
+V0139	to worry		poeni	verb
+V0140	to kill		lladd	verb
+V0141	to die		marw	verb
+V0142	to be born		cael ei eni	phrase
+V0143	to marry		priodi	verb
+V0144	to fly		hedfan	verb
+V0145	to climb		dringo	verb
+V0146	to jump		neidio	verb
+V0147	to ride		reidio	verb
+V0148	to cross		croesi	verb
+V0149	to follow		dilyn	verb
+V0150	to lead		arwain	verb
+V0151	to allow	give permission	caniatáu	verb
+V0152	to be allowed	have permission, may	cael	verb
+V0153	to be able		gallu	verb
+V0154	to have to	obligation	gorfod	verb
+V0155	must	obligation	rhaid	noun
+V0156	to check		gwirio / tsiecio	verb
+V0157	to test		profi	verb
+V0158	to prepare		paratoi	verb
+V0159	to plan		cynllunio	verb
+V0160	to organise		trefnu	verb
+V0161	to fill		llenwi	verb
+V0162	to empty		gwagio	verb
+V0163	to share		rhannu	verb
+V0164	to borrow		benthyg	verb
+V0165	to lend		benthyg	verb
+V0166	to keep		cadw	verb
+V0167	to hide		cuddio	verb
+V0168	to search		chwilio	verb
+V0169	to kiss		cusanu	verb
+V0170	to touch		cyffwrdd	verb
+V0171	to smell		arogli	verb
+V0172	to taste		blasu	verb
+V0173	to breathe		anadlu	verb
+V0174	to hurt		brifo	verb
+V0175	to pass	an exam	pasio	verb
+V0176	to fail		methu	verb
+V0177	to describe		disgrifio	verb
+V0178	to repeat		ailadrodd	verb
+V0179	to spell		sillafu	verb
+V0180	to translate		cyfieithu	verb
+V0181	to mean		golygu	verb
+V0182	to thank		diolch	verb
+V0183	to apologise		ymddiheuro	verb
+V0184	to expect		disgwyl	verb
+V0185	to belong		perthyn	verb
+V0186	to add		ychwanegu	verb
+V0187	to join		ymuno â	phrase
+V0188	to continue		parhau	verb
+V0189	to improve		gwella	verb
+V0190	to practise		ymarfer	verb
+V0191	to study		astudio	verb
+V0192	to hurry		brysio	verb
+V0193	to fetch		nôl	verb
+V0194	good		da	adj
+V0195	bad		drwg	adj
+V0196	big		mawr	adj
+V0197	small		bach	adj
+V0198	new		newydd	adj
+V0199	old	not new, not young	hen	adj
+V0200	young		ifanc	adj
+V0201	long		hir	adj
+V0202	short		byr	adj
+V0203	high		uchel	adj
+V0204	low		isel	adj
+V0205	tall		tal	adj
+V0206	hot		poeth	adj
+V0207	warm		cynnes	adj
+V0208	cold	not hot	oer	adj
+V0209	easy		hawdd	adj
+V0210	difficult		anodd	adj
+V0211	hard	solid; tough	caled	adj
+V0212	soft		meddal	adj
+V0213	fast		cyflym	adj
+V0214	slow		araf	adj
+V0215	early		cynnar	adj
+V0216	late		hwyr	adj
+V0217	happy		hapus	adj
+V0218	sad		trist	adj
+V0219	tired		blinedig	adj
+V0220	hungry		llwglyd	adj
+V0221	thirsty		sychedig	adj
+V0222	busy		prysur	adj
+V0223	free	no cost	am ddim	phrase
+V0224	free	not busy; at liberty	rhydd	adj
+V0225	ready		parod	adj
+V0226	right	correct	cywir	adj
+V0227	wrong		anghywir	adj
+V0228	true		gwir	adj
+V0229	sure		siŵr	adj
+V0230	important		pwysig	adj
+V0231	different		gwahanol	adj
+V0232	same		yr un	phrase
+V0233	nice		neis	adj
+V0234	lovely		hyfryd	adj
+V0235	beautiful		prydferth	adj
+V0236	ugly		hyll	adj
+V0237	clean		glân	adj
+V0238	dirty		brwnt	adj
+V0239	full		llawn	adj
+V0240	empty		gwag	adj
+V0241	open	not closed	ar agor	phrase
+V0242	closed	not open	ar gau	phrase
+V0243	rich		cyfoethog	adj
+V0244	poor		tlawd	adj
+V0245	cheap		rhad	adj
+V0246	expensive		drud	adj
+V0247	strong		cryf	adj
+V0248	weak		gwan	adj
+V0249	heavy		trwm	adj
+V0250	light	not heavy	ysgafn	adj
+V0251	light	bright	golau	adj
+V0252	dark		tywyll	adj
+V0253	wet		gwlyb	adj
+V0254	dry		sych	adj
+V0255	quiet		tawel	adj
+V0256	loud	noisy	swnllyd	adj
+V0257	healthy		iach	adj
+V0258	ill		sâl	adj
+V0259	well	in good health	iawn	adj
+V0260	dead	not alive	marw	adj
+V0261	alive	not dead	byw	adj
+V0262	safe		diogel	adj
+V0263	dangerous		peryglus	adj
+V0264	funny		doniol	adj
+V0265	interesting		diddorol	adj
+V0266	boring		diflas	adj
+V0267	kind	nice, generous	caredig	adj
+V0268	friendly		cyfeillgar	adj
+V0269	angry		crac	adj
+V0270	afraid		ofnus	adj
+V0271	proud	glad, pleased	balch	adj
+V0272	sorry		sori	adj
+V0273	lucky		lwcus	adj
+V0274	clever		clyfar	adj
+V0275	stupid		twp	adj
+V0276	possible		posibl	adj
+V0277	impossible		amhosibl	adj
+V0278	simple		syml	adj
+V0279	real		go iawn	phrase
+V0280	normal		arferol	adj
+V0281	special		arbennig	adj
+V0282	excellent		ardderchog	adj
+V0283	great	brilliant	gwych	adj
+V0284	terrible		ofnadwy	adj
+V0285	favourite		hoff	adj
+V0286	own		hun	pron
+V0287	other		arall	adj
+V0288	next		nesaf	adj
+V0289	last	previous	diwethaf	adj
+V0290	last	final	olaf	adj
+V0291	first		cyntaf	adj
+V0292	near		agos	adj
+V0293	far		pell	adj
+V0294	wide		llydan	adj
+V0295	narrow		cul	adj
+V0296	deep		dwfn	adj
+V0297	thick		trwchus	adj
+V0298	thin		tenau	adj
+V0299	fat		tew	adj
+V0300	fresh		ffres	adj
+V0301	sweet		melys	adj
+V0302	bitter	sour	sur	adj
+V0303	tasty		blasus	adj
+V0304	comfortable		cyfforddus	adj
+V0305	whole		cyfan	adj
+V0306	enough		digon	noun
+V0307	many		llawer / lot	noun
+V0308	local		lleol	adj
+V0309	Welsh	the language	Cymraeg	noun
+V0310	Welsh	of Wales (adjective)	Cymreig	adj
+V0311	English	the language	Saesneg	noun
+V0312	English	of England	Seisnig	adj
+V0313	time	general	amser	noun
+V0314	time	occasion	tro	noun
+V0315	time	clock time	faint o'r gloch	phrase
+V0316	day	24-hour period	diwrnod	noun
+V0317	day	daytime; named day	dydd	noun
+V0318	week		wythnos	noun
+V0319	month		mis	noun
+V0320	year		blwyddyn	noun
+V0321	hour		awr	noun
+V0322	minute		munud	noun
+V0323	second	of time	eiliad	noun
+V0324	morning		bore	noun
+V0325	afternoon		prynhawn	noun
+V0326	evening		noswaith	noun
+V0327	night	general	nos	noun
+V0328	night	a particular night, evening	noson	noun
+V0329	today		heddiw	adv
+V0330	tomorrow		yfory	adv
+V0331	yesterday		ddoe	adv
+V0332	tonight		heno	adv
+V0333	last night		neithiwr	adv
+V0334	now		nawr	adv
+V0335	later		wedyn	adv
+V0336	soon		cyn bo hir	phrase
+V0337	always		bob amser	phrase
+V0338	never		byth	adv
+V0339	often		yn aml	adv
+V0340	sometimes		weithiau	adv
+V0341	usually		fel arfer	phrase
+V0342	already		yn barod	adv
+V0343	again		eto	adv
+V0344	weekend		penwythnos	noun
+V0345	holiday		gwyliau	noun
+V0346	birthday		pen-blwydd	noun
+V0347	Christmas		Nadolig	noun
+V0348	Easter		Pasg	noun
+V0349	Monday		dydd Llun	noun
+V0350	Tuesday		dydd Mawrth	noun
+V0351	Wednesday		dydd Mercher	noun
+V0352	Thursday		dydd Iau	noun
+V0353	Friday		dydd Gwener	noun
+V0354	Saturday		dydd Sadwrn	noun
+V0355	Sunday		dydd Sul	noun
+V0356	January		Ionawr	noun
+V0357	February		Chwefror	noun
+V0358	March		Mawrth	noun
+V0359	April		Ebrill	noun
+V0360	May		Mai	noun
+V0361	June		Mehefin	noun
+V0362	July		Gorffennaf	noun
+V0363	August		Awst	noun
+V0364	September		Medi	noun
+V0365	October		Hydref	noun
+V0366	November		Tachwedd	noun
+V0367	December		Rhagfyr	noun
+V0368	spring	season	gwanwyn	noun
+V0369	summer		haf	noun
+V0370	autumn		hydref	noun
+V0371	winter		gaeaf	noun
+V0372	century		canrif	noun
+V0373	future		dyfodol	noun
+V0374	past	time gone	gorffennol	noun
+V0375	clock		cloc	noun
+V0376	watch	wristwatch	oriawr	noun
+V0377	date	calendar	dyddiad	noun
+V0378	zero		dim	noun
+V0379	one		un	num
+V0380	two		dau	num
+V0381	three		tri	num
+V0382	four		pedwar	num
+V0383	five		pump	num
+V0384	six		chwech	num
+V0385	seven		saith	num
+V0386	eight		wyth	num
+V0387	nine		naw	num
+V0388	ten		deg	num
+V0389	eleven		un deg un	num
+V0390	twelve		un deg dau	num
+V0391	twenty		dau ddeg	num
+V0392	fifty		pum deg	num
+V0393	hundred		cant	num
+V0394	thousand		mil	num
+V0395	million		miliwn	num
+V0396	half		hanner	noun
+V0397	quarter		chwarter	noun
+V0398	second	ordinal	ail	num
+V0399	third		trydydd	num
+V0400	number	digit, phone number	rhif	noun
+V0401	colour		lliw	noun
+V0402	red		coch	adj
+V0403	blue		glas	adj
+V0404	green		gwyrdd	adj
+V0405	yellow		melyn	adj
+V0406	black		du	adj
+V0407	white		gwyn	adj
+V0408	brown		brown	adj
+V0409	grey		llwyd	adj
+V0410	orange	colour	oren	adj
+V0411	pink		pinc	adj
+V0412	purple		porffor	adj
+V0413	person		person	noun
+V0414	people		pobl	noun
+V0415	man		dyn	noun
+V0416	woman		menyw	noun
+V0417	child		plentyn	noun
+V0418	baby		babi	noun
+V0419	boy		bachgen	noun
+V0420	girl		merch	noun
+V0421	family		teulu	noun
+V0422	mother		mam	noun
+V0423	father		tad	noun
+V0424	parent		rhiant	noun
+V0425	son		mab	noun
+V0426	daughter		merch	noun
+V0427	brother		brawd	noun
+V0428	sister		chwaer	noun
+V0429	husband		gŵr	noun
+V0430	wife		gwraig	noun
+V0431	partner		partner	noun
+V0432	grandmother		mam-gu	noun
+V0433	grandfather		tad-cu	noun
+V0434	grandchild		ŵyr	noun
+V0435	uncle		ewythr	noun
+V0436	aunt		modryb	noun
+V0437	cousin		cefnder	noun
+V0438	friend		ffrind	noun
+V0439	neighbour		cymydog	noun
+V0440	boyfriend		cariad	noun
+V0441	name		enw	noun
+V0442	age		oed	noun
+V0443	adult		oedolyn	noun
+V0444	teenager		arddegwr	noun
+V0445	guest	visitor	ymwelydd	noun
+V0446	stranger		dieithryn	noun
+V0447	body		corff	noun
+V0448	head		pen	noun
+V0449	face		wyneb	noun
+V0450	eye		llygad	noun
+V0451	ear		clust	noun
+V0452	nose		trwyn	noun
+V0453	mouth		ceg	noun
+V0454	tooth		dant	noun
+V0455	hair	on the head	gwallt	noun
+V0456	neck		gwddf	noun
+V0457	shoulder		ysgwydd	noun
+V0458	arm		braich	noun
+V0459	hand		llaw	noun
+V0460	finger		bys	noun
+V0461	back	of the body	cefn	noun
+V0462	stomach		bol	noun
+V0463	leg		coes	noun
+V0464	knee		pen-glin	noun
+V0465	foot		troed	noun
+V0466	heart		calon	noun
+V0467	blood		gwaed	noun
+V0468	skin		croen	noun
+V0469	voice		llais	noun
+V0470	health		iechyd	noun
+V0471	illness	being ill, in general	salwch	noun
+V0472	pain		poen	noun
+V0473	cold	illness: sniffles, blocked nose	annwyd	noun
+V0474	cough	a cough	peswch	noun
+V0475	temperature	fever	gwres	noun
+V0476	doctor		meddyg / doctor	noun
+V0477	nurse		nyrs	noun
+V0478	hospital		ysbyty	noun
+V0479	medicine		moddion	noun
+V0480	tablet	pill	tabled	noun
+V0481	dentist		deintydd	noun
+V0482	chemist		fferyllfa	noun
+V0483	appointment		apwyntiad	noun
+V0484	glasses		sbectol	noun
+V0485	sleep	noun	cwsg	noun
+V0486	house		tŷ	noun
+V0487	home	a home; also at home, going home	cartref	noun
+V0489	flat	apartment	fflat	noun
+V0490	room		ystafell	noun
+V0491	kitchen		cegin	noun
+V0492	bedroom		ystafell wely	noun
+V0493	bathroom		ystafell ymolchi	noun
+V0494	toilet		tŷ bach / toiled	noun
+V0495	living room		lolfa	noun
+V0496	garden		gardd	noun
+V0497	door		drws	noun
+V0498	window		ffenest	noun
+V0499	wall		wal	noun
+V0500	floor		llawr	noun
+V0501	stairs		grisiau	noun
+V0502	roof		to	noun
+V0503	key	for a lock	allwedd	noun
+V0504	table		bwrdd	noun
+V0505	chair		cadair	noun
+V0506	bed		gwely	noun
+V0507	sofa		soffa	noun
+V0508	cupboard		cwpwrdd	noun
+V0509	shelf		silff	noun
+V0510	light	lamp	golau	noun
+V0511	fire		tân	noun
+V0512	television		teledu	noun
+V0513	phone		ffôn	noun
+V0514	computer		cyfrifiadur	noun
+V0515	picture		llun	noun
+V0516	box		bocs	noun
+V0517	bag		bag	noun
+V0518	bin		bin	noun
+V0519	washing machine		peiriant golchi	noun
+V0520	fridge		oergell / ffrij	noun
+V0521	oven		ffwrn	noun
+V0522	cup		cwpan	noun
+V0523	plate		plât	noun
+V0524	knife		cyllell	noun
+V0525	fork		fforc	noun
+V0526	spoon		llwy	noun
+V0527	glass	for drinking	gwydr	noun
+V0528	bottle		potel	noun
+V0529	towel		tywel	noun
+V0530	bath		bath	noun
+V0531	shower		cawod	noun
+V0532	soap		sebon	noun
+V0533	food		bwyd	noun
+V0534	drink		diod	noun
+V0535	meal		pryd	noun
+V0536	breakfast		brecwast	noun
+V0537	lunch		cinio	noun
+V0538	dinner	evening meal	swper	noun
+V0539	water		dŵr	noun
+V0540	tea		te	noun
+V0541	cuppa		paned	noun
+V0542	coffee		coffi	noun
+V0543	milk		llaeth	noun
+V0544	juice		sudd	noun
+V0545	beer		cwrw	noun
+V0546	wine		gwin	noun
+V0547	bread		bara	noun
+V0548	butter		menyn	noun
+V0549	cheese		caws	noun
+V0550	egg		wy	noun
+V0551	meat		cig	noun
+V0552	chicken	food	cyw iâr	noun
+V0553	beef		cig eidion	noun
+V0554	lamb	meat	cig oen	noun
+V0555	fish	food and animal	pysgodyn	noun
+V0556	chips		sglodion	noun
+V0557	potato		taten	noun
+V0558	vegetables		llysiau	noun
+V0559	fruit		ffrwyth	noun
+V0560	apple		afal	noun
+V0561	orange	fruit	oren	noun
+V0562	banana		banana	noun
+V0563	carrot		moronen	noun
+V0564	onion		wynionyn	noun
+V0565	leek		cenhinen	noun
+V0566	soup		cawl	noun
+V0567	cake		cacen	noun
+V0568	biscuit		bisgeden	noun
+V0569	chocolate		siocled	noun
+V0570	sugar		siwgr	noun
+V0571	salt		halen	noun
+V0572	rice		reis	noun
+V0573	pasta		pasta	noun
+V0574	sandwich		brechdan	noun
+V0575	ice cream		hufen iâ	noun
+V0576	restaurant		bwyty	noun
+V0577	menu		bwydlen	noun
+V0578	clothes		dillad	noun
+V0579	coat		cot	noun
+V0580	jumper		siwmper	noun
+V0581	shirt		crys	noun
+V0582	trousers		trowsus	noun
+V0583	dress		ffrog	noun
+V0584	skirt		sgert	noun
+V0585	shoe		esgid	noun
+V0586	sock		hosan	noun
+V0587	hat		het	noun
+V0588	scarf		sgarff	noun
+V0589	gloves		menig	noun
+V0590	uniform		gwisg ysgol	noun
+V0591	pocket		poced	noun
+V0592	place		lle	noun
+V0593	town		tref	noun
+V0594	city		dinas	noun
+V0595	village		pentref	noun
+V0596	country	nation	gwlad	noun
+V0597	countryside		cefn gwlad	noun
+V0598	area	district	ardal	noun
+V0599	street		stryd	noun
+V0600	road		ffordd	noun
+V0601	way	route	ffordd	noun
+V0602	bridge		pont	noun
+V0603	corner		cornel	noun
+V0604	square	town square	sgwâr	noun
+V0605	shop		siop	noun
+V0606	supermarket		archfarchnad	noun
+V0607	market		marchnad	noun
+V0608	bank	money	banc	noun
+V0609	post office		swyddfa'r post	noun
+V0610	library		llyfrgell	noun
+V0611	church		eglwys	noun
+V0612	chapel		capel	noun
+V0613	school		ysgol	noun
+V0614	pub		tafarn	noun
+V0615	café		caffi	noun
+V0616	hotel		gwesty	noun
+V0617	museum		amgueddfa	noun
+V0618	park		parc	noun
+V0619	car park		maes parcio	noun
+V0620	station		gorsaf	noun
+V0621	office		swyddfa	noun
+V0622	building		adeilad	noun
+V0623	theatre		theatr	noun
+V0624	cinema		sinema	noun
+V0625	castle		castell	noun
+V0626	police		heddlu	noun
+V0627	centre		canol	noun
+V0628	north		gogledd	noun
+V0629	south		de	noun
+V0630	east		dwyrain	noun
+V0631	west		gorllewin	noun
+V0632	left		chwith	noun
+V0633	right	direction	de	noun
+V0634	straight on		syth ymlaen	phrase
+V0635	here		yma	adv
+V0636	there		yno	adv
+V0637	inside		tu mewn	adv
+V0638	outside		tu allan	adv
+V0639	upstairs		i fyny'r grisiau	adv
+V0640	downstairs		i lawr y grisiau	adv
+V0641	Wales		Cymru	noun
+V0642	England		Lloegr	noun
+V0643	London		Llundain	noun
+V0644	Cardiff		Caerdydd	noun
+V0645	world		byd	noun
+V0646	car		car	noun
+V0647	bus		bws	noun
+V0648	train		trên	noun
+V0649	bicycle		beic	noun
+V0650	plane		awyren	noun
+V0651	boat		cwch	noun
+V0652	ship		llong	noun
+V0653	taxi		tacsi	noun
+V0654	airport		maes awyr	noun
+V0655	ticket		tocyn	noun
+V0656	journey		taith	noun
+V0657	trip	outing	trip	noun
+V0658	map		map	noun
+V0659	passport		pasbort	noun
+V0660	suitcase		cês	noun
+V0661	traffic		traffig	noun
+V0662	driver		gyrrwr	noun
+V0663	petrol		petrol	noun
+V0664	seat		sedd	noun
+V0665	platform		platfform	noun
+V0666	timetable		amserlen	noun
+V0667	distance		pellter	noun
+V0668	mile		milltir	noun
+V0669	walk	noun	tro	noun
+V0670	tourist		twrist	noun
+V0671	work	the activity	gwaith	noun
+V0672	job	employment	swydd	noun
+V0673	company		cwmni	noun
+V0674	business		busnes	noun
+V0675	boss		bòs	noun
+V0676	colleague		cydweithiwr	noun
+V0677	meeting		cyfarfod	noun
+V0678	teacher		athro	noun
+V0679	student		myfyriwr	noun
+V0680	pupil		disgybl	noun
+V0681	class	the group of people learning	dosbarth	noun
+V0682	lesson	one session's teaching	gwers	noun
+V0683	course	a whole series of lessons	cwrs	noun
+V0684	university		prifysgol	noun
+V0685	college		coleg	noun
+V0686	exam		arholiad	noun
+V0687	test		prawf	noun
+V0688	homework		gwaith cartref	noun
+V0689	book		llyfr	noun
+V0690	page		tudalen	noun
+V0691	paper		papur	noun
+V0692	pen		beiro	noun
+V0693	pencil		pensil	noun
+V0694	word		gair	noun
+V0695	sentence		brawddeg	noun
+V0696	question		cwestiwn	noun
+V0697	answer		ateb	noun
+V0698	language		iaith	noun
+V0699	learner		dysgwr	noun
+V0700	mistake		camgymeriad	noun
+V0701	example		enghraifft	noun
+V0702	problem		problem	noun
+V0703	idea		syniad	noun
+V0704	information		gwybodaeth	noun
+V0705	list		rhestr	noun
+V0706	form	document	ffurflen	noun
+V0707	email		e-bost	noun
+V0708	letter	mail	llythyr	noun
+V0709	letter	of alphabet	llythyren	noun
+V0710	message		neges	noun
+V0711	government		llywodraeth	noun
+V0712	salary		cyflog	noun
+V0713	money		arian	noun
+V0714	price		pris	noun
+V0715	pound	money	punt	noun
+V0716	penny		ceiniog	noun
+V0717	change	coins back	newid	noun
+V0718	card	bank card	cerdyn	noun
+V0719	cash		arian parod	noun
+V0720	receipt		derbynneb	noun
+V0721	bill		bil	noun
+V0722	sale	discount	sêl	noun
+V0723	present	gift	anrheg	noun
+V0724	size	clothes, shoes	maint	noun
+V0725	shopping		siopa	noun
+V0726	customer		cwsmer	noun
+V0727	kilo		cilo	noun
+V0728	piece		darn	noun
+V0729	bit		tipyn	noun
+V0730	hobby		diddordeb	noun
+V0731	game		gêm	noun
+V0732	match		gêm	noun
+V0733	sport		chwaraeon	noun
+V0734	team		tîm	noun
+V0735	football		pêl-droed	noun
+V0736	rugby		rygbi	noun
+V0737	ball		pêl	noun
+V0738	race		ras	noun
+V0739	walking	hill walking	cerdded	noun
+V0740	music		cerddoriaeth	noun
+V0741	song		cân	noun
+V0742	choir		côr	noun
+V0743	film		ffilm	noun
+V0744	programme		rhaglen	noun
+V0745	story		stori	noun
+V0746	party		parti	noun
+V0747	festival		gŵyl	noun
+V0748	concert		cyngerdd	noun
+V0749	fun		hwyl	noun
+V0750	photo		llun	noun
+V0751	radio		radio	noun
+V0752	newspaper		papur newydd	noun
+V0753	news		newyddion	noun
+V0754	internet		rhyngrwyd	noun
+V0755	swimming pool		pwll nofio	noun
+V0756	gym		campfa	noun
+V0757	weather		tywydd	noun
+V0758	sun		haul	noun
+V0759	rain		glaw	noun
+V0760	snow		eira	noun
+V0761	wind		gwynt	noun
+V0762	cloud		cwmwl	noun
+V0763	fine	weather	braf	adj
+V0764	fog		niwl	noun
+V0765	storm		storm	noun
+V0766	sky		awyr	noun
+V0767	air		awyr	noun
+V0768	mountain		mynydd	noun
+V0769	hill		bryn	noun
+V0770	valley		cwm	noun
+V0771	river		afon	noun
+V0772	lake		llyn	noun
+V0773	sea		môr	noun
+V0774	beach		traeth	noun
+V0775	island		ynys	noun
+V0776	field		cae	noun
+V0777	farm		fferm	noun
+V0778	forest		coedwig	noun
+V0779	tree		coeden	noun
+V0780	flower		blodyn	noun
+V0781	grass		glaswellt	noun
+V0782	plant		planhigyn	noun
+V0783	stone		carreg	noun
+V0784	earth	soil; the planet	daear	noun
+V0785	nature		natur	noun
+V0786	star		seren	noun
+V0787	moon		lleuad	noun
+V0788	path		llwybr	noun
+V0789	coast		arfordir	noun
+V0790	animal		anifail	noun
+V0791	dog		ci	noun
+V0792	cat		cath	noun
+V0793	horse		ceffyl	noun
+V0794	cow		buwch	noun
+V0795	sheep		dafad	noun
+V0796	pig		mochyn	noun
+V0797	bird		aderyn	noun
+V0798	chicken	the animal	iâr	noun
+V0799	duck		hwyaden	noun
+V0800	mouse		llygoden	noun
+V0801	rabbit		cwningen	noun
+V0802	fox		cadno	noun
+V0803	dragon		draig	noun
+V0804	love	noun	cariad	noun
+V0805	hope	noun	gobaith	noun
+V0806	fear	noun	ofn	noun
+V0807	feeling		teimlad	noun
+V0808	worry	noun	pryder	noun
+V0809	smile	noun	gwên	noun
+V0810	laugh	noun	chwerthin	noun
+V0811	luck		lwc	noun
+V0812	welcome		croeso	noun
+V0813	patience		amynedd	noun
+V0814	conversation		sgwrs	noun
+V0815	chat		sgwrsio	verb
+V0816	opinion		barn	noun
+V0817	reason		rheswm	noun
+V0818	truth		gwir	noun
+V0819	meaning		ystyr	noun
+V0820	help	noun	help	noun
+V0821	thanks		diolch	noun
+V0822	please		os gwelwch yn dda	phrase
+V0823	hello		helo	phrase
+V0824	goodbye		hwyl fawr	phrase
+V0825	yes	affirmative	ie	phrase
+V0826	no	negative	na	phrase
+V0827	OK		iawn	phrase
+V0828	thing		peth	noun
+V0829	part		rhan	noun
+V0830	end		diwedd	noun
+V0831	beginning		dechrau	noun
+V0832	middle		canol	noun
+V0833	side		ochr	noun
+V0834	top		top	noun
+V0835	bottom		gwaelod	noun
+V0836	front		blaen	noun
+V0837	back	rear	cefn	noun
+V0838	life		bywyd	noun
+V0839	death		marwolaeth	noun
+V0840	history		hanes	noun
+V0841	culture		diwylliant	noun
+V0842	way	manner	ffordd	noun
+V0843	kind	type	math	noun
+V0844	group		grŵp	noun
+V0845	number	quantity	nifer	noun
+V0846	amount	quantity	swm	noun
+V0847	size	how big	maint	noun
+V0848	shape		siâp	noun
+V0849	line		llinell	noun
+V0850	change	noun	newid	noun
+V0851	chance		cyfle	noun
+V0852	choice		dewis	noun
+V0853	plan		cynllun	noun
+V0854	job	task	tasg	noun
+V0855	fact		ffaith	noun
+V0856	situation		sefyllfa	noun
+V0857	trouble		trafferth	noun
+V0858	danger		perygl	noun
+V0859	accident		damwain	noun
+V0860	noise		sŵn	noun
+V0861	smell		arogl	noun
+V0862	key	answer, crucial	allwedd	noun
+V0863	success		llwyddiant	noun
+V0864	rule		rheol	noun
+V0865	law		cyfraith	noun
+V0866	war		rhyfel	noun
+V0867	peace		heddwch	noun
+V0868	energy		egni	noun
+V0869	power	electricity; strength	pŵer	noun
+V0870	dream		breuddwyd	noun
+V0871	memory		cof	noun
+V0872	experience		profiad	noun
+V0873	subject	topic	pwnc	noun
+V0874	to send a text		tecstio	verb
+V0875	to switch on		troi ymlaen	phrase
+V0876	to switch off		diffodd	verb
+V0877	to download		lawrlwytho	verb
+V0878	to post	mail	postio	verb
+V0879	to print		argraffu	verb
+V0880	to book	reserve	bwcio	verb
+V0881	to order		archebu	verb
+V0882	to rent	hire	llogi	verb
+V0883	to park		parcio	verb
+V0884	to miss	a bus; a person	colli	verb
+V0885	to miss	long for	gweld eisiau	phrase
+V0886	to pick up	lift, collect	codi	verb
+V0887	to put on	clothes	gwisgo	verb
+V0888	to take off	clothes	tynnu	verb
+V0889	to knock		cnocio	verb
+V0890	to ring	bell	canu	verb
+V0891	to boil		berwi	verb
+V0892	to bake		pobi	verb
+V0893	to fry		ffrio	verb
+V0894	to pour		arllwys	verb
+V0895	to iron		smwddio	verb
+V0896	to tidy		tacluso	verb
+V0897	to shop		siopa	verb
+V0898	to relax		ymlacio	verb
+V0899	to celebrate		dathlu	verb
+V0900	to support	a team	cefnogi	verb
+V0901	to score		sgorio	verb
+V0902	to draw	picture	tynnu llun	phrase
+V0903	to paint		peintio	verb
+V0904	to guess		dyfalu	verb
+V0905	to look after		gofalu am / edrych ar ôl	phrase
+V0906	doctor's surgery		meddygfa	noun
+V0907	farmer		ffermwr	noun
+V0908	shop assistant		gweithiwr siop	noun
+V0909	worker		gweithiwr	noun
+V0910	police officer		plismon	noun
+V0911	civil servant		gwas sifil	noun
+V0912	manager		rheolwr	noun
+V0913	cook	chef	cogydd	noun
+V0914	builder		adeiladwr	noun
+V0915	writer		awdur	noun
+V0916	retired		wedi ymddeol	phrase
+V0917	unemployed		di-waith	adj
+V0918	project		prosiect	noun
+V0919	report		adroddiad	noun
+V0920	document		dogfen	noun
+V0921	kettle		tegell	noun
+V0922	pepper		pupur	noun
+V0923	jam		jam	noun
+V0924	toast		tost	noun
+V0925	pie		pastai	noun
+V0926	sausage		selsig	noun
+V0927	bacon		cig moch	noun
+V0928	mushroom		madarchen	noun
+V0929	tomato		tomato	noun
+V0930	cream		hufen	noun
+V0931	strawberry		mefusen	noun
+V0932	pint		peint	noun
+V0933	slice		tafell	noun
+V0934	careful		gofalus	adj
+V0935	famous		enwog	adj
+V0936	popular		poblogaidd	adj
+V0937	modern		modern	adj
+V0938	traditional		traddodiadol	adj
+V0939	useful		defnyddiol	adj
+V0940	necessary		angenrheidiol	adj
+V0941	fair	just	teg	adj
+V0942	honest		gonest	adj
+V0943	brave		dewr	adj
+V0944	lazy		diog	adj
+V0945	nervous		nerfus	adj
+V0946	worried		yn poeni	phrase
+V0947	surprised		synnu	verb
+V0948	bored		wedi diflasu	phrase
+V0949	excited		cyffrous	adj
+V0950	cute		ciwt	adj
+V0951	round		crwn	adj
+V0952	square	shape	sgwâr	adj
+V0953	straight		syth	adj
+V0954	broken		wedi torri	phrase
+V0955	umbrella		ymbarél	noun
+V0956	wallet		waled	noun
+V0957	purse		pwrs	noun
+V0958	address		cyfeiriad	noun
+V0959	password		cyfrinair	noun
+V0960	app		ap	noun
+V0961	website		gwefan	noun
+V0962	screen		sgrin	noun
+V0963	battery		batri	noun
+V0964	cost	noun	cost	noun
+V0965	tax		treth	noun
+V0966	council		cyngor	noun
+V0967	advice		cyngor	noun
+V0968	community		cymuned	noun
+V0969	society		cymdeithas	noun
+V0970	nation		cenedl	noun
+V0971	flag		baner	noun
+V0972	dance	noun	dawns	noun
+V0973	art		celf	noun
+V0974	gallery		oriel	noun
+V0975	Welsh speaker		Cymro Cymraeg	noun
+V0976	Welshman		Cymro	noun
+V0977	Englishman		Sais	noun
+V0978	tissue		hances bapur	noun
+V0979	newsagent		siop bapurau	noun
+V0980	lorry		lori	noun
+V0981	van		fan	noun
+V0982	motorway		traffordd	noun
+V0983	roundabout		cylchfan	noun
+V0984	traffic lights		goleuadau traffig	noun
+V0985	bus stop		safle bws	noun
+V0986	queue		ciw	noun
+V0987	toy		tegan	noun
+V0988	pet		anifail anwes	noun
+V0989	gardening		garddio	verb
+V0990	tent		pabell	noun
+V0991	camping		gwersylla	verb
+V0992	run	noun, a jog	rhediad	noun
+V0993	mountain top		copa	noun
+V0994	view		golygfa	noun
+V0995	sunset		machlud	noun
+V0996	weather forecast		rhagolygon y tywydd	noun
+V0997	temperature	weather	tymheredd	noun
+V0998	degree	temperature	gradd	noun
+V0999	ice		iâ	noun
+V1000	wood	material	pren	noun
+V1001	rarely		yn anaml	adv
+V1002	nothing but		dim byd ond	phrase
+V1003	not really		ddim felly / ddim go iawn	phrase
+V1004	the open air	outdoors	awyr agored	noun
+V1005	in case		rhag ofn	phrase
+V1006	detail		manylyn	noun
+V1007	detailed	precise	manwl	adj
+V1008	except for	apart from	heblaw am	phrase
+V1009	the same one		yr un un	phrase
+V1010	waste of time		gwastraff amser	noun
+V1011	to notice		sylwi	verb
+V1012	to realise		sylweddoli	verb
+V1013	during		yn ystod	phrase
+V1014	hole		twll	noun
+V1015	exactly		yn union	adv
+V1016	stuck		sownd	adj
+V1017	order	tidiness, arrangement	trefn	noun
+V1018	why		pam	adv
+V1019	which	+ a noun	pa	pron
+V1020	which one		pa un	phrase
+V1021	which ones		pa rai	phrase
+V1022	when	asking a question	pryd	adv
+V1023	how	+ an adjective	pa mor	phrase
+V1024	how many		faint o	phrase
+V1025	what	asking a question	beth	pron
+V1026	who	asking a question	pwy	pron
+V1027	where	asking a question	ble	adv
+V1028	how	in what way	sut	adv
+V1029	before	previously	o'r blaen	phrase
+V1030	to have trouble	doing something	cael trafferth	verb
+V1031	possessions	belongings	eiddo	noun
+V1032	relationship	between people	perthynas	noun
+V1033	relative	family member	perthynas	noun
+V1034	hair	on the body; fur	blew	noun
+V1035	to contact	get in touch	cysylltu	verb
+V1036	freedom		rhyddid	noun
+V1037	all the time		trwy'r amser	phrase
+V1038	still	even now	o hyd	adv
+V1039	just	only; simply	jyst	adv
+V1040	who knows		pwy a ŵyr	phrase

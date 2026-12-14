@@ -1,0 +1,131 @@
+id	en	sense	cy	type	g	pl	n	s	exCy	exEn	notes	also	hook
+V0262	safe		diogel	adj					Mae'n ddiogel.	It's safe.			dee-OG-el: SAFE as a DOG in its kennel.
+V0263	dangerous		peryglus	adj					Ffordd beryglus.	A dangerous road.			perygl (danger) + -us = DANGEROUS (perilous).
+V0264	funny		doniol	adj			digri		Jôc ddoniol.	A funny joke.			DON-yol: a DONKEY in a party hat — FUNNY.
+V0265	interesting		diddorol	adj					Llyfr diddorol.	An interesting book.			diddordeb (interest) → diddorol = INTERESTING.
+V0266	boring		diflas	adj					Mae'r ffilm yn ddiflas.	The film is boring.	diflas = boring; also miserable (weather, mood). Bored = wedi diflasu		di- (without) + blas (taste) = tasteless = BORING.
+V0267	kind	nice, generous	caredig	adj					Rwyt ti'n garedig iawn.	You're very kind.	clên (N) = pleasant, kind		cariad (love) → caredig = KIND (loving).
+V0268	friendly		cyfeillgar	adj					Pobl gyfeillgar.	Friendly people.			cyfaill (friend) + -gar = FRIENDLY.
+V0269	angry		crac	adj			blin		Roedd hi'n grac.	She was angry.	Careful: in the South blin = sorry / tired (mae'n flin gen i = I'm sorry)		KRAK: ANGRY enough to CRACK.
+V0270	afraid		ofnus	adj					Mae ofn arna i.	I'm afraid.	Everyday: mae ofn arna i ('there's fear on me'). ofn = fear (noun)		ofn (fear) + -us = AFRAID.
+V0271	proud	glad, pleased	balch	adj					Dw i'n falch.	I'm pleased / proud.	balch o = proud of / glad of		BALCH: a PROUD peacock strutting on the BALCONY.
+V0272	sorry		sori	adj					Mae'n ddrwg gen i.	I'm sorry.	Formal apology: mae'n ddrwg gen i / 'da fi		
+V0273	lucky		lwcus	adj					Rwyt ti'n lwcus.	You're lucky.			lwcus = LUCKY, Welsh-style.
+V0274	clever		clyfar	adj					Plentyn clyfar.	A clever child.	Also deallus (intelligent)		clyfar = CLEVER, Welsh-style.
+V0275	stupid		twp	adj					Syniad twp.	A stupid idea.			TOOP: a DUPE who falls for every trick — STUPID.
+V0276	possible		posibl	adj					Ydy e'n bosibl?	Is it possible?			
+V0277	impossible		amhosibl	adj					Mae'n amhosibl.	It's impossible.			
+V0278	simple		syml	adj					Mae'n syml.	It's simple.			
+V0279	real		go iawn	phrase					Coeden go iawn.	A real tree.	go iawn follows the noun		go (rather) + iawn (right) = REAL, proper.
+V0280	normal		arferol	adj					Diwrnod arferol.	A normal day.	fel arfer = usually		fel arfer (usually) → arferol = NORMAL.
+V0281	special		arbennig	adj					Achlysur arbennig.	A special occasion.	Also = excellent (colloquial)		ar-BEN-ig: BIG BEN lit up for a SPECIAL night.
+V0282	excellent		ardderchog	adj					Gwaith ardderchog!	Excellent work!	gwych = great, brilliant		ar-THER-chog: the kick sails over THE ARCH of the posts — EXCELLENT!
+V0283	great	brilliant	gwych	adj					Mae hynny'n wych!	That's great!			GWEECH ≈ WHEE!: a kid flying down a slide — this is GREAT!
+V0284	terrible		ofnadwy	adj					Tywydd ofnadwy.	Terrible weather.	Also intensifier: ofnadwy o dda = awfully good		ofn (fear) → ofnadwy = TERRIBLE (fearful).
+V0285	favourite		hoff	adj					Fy hoff liw.	My favourite colour.	Comes BEFORE the noun and causes soft mutation		hoff (FAVOURITE) → hoffi (to like): fy hoff liw = my favourite colour.
+V0286	own		hun	pron					Fy nghar fy hun.	My own car.	fy hun, dy hun, ei hun... also = -self		HEEN: a hen admiring her OWN reflection. ei hun = herself.
+V0287	other		arall	adj					Y llall. / Rhywbeth arall.	The other one. / Something else.	Plural eraill		arall (OTHER) → eraill (others), y llall (the other one).
+V0288	next		nesaf	adj					Wythnos nesaf.	Next week.	Speech: nesa		NESS-av: NEXT to Loch NESS.
+V0289	last	previous	diwethaf	adj					Wythnos diwethaf.	Last week.	Speech: dwetha. Also 'last' = olaf (final)		diwedd (end) → diwethaf: the most recent, the LAST one.
+V0290	last	final	olaf	adj					Y bws olaf.	The last bus.			ôl (behind, track) → olaf: the one at the very back = LAST.
+V0291	first		cyntaf	adj					Y tro cyntaf.	The first time.	Speech: cynta. Usually after noun; y cyntaf = the first		cyn (before) → cyntaf: before all the rest = FIRST.
+V0292	near		agos	adj					Mae'r siop yn agos.	The shop is close.	agos at = near to		AG-os: warming your hands, NEAR the AGA.
+V0293	far		pell	adj					Ydy e'n bell?	Is it far?			PELL: a PELLET flicked so FAR it vanishes. pellter = distance.
+V0294	wide		llydan	adj					Afon lydan.	A wide river.			HLUD-an: a LADDER laid flat across a WIDE stream.
+V0295	narrow		cul	adj					Stryd gul.	A narrow street.			KEEL: a narrowboat's KEEL scraping both walls of a NARROW lock.
+V0296	deep		dwfn	adj					Dŵr dwfn.	Deep water.	Feminine dofn → ddofn: afon ddofn (a deep river). Mostly formal		DOOVN: a diver sinking DEEP DOWN into the dark.
+V0297	thick		trwchus	adj					Llyfr trwchus.	A thick book.	tew = fat, thick		TROOCH-is: a THICK book, so fat it needs a TRUCK.
+V0298	thin		tenau	adj					Mae e'n denau.	He's thin.			TEN-eye: so THIN you could thread him through a needle's EYE.
+V0299	fat		tew	adj					Cath dew.	A fat cat.			TEW: a FAT cat who ate TWO dinners.
+V0300	fresh		ffres	adj					Bara ffres.	Fresh bread.			
+V0301	sweet		melys	adj					Mae'n rhy felys.	It's too sweet.			mêl (honey) → melys: SWEET as honey.
+V0302	bitter	sour	sur	adj					Llaeth sur.	Sour milk.			sur = SOUR.
+V0303	tasty		blasus	adj					Cawl blasus.	Tasty soup.			blas (taste) + -us = TASTY.
+V0304	comfortable		cyfforddus	adj					Cadair gyfforddus.	A comfortable chair.			cyfforddus ≈ COMFORTABLE, Welsh-style.
+V0305	whole		cyfan	adj					Y dydd cyfan.	The whole day.	i gyd = all: y dydd i gyd		KUV-an: the WHOLE family crammed into one CARAVAN.
+V0306	enough		digon	noun	m				Mae digon o fwyd.	There's enough food.	digon o + soft mutation		DIG-on: "ENOUGH! Stop DIGGING!" — the hole is as big as the garden.
+V0307	many		llawer / lot	noun	m				Llawer o bobl.	Many people.	Both used all over Wales; lot o is the everyday one. Both + o + soft mutation: llawer o bobl		lot o = A LOT of. llawer = MANY.
+V0308	local		lleol	adj					Siop leol.	A local shop.			lleol ≈ LOCAL.
+V0309	Welsh	the language	Cymraeg	noun	f				Dw i'n dysgu Cymraeg.	I'm learning Welsh.	Language noun; y Gymraeg = the Welsh language		Cymraeg = the language of the Cymry (Welsh people).
+V0310	Welsh	of Wales (adjective)	Cymreig	adj					Bwyd Cymreig.	Welsh food.	Cymreig = of Wales; Cymraeg = in the Welsh language		Cymreig = of Cymru = WELSH (things, not the language).
+V0311	English	the language	Saesneg	noun	f				Dych chi'n siarad Saesneg?	Do you speak English?			Saesneg = language of the Saeson (English people).
+V0312	English	of England	Seisnig	adj					Tref Seisnig.	An English town.			Seisnig = of the Saeson = ENGLISH (things).
+V0313	time	general	amser	noun	m	amserau			Does dim amser gyda fi.	I don't have time.			AM-ser: "I AM SERIOUSLY out of TIME!" amserlen = timetable.
+V0314	time	occasion	tro	noun	m	troeon			Y tro cyntaf.	The first time.	gwaith (f) also = time: dwywaith = twice	walk (noun)	TRO: TIME to THROW again — this TURN.
+V0315	time	clock time	faint o'r gloch	phrase					Faint o'r gloch yw hi?	What time is it?	am + time: am dri o'r gloch = at three o'clock		faint o'r gloch = "how much of the clock" = what TIME is it.
+V0316	day	24-hour period	diwrnod	noun	m	diwrnodau			Diwrnod da.	A good day.	Used with numbers: tri diwrnod		diwrnod: a whole DAY (dydd = day).
+V0317	day	daytime; named day	dydd	noun	m	dyddiau			Bob dydd.	Every day.	dydd Llun, dydd Mawrth...		dydd ≈ DAY; dydd Llun = Monday.
+V0318	week		wythnos	noun	f	wythnosau			Wythnos nesaf.	Next week.			wyth (eight) + nos (nights) = a WEEK (the old count of eight nights).
+V0319	month		mis	noun	m	misoedd			Mis diwethaf.	Last month.			MEES: a calendar page torn off — a whole MONTH you MISSED.
+V0320	year		blwyddyn	noun	f	blynyddoedd			Blwyddyn Newydd Dda!	Happy New Year!	After numbers: blynedd (tair blynedd); for age: blwydd / oed		blwydd (a year old) → blwyddyn = a YEAR. pen-blwydd = birthday.
+V0321	hour		awr	noun	f	oriau			Awr a hanner.	An hour and a half.			awr (HOUR) → oriau (hours), oriawr (watch: the hour-teller).
+V0322	minute		munud	noun	f	munudau			Arhoswch funud.	Wait a minute.	f in the south (your course); m in the north		munud ≈ MINUTE.
+V0323	second	of time	eiliad	noun	f	eiliadau			Un eiliad!	One second!			ail (second) → eiliad: a SECOND of time.
+V0324	morning		bore	noun	m	boreau			Bore da!	Good morning!	y bore 'ma = this morning		BOR-eh: MORNING — what a BORE.
+V0325	afternoon		prynhawn	noun	m	prynhawniau			Prynhawn da!	Good afternoon!	Speech: pnawn		pryd (time) + nawn (noon): noon-time = AFTERNOON.
+V0326	evening		noswaith	noun	f	nosweithiau			Noswaith dda!	Good evening!	Also min nos		nos (night) + gwaith (time) = EVENING.
+V0327	night	general	nos	noun	f	nosau			Nos da!	Good night!	noson = a particular night/evening: noson dda		NOSS: NIGHT — NOSE in the pillow.
+V0328	night	a particular night, evening	noson	noun	f	nosweithiau			Noson allan.	A night out.			noson from nos (night): a particular NIGHT out.
+V0329	today		heddiw	adv					Beth wyt ti'n ei wneud heddiw?	What are you doing today?			hedd (this) + dydd (day) = TODAY.
+V0330	tomorrow		yfory	adv			fory	fory	Wela i di yfory.	See you tomorrow.			uh-VOR-ee: TOMORROW — FOREVER away.
+V0331	yesterday		ddoe	adv					Ble oeddet ti ddoe?	Where were you yesterday?			THOY: YESTERDAY's newspaper, already THROWN away.
+V0332	tonight		heno	adv					Beth sy ar y teledu heno?	What's on TV tonight?			heno = this night = TONIGHT (nos = night).
+V0333	last night		neithiwr	adv					Glaw trwm neithiwr.	Heavy rain last night.			NAITH-ee-oor: LAST NIGHT a NEIGHBOUR came round.
+V0334	now		nawr	adv			rŵan		Dw i'n brysur nawr.	I'm busy now.			NOWR: a toddler stamping his feet: "NOW! NOW!"
+V0335	later		wedyn	adv					Wela i di wedyn.	See you later.			WED-in: "LATER!" — after the WEDDING.
+V0336	soon		cyn bo hir	phrase					Wela i di cyn bo hir.	See you soon.	Also yn fuan		cyn bo hir = "before it's long" = SOON.
+V0337	always		bob amser	phrase					Mae e bob amser yn hwyr.	He's always late.	Also (yn) wastad, common in speech. trwy'r amser = all the time. o hyd = still (after the verb); before the verb it can mean always. Every time = bob tro		bob amser = "every time" = ALWAYS.
+V0338	never		byth	adv					Dw i byth yn yfed.	I never drink.	Past: erioed (never ever)		BITH: NEVER in a BITH-day.
+V0339	often		yn aml	adv					Dw i'n mynd yn aml.	I go often.	Opposite: yn anaml		un AM-l: OFTEN — in AMPLE amounts.
+V0340	sometimes		weithiau	adv					Weithiau dw i'n cerdded.	Sometimes I walk.			weithiau from gwaith (time): some TIMES = SOMETIMES.
+V0341	usually		fel arfer	phrase					Fel arfer dw i'n codi am saith.	I usually get up at seven.			fel arfer = "as habit" = USUALLY.
+V0342	already		yn barod	adv					Dw i wedi bwyta'n barod.	I've already eaten.			yn barod = "readily" (parod = ready) = ALREADY.
+V0343	again		eto	adv					Dwedwch eto.	Say again.	Also = yet: dim eto = not yet		ET-o: AGAIN, ET-O, Brute?
+V0344	weekend		penwythnos	noun	m	penwythnosau			Penwythnos hir.	A long weekend.			pen (end, head) + wythnos (week) = WEEKEND.
+V0345	holiday		gwyliau	noun	pl				Dyn ni ar wyliau.	We're on holiday.	Plural noun; singular gŵyl = festival		gŵyl (festival, feast day) → gwyliau: HOLIDAYS.
+V0346	birthday		pen-blwydd	noun	m	penblwyddi			Pen-blwydd hapus!	Happy birthday!			pen (end) + blwydd (year old) = BIRTHDAY.
+V0347	Christmas		Nadolig	noun	m				Nadolig Llawen!	Merry Christmas!			Nadolig ≈ NATALIS (Latin: birth) = CHRISTMAS.
+V0348	Easter		Pasg	noun	m				Dros y Pasg.	Over Easter.			Pasg ≈ PASCHAL = EASTER.
+V0349	Monday		dydd Llun	noun	m				Dw i'n gweithio ddydd Llun.	I'm working on Monday.	nos Lun = Monday night		Llun = LUNA (moon) — MONday, Lundi.
+V0350	Tuesday		dydd Mawrth	noun	m				Ddydd Mawrth.	On Tuesday.	Mawrth also = March and Mars		Mawrth = MARS — TUESday, Mardi.
+V0351	Wednesday		dydd Mercher	noun	m				Dydd Mercher nesaf.	Next Wednesday.			Mercher = MERCURY — WEDNESday, Mercredi.
+V0352	Thursday		dydd Iau	noun	m				Dydd Iau diwethaf.	Last Thursday.			Iau = JUPITER (Jove) — THURSday, Jeudi.
+V0353	Friday		dydd Gwener	noun	m				Dydd Gwener o'r diwedd!	Friday at last!			Gwener = VENUS — FRIday, Vendredi.
+V0354	Saturday		dydd Sadwrn	noun	m				Mae gêm ddydd Sadwrn.	There's a match on Saturday.			Sadwrn = SATURN — SATURday.
+V0355	Sunday		dydd Sul	noun	m				Cinio dydd Sul.	Sunday lunch.			Sul = SOL (sun) — SUNday.
+V0356	January		Ionawr	noun	m				ym mis Ionawr	in January	ym mis ... = in (month)		Ionawr ≈ IANUARIUS = JANUARY.
+V0357	February		Chwefror	noun	m				ym mis Chwefror	in February			Chwefror ≈ FEBRUARIUS = FEBRUARY.
+V0358	March		Mawrth	noun	m				ym mis Mawrth	in March			
+V0359	April		Ebrill	noun	m				ym mis Ebrill	in April			Ebrill ≈ APRILIS = APRIL.
+V0360	May		Mai	noun	m				ym mis Mai	in May			
+V0361	June		Mehefin	noun	m				ym mis Mehefin	in June			Mehefin = middle of summer = JUNE.
+V0362	July		Gorffennaf	noun	m				ym mis Gorffennaf	in July			gorffen (finish) + haf (summer) = JULY.
+V0363	August		Awst	noun	m				ym mis Awst	in August			
+V0364	September		Medi	noun	m				ym mis Medi	in September			medi = to reap: harvest month = SEPTEMBER.
+V0365	October		Hydref	noun	m				ym mis Hydref	in October	Hydref also = autumn		Hydref = autumn; OCTOBER, when the stag (hydd) bellows.
+V0366	November		Tachwedd	noun	m				ym mis Tachwedd	in November			Tachwedd = old "slaughter month" = NOVEMBER.
+V0367	December		Rhagfyr	noun	m				ym mis Rhagfyr	in December			rhag (before) + byr (short): the shortest days = DECEMBER.
+V0368	spring	season	gwanwyn	noun	m				yn y gwanwyn	in the spring			GWAN-win: SPRING — the WAN sun starts to WIN.
+V0369	summer		haf	noun	m	hafau			yn yr haf	in the summer			HAV: SUMMER — HAVE fun. Mehefin = midsummer (June).
+V0370	autumn		hydref	noun	m				yn yr hydref	in the autumn			hydref = AUTUMN; also the month October.
+V0371	winter		gaeaf	noun	m	gaeafau			yn y gaeaf	in the winter			GAY-av: snowed in all WINTER, you finally GAVE up.
+V0372	century		canrif	noun	f	canrifoedd			Yr unfed ganrif ar hugain.	The twenty-first century.			canrif from cant (hundred) = CENTURY.
+V0373	future		dyfodol	noun	m				Yn y dyfodol.	In the future.			dyfod (to come) + -ol = what's to come = the FUTURE.
+V0374	past	time gone	gorffennol	noun	m				Yn y gorffennol.	In the past.			gorffen (finish) + -ol = what's finished = the PAST.
+V0375	clock		cloc	noun	m	clociau			Mae'r cloc wedi stopio.	The clock has stopped.			
+V0376	watch	wristwatch	oriawr	noun	f	oriorau			Mae gen i oriawr newydd.	I've got a new watch.	wats (colloquial)		awr (hour) → oriawr = WATCH (an hour-teller).
+V0377	date	calendar	dyddiad	noun	m	dyddiadau			Beth yw'r dyddiad heddiw?	What's the date today?			dydd (day) → dyddiad = DATE.
+V0378	zero		dim	noun	m				Dim i ddim.	Nil-nil.	Also sero		DIM: ZERO — the lights are DIM.
+V0379	one		un	num					Un coffi, plîs.	One coffee, please.	Noun stays singular after every number. un + soft mutation of FEMININE nouns only: un ferch, un gath (but ll / rh don't change: un llaw). Masculine: no change: un dyn, un ci		un ≈ UNO, ONE.
+V0380	two		dau	num					Dau gi.	Two dogs.	dau (m) / dwy (f). Both + soft mutation: dau gi, dwy gath. They mutate after y too: y ddau / y ddwy = the two, both. dau ddeg (20) uses dau because deg is masculine		dau ≈ DUO = TWO.
+V0381	three		tri	num					Tri phlentyn.	Three children.	tri (m) / tair (f). tri + aspirate mutation (c→ch, p→ph, t→th): tri chi, tri phlentyn, tri thŷ. tair: no mutation: tair cath		tri ≈ TRIO = THREE.
+V0382	four		pedwar	num					Pedwar diwrnod.	Four days.	pedwar (m) / pedair (f). No mutation after either: pedwar ci, pedair cath. 2, 3 and 4 are the only numbers with feminine forms		pedwar ≈ QUATTUOR (Latin) = FOUR.
+V0383	five		pump	num					Pum munud.	Five minutes.	pump on its own; pum before a noun: pum munud. Same for m and f. blynedd (years) takes nasal mutation: pum mlynedd		pump ≈ PENTA (Greek) = FIVE.
+V0384	six		chwech	num					Chwe wythnos.	Six weeks.	chwech on its own; chwe before a noun. chwe + aspirate mutation: chwe phunt, chwe chath. Same for m and f		chwech ≈ SEX (Latin) = SIX.
+V0385	seven		saith	num					Saith diwrnod.	Seven days.	Same for m and f. No mutation in everyday speech, except blynedd → nasal: saith mlynedd		saith ≈ SEPTEM = SEVEN.
+V0386	eight		wyth	num					Wyth o'r gloch.	Eight o'clock.	Same for m and f. No mutation in everyday speech, except blynedd → nasal: wyth mlynedd		wyth ≈ OCTO = EIGHT.
+V0387	nine		naw	num					Naw mlynedd.	Nine years.	Same for m and f. blynedd → nasal: naw mlynedd (from blynedd). Otherwise no mutation		naw ≈ NOVEM = NINE.
+V0388	ten		deg	num					Deg punt.	Ten pounds.	deg on its own; deng before blynedd and some m- words: deng mlynedd, deng munud. Same for m and f		deg ≈ DECEM = TEN.
+V0389	eleven		un deg un	num					Un deg un o bobl.	Eleven people.	Decimal system: un deg un. Traditional: un ar ddeg. Above ten use o + PLURAL + soft mutation: un deg un o bobl		un deg un = one ten one = ELEVEN.
+V0390	twelve		un deg dau	num					Un deg dau o'r gloch.	Twelve o'clock.	Clock time and ages often keep the traditional deuddeg: deuddeg o'r gloch. Above ten use o + PLURAL: un deg dau o blant		un deg dau = one ten two = TWELVE.
+V0391	twenty		dau ddeg	num					Dau ddeg punt.	Twenty pounds.	dau (not dwy) because deg is masculine; deg mutates to ddeg. Traditional ugain: ugain munud. With nouns: dau ddeg o bobl		dau ddeg = two tens = TWENTY.
