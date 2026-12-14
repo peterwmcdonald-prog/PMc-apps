@@ -298,7 +298,7 @@ async function tMark(){
   const p = TS.p, body = `PASSAGE (numbered, with a reference translation):\n${p.sentences.map((s, i) => `${i + 1}. ${s.cy}\n   ${s.en}`).join('\n')}\n\nWORDS:\n${(p.words || []).map(w => `${w.seen} = ${w.cy} (${w.id || 'new'}) ${w.en}`).join('\n')}\n\nPETER'S TRANSLATION (numbered to match; a blank number means he skipped it):\n${txt}`;
   $('tfoot').innerHTML = `<button class="btn" style="background:${TCOL}" disabled>Marking…</button>`;
   try{
-    const j = await aiCall({max_tokens: 8000, output_config: {effort: 'low'}, system: T_MARK, tools: [T_MTOOL], tool_choice: {type: 'auto'}, messages: [{role: 'user', content: body}]});
+    const j = await aiCall({max_tokens: 8000, output_config: {effort: 'low'}, system: T_MARK, tools: [T_MTOOL], tool_choice: {type: 'auto'}, messages: [{role: 'user', content: body}]}, {prefer: /opus/i});
     const t = (j.content || []).find(c => c.type === 'tool_use'); if(!t || !t.input) throw new Error('The marking did not come back. Try again.');
     if(!TS || TS.p !== p) return;   // he left while it was marking
     TS.res = t.input; tCount();
