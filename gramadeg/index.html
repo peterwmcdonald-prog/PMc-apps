@@ -1911,6 +1911,7 @@ function openSettings(){
     ${S.flags.length?`<div class="flaglist">${esc(ft)}</div><button class="btn blue" onclick="copyFlags()">Copy flags</button><button class="btn ghost" onclick="clearFlags()">Clear flags</button>`:''}</div>
   <div class="setrow"><b>${icon('camera','style="width:18px;height:18px;vertical-align:-3px"')} Snap</b><p>${aiKey()?'On. Tap the camera, take a photo or pick a screenshot: you get the grammar explained and new words to add.':'Not set up yet.'}</p>
     ${aiKey()?`<button class="btn ghost" onclick="aiSetup()">Change key</button><button class="btn ghost" onclick="aiForget()">Remove key</button>`:`<button class="btn blue" onclick="aiSetup()">Set up</button>`}</div>
+  <div class="setrow"><b>🖼 Memory pictures</b>${typeof picSettingsHtml==='function'?picSettingsHtml():''}</div>
   <div class="setrow"><b>Backup file</b><p>Save your progress as a file, or restore one.</p>
     <button class="btn blue" onclick="exportData()">Export backup</button><button class="btn ghost" onclick="$('importFile').click()">Import backup</button></div>
   <div class="setrow"><b>Content</b><p>App ${BUILD} · content version ${esc(C?C.version:'–')} · ${C?allQs().length:0} questions in ${C?built().length:0} units</p><a class="btn ghost" style="text-decoration:none" href="review.html">Open content review</a></div>
@@ -1940,7 +1941,7 @@ function resetAll(){ if(confirm('Delete all progress? This cannot be undone.')){
 /* ================= Explain a screenshot ================= */
 // Tap camera → pick screenshot → explanation. Calls the Claude API straight from the phone with the
 // owner's own key. The key lives only in this phone's storage (not in progress backups).
-const AIKEY='gramadeg-ai', BUILD='13 Dec v9';
+const AIKEY='gramadeg-ai', BUILD='15 Dec v10';
 const aiKey = () => { try{ return localStorage.getItem(AIKEY)||''; }catch(e){ return ''; } };
 let SHOT=null; // {url, b64, idx}
 function shotStart(){ if(!aiKey()) return aiSetup(); $('shotFile').click(); }
@@ -2118,5 +2119,6 @@ if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch
 </script>
 <script src="words.js"></script>
 <script src="trans.js"></script>
+<script src="pics.js"></script>
 </body>
 </html>

@@ -196,3 +196,16 @@
 .snap-tick input{width:20px;height:20px;accent-color:var(--blue)}
 
 .w-img{display:block;width:100%;max-width:280px;margin:2px auto 8px;border-radius:12px}
+
+/* memory pictures (pics.js) */
+.w-picbtn{display:block;margin:8px auto 4px;border:1px solid #D1D1D6;background:#fff;color:var(--blue);border-radius:10px;padding:7px 14px;font-weight:600;font-size:14px}
+.p-hook{background:#FFF4CC;color:#4A3A00;border-radius:12px;padding:10px 12px;margin:4px 0 10px;font-size:15px;line-height:1.35}
+.p-sub{margin:0 0 8px;color:var(--dim);font-size:14px}
+.p-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-bottom:12px}
+.p-cand{display:flex;align-items:center;gap:12px;width:100%;border:2px solid #E5E5EA;background:#fff;border-radius:14px;padding:8px;text-align:left}
+.p-cand img{width:46%;max-width:180px;aspect-ratio:1;border-radius:10px;flex:none}
+.p-cand small{font-size:13px;color:var(--dim);line-height:1.3}
+.p-cand:active{border-color:var(--blue)}
+.p-wait{min-height:120px;justify-content:center;flex-direction:column;text-align:center}
+.p-err small{color:var(--red)}
+@media (min-width:600px){.p-grid{grid-template-columns:repeat(3,1fr)}.p-cand{flex-direction:column;text-align:center}.p-cand img{width:100%}}
