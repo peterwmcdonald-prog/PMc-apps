@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160"><rect width="240" height="160" rx="16" fill="#FFF8E6"/>
+<ellipse cx="120" cy="132" rx="70" ry="14" fill="#555"/><path d="M50 118h140l-10 18H60z" fill="#777"/>
+<ellipse cx="95" cy="112" rx="12" ry="15" fill="#fff" stroke="#bbb"/><ellipse cx="120" cy="112" rx="12" ry="15" fill="#fff" stroke="#bbb"/>
+<ellipse cx="145" cy="112" rx="12" ry="15" fill="#fff" stroke="#bbb"/>
+<g transform="rotate(-15 150 50)"><ellipse cx="150" cy="50" rx="13" ry="17" fill="#fff" stroke="#E0A000" stroke-width="3"/></g>
+<text x="185" y="45" font-family="Arial" font-weight="700" font-size="30" fill="#2E8B57">+1</text>
+<path d="M150 72v22" stroke="#2E8B57" stroke-width="4" stroke-dasharray="5 4"/><path d="M143 88l7 9 7-9" fill="none" stroke="#2E8B57" stroke-width="4"/>
+<text x="16" y="30" font-family="Arial" font-weight="700" font-size="17" fill="#4A3A00">WAN EGG more</text></svg>

@@ -194,3 +194,5 @@
 .snap-w button.w-st{border:0;cursor:pointer}
 .snap-tick{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--blue-d);flex:none}
 .snap-tick input{width:20px;height:20px;accent-color:var(--blue)}
+
+.w-img{display:block;width:100%;max-width:280px;margin:2px auto 8px;border-radius:12px}

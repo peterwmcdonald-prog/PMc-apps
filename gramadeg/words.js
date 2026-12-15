@@ -335,7 +335,7 @@ const welshMinsToday = () => Math.floor((secsOn(today()) + wSecs(today()) + (typ
 function pinkWrap(w, html, allow){ return allow && w.g === 'f' ? `<div class="w-card w-fem"><div class="w-ribbon">♀ feminine · benywaidd</div>${html}</div>` : `<div class="w-card">${html}</div>`; }
 function backHtml(w, dir){
   const chips = `<div class="w-chips"><span class="w-chip">${esc(TYPE_LABEL[w.type] || w.type || '')}</span>${w.g ? `<span class="w-chip w-g-${esc(w.g)}">${{m:'masculine', f:'feminine', pl:'plural noun'}[w.g] || esc(w.g)}</span>` : ''}${w.pl ? `<span class="w-chip">pl. ${esc(w.pl)}</span>` : ''}</div>`;
-  const hook = w.hook ? `<div class="w-hook w-hk-${esc(w.hk || 'sound')}"><span>${{sound:'🔊', link:'🔗', cue:'🔤'}[w.hk] || '💡'} ${esc(HOOK_NAME[w.hk] || 'Memory hook')}</span>${esc(w.hook)}</div>` : '';
+  const hook = w.hook ? `<div class="w-hook w-hk-${esc(w.hk || 'sound')}">${w.img ? `<img class="w-img" src="img/${esc(w.img)}" alt="" loading="lazy">` : ''}<span>${{sound:'🔊', link:'🔗', cue:'🔤'}[w.hk] || '💡'} ${esc(HOOK_NAME[w.hk] || 'Memory hook')}</span>${esc(w.hook)}</div>` : '';
   const ns = (w.n ? `<div class="w-ns">North: ${esc(w.n)}</div>` : '') + (w.s ? `<div class="w-ns">South: ${esc(w.s)}</div>` : '');
   const ex = w.exCy ? `<div class="w-ex"><div>${esc(w.exCy)}</div><small>${esc(w.exEn || '')}</small></div>` : '';
   const notes = w.notes ? `<div class="w-notes">${esc(w.notes)}</div>` : '';

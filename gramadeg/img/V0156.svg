@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160"><rect width="240" height="160" rx="16" fill="#EEF7EE"/>
+<rect x="40" y="46" width="160" height="96" rx="10" fill="#fff" stroke="#999"/>
+<text x="60" y="84" font-family="Arial" font-weight="700" font-size="22" fill="#333">GWIR?</text>
+<text x="60" y="122" font-family="Arial" font-size="15" fill="#666">= TRUE?</text>
+<path d="M140 98l18 20 34-44" fill="none" stroke="#2E8B57" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="16" y="30" font-family="Arial" font-weight="700" font-size="17" fill="#1E5B33">CHECK it's GWIR (true) ✓</text></svg>

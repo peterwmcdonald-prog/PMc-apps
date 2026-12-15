@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160"><defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FD3F7"/><stop offset="1" stop-color="#061A40"/></linearGradient></defs>
+<rect width="240" height="160" rx="16" fill="url(#s)"/>
+<g transform="translate(120 112) rotate(90)"><ellipse rx="22" ry="9" fill="#222"/><circle cx="26" cy="0" r="9" fill="#F2C9A8"/><rect x="24" y="-6" width="9" height="7" fill="#9CF" stroke="#000"/><path d="M-22 -6l-16-6M-22 6l-16 6" stroke="#E6B800" stroke-width="5"/></g>
+<circle cx="140" cy="80" r="3" fill="#cdf"/><circle cx="134" cy="62" r="4" fill="#cdf"/><circle cx="142" cy="44" r="5" fill="#cdf"/>
+<path d="M200 30v100" stroke="#fff" stroke-width="3"/><path d="M193 122l7 12 7-12" fill="#fff"/>
+<text x="16" y="30" font-family="Arial" font-weight="700" font-size="17" fill="#04203F">DOOVN... DEEP DOWN</text></svg>
