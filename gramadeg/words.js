@@ -153,6 +153,12 @@ function outcomes(key, now = Date.now(), early = false){
     h.ivl = withFuzz(h._iv, Math.max(minFuzz(h._iv, prev), 1), f);
     g.ivl = withFuzz(g._iv, Math.max(minFuzz(g._iv, prev), h.ivl + 1), f);
     e.ivl = withFuzz(e._iv, Math.max(minFuzz(e._iv, prev), g.ivl + 1), f);
+    // Near the longest gap, Hard, Good and Easy would all land on about the same day (2mo 2mo 2mo).
+    // Peter's rule: spread them. Good gets about three-quarters of Easy, Hard about two-thirds of Good.
+    if(e.ivl >= Math.round(maxIvl() * 0.8)){
+      g.ivl = Math.min(g.ivl, Math.round(e.ivl * (0.7 + 0.1 * f)));
+      h.ivl = Math.max(1, Math.min(h.ivl, Math.round(g.ivl * (0.6 + 0.1 * f))));
+    }
   } else {
     [0, 1, 2].forEach(i => { if(o[i].st === 2) o[i].ivl = withFuzz(Math.max(Math.round(o[i]._iv), 1), 1, f); });
     if(o[3].st === 2) o[3].ivl = withFuzz(Math.max(Math.round(o[3]._iv), 1), withFuzz(o[2]._iv, 1, f) + 1, f);

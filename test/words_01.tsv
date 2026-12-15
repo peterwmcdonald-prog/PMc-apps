@@ -1,131 +1,131 @@
 id	en	sense	cy	type	g	pl	n	s	exCy	exEn	notes	also	hook
-V0001	to be		bod	verb					Mae hi'n braf heddiw.	It's fine today.	Irregular: dw i, rwyt ti, mae e/hi, dyn ni, dych chi, maen nhw		bod (BE) → bydd (will be), buodd (was). Picture a monk sitting cross-legged, his BODY simply BEING.
-V0002	to have	possess	cael	verb					Mae car gyda fi. / Mae gen i gar.	I have a car.	'Have' = mae ... gyda fi (S) / gen i (N). cael = to get/have (receive); see notes	to get (obtain, receive); to be allowed (have permission, may)	KILE: a lost KITE drops into your garden — finders keepers, you GET it, it's yours to HAVE.
-V0003	to do	perform	gwneud	verb			gneud		Beth wyt ti'n ei wneud?	What are you doing?	Irregular: gwna i, gwnaeth e / naeth e	to make (create)	GWNAID: "G'won, DO it, MAKE it!"
-V0004	to make	create	gwneud	verb			gneud		Dw i'n gwneud paned.	I'm making a cuppa.	Same verb as to do		GWNAID: "G'won, DO it, MAKE it!"
-V0005	to say		dweud	verb			deud	gweud	Beth ddwedaist ti?	What did you say?	dweud = say (words). Say TO someone = dweud wrth. siarad = speak / talk (the activity)		DWEID: a judge putting each word on the scales: "DO WEIGH it before you SAY it."
-V0006	to tell		dweud wrth	phrase			deud wrth	gweud wrth	Dwedais i wrth Mam.	I told Mum.	wrth + person		dweud (say) + wrth (to, at) = say to someone = TELL.
-V0007	to go		mynd	verb					Dw i'n mynd i'r dre.	I'm going to town.	Irregular: es i, aeth e / aethon ni		MIND THE GAP! The doors slide shut and you're GOING.
-V0008	to come		dod	verb			dŵad		Dere 'ma! / Tyrd yma!	Come here!	Irregular: des i, daeth e. Command: dere (S) / tyrd (N)		DODE: the DODO COMES waddling back.
-V0009	to get	obtain, receive	cael	verb					Ges i anrheg.	I got a present.	Irregular: ces i / ges i, cafodd e / gaeth e		KILE: a lost KITE drops into your garden — finders keepers, you GET it.
-V0010	to get	arrive at	cyrraedd	verb					Cyrhaeddon ni am chwech.	We arrived at six.	Stem cyrhaedd-	to arrive	KUR-aith: you ARRIVE just as the CURRY is served.
-V0011	to know	a fact	gwybod	verb			gwbod		Dw i ddim yn gwybod.	I don't know.	gwybod = know a FACT: Dw i ddim yn gwybod. adnabod / nabod = know a PERSON or place. Present: gwn i, wyddost ti?		gwybod (KNOW a fact) → gwybodaeth (information): the quiz champ who KNOWS everything.
-V0012	to know	a person or place	adnabod	verb			nabod	nabod	Dw i'n nabod Siân.	I know Siân.	adnabod / nabod = know a PERSON or place: Dw i'n nabod Siân. gwybod = know a FACT. Colloquial nabod everywhere		'NABOD ≈ NEIGHBOUR: you KNOW your neighbour (a person, not a fact).
-V0013	to think		meddwl	verb					Dw i'n meddwl bod hi'n bwrw glaw.	I think it's raining.	meddwl = think (an opinion; meddwl am = think about). credu = believe, also used for 'I think so': dw i'n credu		METH-ool: a monk by a MEADOW WELL, chin on fist, deep in THOUGHT.
-V0014	to see	notice with the eyes	gweld	verb					Welais i ddim byd.	I didn't see anything.	gweld = see (it happens to you). edrych (ar) = look (on purpose). gwylio = watch (TV, a match). Stem gwel-		GWELD: you SEE it WELD sparks flying.
-V0015	to look	with the eyes	edrych	verb			sbio		Edrych ar hwn!	Look at this!	edrych ar = look at; edrych am = look for	to look (appear, seem)	ED-rich: LOOK at Ed — he's RICH!
-V0016	to look	appear, seem	edrych	verb					Ti'n edrych yn flinedig.	You look tired.	edrych yn + soft mutation		ED-rich: Ed LOOKS RICH in that suit.
-V0017	to watch		gwylio	verb					Dyn ni'n gwylio'r teledu.	We're watching the telly.	gwylio = watch (TV, a match, over time). gweld = see; edrych = look		GWIL-yo: the whole family on the sofa, WATCHING Uncle WILL on a quiz show.
-V0018	to want		eisiau	noun	m		isio	moyn	Dw i eisiau paned.	I want a cuppa.	No 'yn' before eisiau: dw i eisiau. moyn does take it: dw i'n moyn		EE-shy: a toddler at the sweet counter, pointing: "I SEE YOU... I WANT!"
-V0019	to need		angen	noun	m				Mae angen bara arnon ni.	We need bread.	angen = need; eisiau = want. Both nouns: Mae angen bara arnon ni = We need bread. Colloquial: dw i angen (no 'yn')		ANG-en: a toddler's ANGER when he NEEDS his dummy. angenrheidiol = necessary.
-V0020	to give	hand to someone	rhoi	verb					Rho fe i fi.	Give it to me.	rhoi rhywbeth i rywun = give something to someone: Rho fe i fi. Commands: rho (ti) / rhowch (chi). Past: rhoiais i (speech) / rhoddais i (written). Same verb = to put	to put (place somewhere)	RHOY: GIVE it to ROY. (Same verb = put.)
-V0021	to put	place somewhere	rhoi	verb					Rhowch y bag ar y bwrdd.	Put the bag on the table.	rhoi + ar / yn = put on / in: Rho fe ar y bwrdd. rhoi'r tegell ymlaen = put the kettle on. Same verb = to give. gosod = set, install (more formal)		RHOY: PUT it down, ROY! (Same verb = give.)
-V0022	to take	take hold of	cymryd	verb					Cymera un.	Take one.	cymryd = take hold of; take (medicine, time, a seat). Take SOMEWHERE = mynd â; bring = dod â. Stem cymer-		KUM-rid: a weary waiter holding out a tray: "COME, RID me of this — TAKE it!"
-V0023	to take	carry to a place	mynd â	phrase					Aeth hi â'r plant i'r ysgol.	She took the children to school.	mynd â = 'go with' = take someone/something somewhere. â + aspirate mutation; ag before vowels. cymryd = take hold of		mynd (go) + â (with) = GO WITH it = TAKE somewhere.
-V0024	to bring		dod â	phrase					Dewch â'ch llyfrau.	Bring your books.	dod â = 'come with' = bring. mynd â = take somewhere		dod (come) + â (with) = COME WITH it = BRING.
-V0025	to use		defnyddio	verb					Dw i'n defnyddio'r cyfrifiadur bob dydd.	I use the computer every day.			defnydd (material, stuff) → defnyddio = USE it; defnyddiol = useful.
-V0026	to find		dod o hyd i / ffeindio	phrase				ffindo	Des i o hyd i'r allweddi.	I found the keys.	Both used all over Wales; ffeindio is the everyday one. darganfod = to discover		dod o hyd i = "come upon it"; ffeindio is just FIND with a Welsh ending.
-V0027	to lose		colli	verb					Dw i wedi colli fy ffôn.	I've lost my phone.	Also = to miss (a bus)	to miss (a bus; a person)	Your COLLIE ran off — you've LOST it.
-V0028	to work		gweithio	verb					Mae hi'n gweithio yng Nghaerdydd.	She works in Cardiff.			gwaith (work) → gweithio (to WORK), gweithiwr (worker). Foreman: "WAIT? No — WORK!"
-V0029	to live	reside	byw	verb					Dw i'n byw ym Mhenarth.	I live in Penarth.	No stem changes; not used in short-form past	alive (not dead)	BYOO: a BEAUTIFUL cottage to LIVE in. bywyd = life.
-V0030	to stay	remain	aros	verb					Arhoson ni mewn gwesty.	We stayed in a hotel.	Stem arhos-	to wait	AR-os: STAY a while and smell the ROSES.
-V0031	to wait		aros	verb					Arhoswch funud!	Wait a minute!	aros am = wait for		AR-os: a bride WAITING at the altar, clutching her ROSES.
-V0032	to start		dechrau	verb					Mae'r ffilm yn dechrau am wyth.	The film starts at eight.	Stem dechreu-	beginning	DECH-rye: cut the DECK to START the game.
-V0033	to finish		gorffen	verb					Dw i wedi gorffen.	I've finished.	Stem gorffenn-		gorffen (FINISH) → Gorffennaf (July: summer's finishing), gorffennol (the past).
-V0034	to stop		stopio	verb					Stopiwch fan hyn, os gwelwch yn dda.	Stop here, please.	Formal: aros, peidio (stop doing)		
-V0035	to open	a door, a window	agor	verb					Agorwch y ffenest.	Open the window.	agor is the verb. The shop IS open = mae'r siop ar agor		AG-or: AGOG, she OPENS the present. ar agor = open.
-V0036	to close	a door, a window	cau	verb					Caewch y drws.	Close the door.	cau is the verb. The bank IS closed = mae'r banc ar gau		KYE: slam the barn door on the KYE (cattle) — CLOSE it. ar gau = closed.
-V0037	to ask	a question	gofyn	verb					Gofynnais i gwestiwn.	I asked a question.	gofyn i rywun = ask someone; gofyn am = ask for: Gofynnodd e am help = He asked for help		GOV-in: cap in hand, you ASK the GUV'NOR for a pay rise.
-V0039	to answer		ateb	verb					Atebwch y cwestiwn.	Answer the question.	Also noun ateb (m), pl atebion	answer	AT-eb: the tide table gives the ANSWER: low water AT EBB.
-V0040	to help		helpu	verb					Alla i helpu?	Can I help?	help = help (noun). Formal: cynorthwyo		
-V0041	to try		trio / ceisio	verb					Dw i'n trio dysgu Cymraeg.	I'm trying to learn Welsh.	Both used all over Wales; trio in speech, ceisio in writing		trio ≈ TRY-o: just TRY with a Welsh ending.
-V0042	to learn		dysgu	verb					Dw i'n dysgu Cymraeg.	I'm learning Welsh.		to teach	dysgu → dysgwr (learner), disgybl (pupil): the DISCIPLE who LEARNS, then TEACHES.
-V0043	to teach		dysgu	verb					Mae hi'n dysgu plant.	She teaches children.	Same verb as to learn		dysgu → dysgwr (learner), disgybl (pupil): the DISCIPLE who learns, then TEACHES.
-V0044	to understand		deall	verb			dallt		Dw i ddim yn deall.	I don't understand.			DEH-all: a handshake on the DEAL — "I UNDERSTAND."
-V0045	to remember		cofio	verb					Wyt ti'n cofio fi?	Do you remember me?	Also: cofion = regards (letter sign-off)		cof (memory): the childhood COVE you'll always REMEMBER. an- + cofio = forget.
-V0046	to forget		anghofio	verb					Paid ag anghofio!	Don't forget!			an- (not) + cofio (remember) = FORGET.
-V0047	to speak		siarad	verb					Dych chi'n siarad Cymraeg?	Do you speak Welsh?	siarad = speak / talk. siarad â (S) / efo (N) = talk with. dweud = say (particular words)	to talk	SHAR-ad: SPEAK in a game of CHARADES — oh wait, you can't.
-V0048	to talk		siarad	verb					Roedden ni'n siarad am y gêm.	We were talking about the game.	Same as to speak		SHAR-ad: TALK your way through CHARADES.
-V0049	to read		darllen	verb					Dw i'n darllen llyfr.	I'm reading a book.			DAR-hlen: a child in bed: "DARLING, READ me a story."
-V0050	to write		ysgrifennu	verb			sgwennu	sgrifennu	Ysgrifennwch eich enw.	Write your name.	Short forms dominate speech		Like SCRIBBLE and SCRIBE: a monk scratching away with his quill = WRITE.
-V0051	to listen		gwrando	verb					Gwrandewch!	Listen!	gwrando ar = listen to (on purpose). clywed = hear		GWRAN-do: LISTEN to the GRANNY tell a story.
-V0052	to hear		clywed	verb					Glywaist ti hynny?	Did you hear that?	clywed = hear (it happens to you). gwrando ar = listen to (on purpose). Stem clyw-		KLUH-wed: a detective, ear pressed to the door, HEARS the CLUE.
-V0053	to eat		bwyta	verb					Beth dyn ni'n bwyta heno?	What are we eating tonight?	Stem bwyt-		bwyd (food) → bwyta (EAT) → bwyty (restaurant: the food house).
-V0054	to drink		yfed	verb					Dw i ddim yn yfed coffi.	I don't drink coffee.	Stem yf-		UV-ed: a camel at the oasis, DRINKING EVERY drop.
-V0055	to sleep		cysgu	verb					Gysgaist ti'n dda?	Did you sleep well?			KUSS-gee: curled up COSY under the duvet, SLEEPING. cwsg = sleep.
-V0056	to wake up		deffro	verb				dihuno	Dw i'n deffro am saith.	I wake up at seven.	Not the same as codi = to get up (out of bed)		DEFF-ro: alarm blaring — WAKE UP, you're not DEAF!
-V0057	to get up		codi	verb					Dw i'n codi'n gynnar.	I get up early.	codi = to get up (out of bed); deffro = to wake up. Also = to lift, raise, build	to pick up (lift, collect)	CODY GETS UP and LIFTS the weights.
-V0058	to go to bed		mynd i'r gwely	phrase					Aeth y plant i'r gwely am wyth.	The children went to bed at eight.			mynd (go) + i'r (to the) + gwely (bed) = GO TO BED.
-V0059	to wash		golchi	verb					Golchwch eich dwylo.	Wash your hands.	ymolchi = wash oneself		GOL-chee: muddy GOLF clubs in the bath — WASH them. ymolchi = wash yourself.
-V0060	to cook		coginio	verb					Mae e'n coginio swper.	He's cooking supper.			cegin (kitchen) → coginio (COOK), cogydd (a cook).
-V0061	to clean		glanhau	verb					Dw i'n glanhau'r tŷ ar ddydd Sadwrn.	I clean the house on Saturday.	Stem glanha-		glân (clean) + -hau (make) = make clean = to CLEAN.
-V0062	to buy		prynu	verb					Prynais i fara.	I bought bread.			PRUN-ee: BUY a bag of PRUNES at the market.
-V0063	to sell		gwerthu	verb					Maen nhw'n gwerthu'r tŷ.	They're selling the house.			GWER-thee: a car-boot seller SELLING a rusty bike for what it's WORTH.
-V0064	to pay		talu	verb					Ga i dalu gyda cherdyn?	Can I pay by card?	talu am = pay for		TAL-ee: the barman chalks up your TALLY — time to PAY.
-V0065	to cost		costio	verb					Faint mae e'n costio?	How much does it cost?			
-V0066	to spend	money	gwario	verb					Gwariais i ormod.	I spent too much.			GWAR-yo: a stall of shiny WARES — you SPEND the lot.
-V0067	to spend	time	treulio	verb					Treulion ni wythnos yn Sbaen.	We spent a week in Spain.			TRAY-lyo: SPEND a week walking a long TRAIL.
-V0068	to save	money	cynilo	verb					Dyn ni'n cynilo at y gwyliau.	We're saving for the holidays.			kuh-NIL-o: a piggy bank starting at NIL — SAVE up.
-V0069	to save	rescue	achub	verb					Achubodd e'r ci.	He saved the dog.			A-CHOO! The lifeguard SAVES you from the sneeze-storm.
-V0070	to walk		cerdded	verb					Dw i'n cerdded i'r gwaith.	I walk to work.		walking (hill walking)	KER-thed: a dog dragging you along the KERB on a WALK.
-V0071	to run		rhedeg	verb					Rhedais i ras ddoe.	I ran a race yesterday.	Stem rhed-. rhediad = a run (noun)		HRED-eg: a RED-faced man RUNNING for the last bus. rhediad = a run.
-V0072	to sit		eistedd	verb					Eisteddwch, plîs.	Sit down, please.			An EISTEDDfod is literally a "sitting" — SIT.
-V0073	to stand		sefyll	verb					Roedd e'n sefyll wrth y drws.	He was standing by the door.	Stem saf-		sefyll (STAND) → safle bws (bus stop: where you stand), sefyllfa (situation).
-V0074	to lie	lie down	gorwedd	verb					Mae'r ci'n gorwedd ar y soffa.	The dog is lying on the sofa.			GOR-weth: LYING in the heather on a GORSE heath.
-V0075	to fall		cwympo	verb			disgyn		Cwympodd hi oddi ar y beic.	She fell off the bike.			KOOM-po: the THUMP of someone FALLING over.
-V0076	to drive		gyrru	verb					Dw i'n gyrru i Gaerdydd.	I drive to Cardiff.			GUR-ee: first it meant DRIVING sheep — the dog GRRs at the flock. gyrrwr = driver.
-V0077	to travel		teithio	verb					Dw i'n hoffi teithio.	I like travelling.			TAITH-yo: TRAVEL far — taith = a journey.
-V0078	to arrive		cyrraedd	verb					Pryd wyt ti'n cyrraedd?	When are you arriving?	Same verb as get (arrive at)		KUR-aith: you ARRIVE just as the CURRY is served.
-V0079	to leave	depart	gadael	verb					Gadawon ni am naw.	We left at nine.	Stem gadaw-. Also = to let, allow	to leave (leave behind)	GAD-ile: "GAD! I've LEFT it behind!"
-V0080	to leave	leave behind	gadael	verb					Gadewais i fy mag yn y car.	I left my bag in the car.	Same verb		GAD-ile: "GAD! I've LEFT it behind!"
-V0081	to return	go/come back	dod yn ôl	verb				dod nôl	Des i nôl ddoe.	I came back yesterday.	dychwelyd = formal / written. mynd yn ôl = go back		dod (come) + yn ôl (back) = COME BACK = RETURN.
-V0082	to return	give back	rhoi yn ôl	phrase					Rhoddodd / Rhoiodd e'r llyfr yn ôl.	He gave the book back.	Past: rhoddodd (standard) / rhoiodd (colloquial)		rhoi (give) + yn ôl (back) = GIVE BACK.
-V0083	to send		anfon	verb				danfon / hala	Anfonais i neges.	I sent a message.			AN-von: a parcel passed ON and ON, van to van, across Wales — SEND it.
-V0084	to receive		derbyn	verb					Dderbynioch chi'r llythyr?	Did you receive the letter?	Also = to accept		DER-bin: a parcel stamped DERBY — you RECEIVE it. derbynneb = receipt.
-V0085	to carry		cario	verb					Alla i gario hwnna i ti?	Can I carry that for you?			
-V0086	to hold		dal	verb					Dal fy llaw.	Hold my hand.	Also = to catch; and 'still' (dal i)	to catch	HOLD the DOLL — then CATCH it when it drops.
-V0087	to catch		dal	verb					Daliais i'r bws.	I caught the bus.	Same verb as hold		HOLD the DOLL — then CATCH it when it drops.
-V0088	to throw		taflu	verb					Taflwch y bêl!	Throw the ball!			TAV-lee: THROW a stick off the bridge into the river TAFF.
-V0089	to pull		tynnu	verb					Tynnwch y drws.	Pull the door.	Also tynnu llun = take a photo	to take off (clothes)	TUN-ee: PULL the rope through the TUNNEL.
-V0090	to push		gwthio	verb					Gwthiwch y drws.	Push the door.			GOOTH-yo: shoulder to a stuck car, PUSHING with all your GUTS.
-V0091	to cut		torri	verb					Torrais i'r bara.	I cut the bread.	Also = to break	to break	TORR-ee: a TORN page, a CUT finger, a BROKEN plate. wedi torri = broken.
-V0092	to break		torri	verb					Mae'r car wedi torri.	The car has broken down.	Same verb as cut		TORR-ee: a TORN page, a CUT finger, a BROKEN plate. wedi torri = broken.
-V0093	to fix		trwsio	verb				cyweirio	Allwch chi drwsio'r beic?	Can you fix the bike?	atgyweirio = formal		TROOSH-yo: FIX the rip in your TROUSERS.
-V0094	to build		adeiladu	verb					Maen nhw'n adeiladu ysgol newydd.	They're building a new school.	codi also used		adeilad (a building) + -u = to BUILD.
-V0095	to grow	become bigger	tyfu	verb					Mae'r plant yn tyfu'n gyflym.	The children are growing fast.		to grow (cultivate)	TUV-ee: a baby's TUFTY hair GROWING a bit more each week.
-V0096	to grow	cultivate	tyfu	verb					Dw i'n tyfu tomatos.	I grow tomatoes.	Same verb		TUV-ee: TUFTS of grass GROWING up through the patio.
-V0097	to change		newid	verb					Mae'r tywydd wedi newid.	The weather has changed.	Also noun newid (m) = change	change (coins back); change (noun)	NEW-id: CHANGE to something NEW.
-V0098	to move	move house	symud	verb					Symudon ni i Benarth.	We moved to Penarth.			SUM-id: four removal men trying to MOVE a SUMO wrestler.
-V0099	to turn		troi	verb					Trowch i'r chwith.	Turn left.	Stem tro-		TROY: TURN the TROJAN horse round.
-V0100	to happen		digwydd	verb					Beth ddigwyddodd?	What happened?			DIG-wuth: HAPPEN to DIG WITH a spade and find gold.
-V0101	to become		dod yn	phrase					Daeth hi'n athrawes.	She became a teacher.	dod yn + soft mutation		dod (come) + yn = come to be = BECOME.
-V0102	to seem		ymddangos	verb					Mae'n ymddangos yn iawn.	It seems fine.	Speech often: mae'n edrych yn...		um-THANG-os: SEEM to be a THING on show (dangos = show).
-V0103	to feel		teimlo	verb					Dw i'n teimlo'n well.	I feel better.	teimlad = a feeling (noun)		TAIM-lo: FEEL the TIME drag in the dentist's chair. teimlad = a feeling.
-V0104	to like		hoffi	verb			licio	lico	Dw i'n hoffi coffi.	I like coffee.			hoff (favourite) → hoffi (LIKE): fy hoff goffi = my favourite coffee.
-V0105	to love		caru	verb					Dw i'n dy garu di.	I love you.	cariad = love (noun), also darling / boy- or girlfriend. dwlu ar (S) / gwirioni ar (N) = love a thing		caru (LOVE) → cariad (love, darling): the LOVE of your life.
-V0106	to hate		casáu	verb					Dw i'n casáu'r glaw.	I hate the rain.	Speech: dw i ddim yn hoffi...		ka-SAI: a WW1 cartoon crowd booing and HATING the KAISER.
-V0107	to prefer		bod yn well gan	phrase					Mae'n well gen i de.	I prefer tea.	Lit. 'it is better with me'. S: mae'n well 'da fi		bod yn well gan = "it's BETTER with (me)" = PREFER.
-V0108	to enjoy		mwynhau	verb					Mwynheais i'r noson.	I enjoyed the evening.	Stem mwynha-		MWIN-high: sipping WINE HIGH on a balcony, ENJOYING the view.
-V0109	to hope		gobeithio	verb					Gobeithio bydd hi'n braf.	Hopefully it'll be fine.	Gobeithio on its own = I hope so / hopefully. gobaith = hope (noun)		gobaith (hope) → gobeithio: an angler HOPING the GOBY BITES. Gobeithio! = hopefully.
-V0110	to believe		credu	verb					Dw i ddim yn credu.	I don't believe so.	credu = believe; also 'I think (so)': Dw i'n credu bod e'n iawn. meddwl = think		credu ≈ CREED, CREDIT: what you BELIEVE.
-V0111	to decide		penderfynu	verb					Dyn ni wedi penderfynu.	We've decided.	Stem penderfyn-		pen (head) + terfyn (end): bring it to an END in your head = DECIDE.
-V0112	to choose		dewis	verb					Dewiswch un.	Choose one.	Also noun dewis (m) = choice	choice	DE-WISH: a genie says "make a WISH" — CHOOSE wisely.
-V0113	to agree		cytuno	verb					Dw i'n cytuno.	I agree.	cytuno â = agree with		cyd (together) + un (one): two people at ONE = AGREE.
-V0114	to explain		esbonio	verb			egluro		Allwch chi esbonio eto?	Can you explain again?			ess-BON-yo: a teacher tapping a skeleton's BONE as she EXPLAINS.
-V0115	to show		dangos	verb					Dangoswch i fi.	Show me.			DANG-gos: DANGLE it in front of them to SHOW it off.
-V0116	to call	phone	ffonio	verb					Ffonia fi heno.	Phone me tonight.			ffonio = PHONE + -io. CALL (on the phone).
-V0117	to call	name	galw	verb					Beth dych chi'n galw hwn?	What do you call this?	Also galw heibio = call by		galw ≈ CALL: CALL out a name.
-V0118	to meet		cwrdd â	phrase			cyfarfod (â)		Gwrddon ni â ffrindiau.	We met friends.	cyfarfod is also the formal word everywhere		KOORTH: two old rivals MEET on the tennis COURT.
-V0119	to visit		ymweld â	phrase					Ymwelon ni â'r amgueddfa.	We visited the museum.	Speech: mynd i weld		ymweld = ym- + gweld (see): go to SEE = VISIT.
-V0120	to invite		gwahodd	verb					Gwahoddon nhw ni i'r parti.	They invited us to the party.			GWA-hod: a bricklayer delivers your INVITATION on his HOD.
-V0121	to play	a game or sport	chwarae	verb					Mae e'n chwarae rygbi.	He plays rugby.			chwarae (PLAY) → chwaraeon (sport): kids PLAYING tag in the park.
-V0122	to play	an instrument	canu	verb					Dw i'n canu'r piano.	I play the piano.	canu = sing, but also play an instrument	to sing; to ring (bell)	cân (a song) → canu: SING it, or PLAY it on the piano.
-V0123	to sing		canu	verb					Mae hi'n canu mewn côr.	She sings in a choir.			cân (a song) → canu: SING it. Also = play an instrument, ring a bell.
-V0124	to dance		dawnsio	verb					Dyn ni'n dawnsio.	We're dancing.	dawns = a dance (noun)		DOWNS-yo: hippies DANCING barefoot on the South DOWNS.
-V0125	to swim		nofio	verb					Dw i'n nofio bob bore.	I swim every morning.			NOV-yo: a NOVICE in armbands learning to SWIM.
-V0126	to win		ennill	verb					Enillodd Cymru!	Wales won!	Also = to earn	to earn	EN-ihl: the runner who WINS the race even though he's ILL.
-V0127	to earn		ennill	verb					Faint wyt ti'n ennill?	How much do you earn?	Same verb as win		EN-ihl: working while ILL to EARN the rent.
-V0128	to count		cyfrif	verb					Cyfrwch i ddeg.	Count to ten.			cyfrif (COUNT) → cyfrifiadur (computer): a giant COUNTING machine.
-V0129	to wear		gwisgo	verb					Mae hi'n gwisgo cot goch.	She's wearing a red coat.	Also = to get dressed	to get dressed; to put on (clothes)	gwisg = costume, outfit. WEAR your gwisg.
-V0130	to get dressed		gwisgo	verb					Gwisga, mae'n hwyr!	Get dressed, it's late!	Same verb as wear		gwisg = costume, outfit. GET DRESSED in your gwisg.
-V0131	to rain		bwrw glaw	phrase					Mae hi'n bwrw glaw.	It's raining.	bwrw eira = to snow		bwrw (throw, strike) + glaw (rain) = RAIN pelting down.
+V0001	to be		bod	verb					Mae hi'n braf heddiw.	It's fine today.	Irregular, no regular stem. Present: dw i, rwyt ti, mae e/hi, dyn ni, dych chi, maen nhw. Past: bues i, buodd e. Imperfect: o'n i / ro'n i. Future: bydda i, bydd e		bod (BE) → bydd (will be), buodd (was). Picture a monk sitting cross-legged, his BODY simply BEING.
+V0002	to have	possess	cael	verb					Mae car gyda fi. / Mae gen i gar.	I have a car.	Irregular: past ces i, cest ti, cafodd e (speech: gaeth e); future ca i. 'Have' = mae ... gyda fi (S) / gen i (N). cael = to get/have (receive); see notes	to get (obtain, receive); to be allowed (have permission, may)	KILE: a lost KITE drops into your garden — finders keepers, you GET it, it's yours to HAVE.
+V0003	to do	perform	gwneud	verb			gneud		Beth wyt ti'n ei wneud?	What are you doing?	Irregular: past gwnes i / nes i, gwnaeth e / naeth e; future gwna i / na i. Used as a helper for any verb: Wnes i weld = I saw	to make (create)	GWNAID: "G'won, DO it, MAKE it!"
+V0004	to make	create	gwneud	verb			gneud		Dw i'n gwneud paned.	I'm making a cuppa.	Irregular: past gwnes i / nes i, gwnaeth e / naeth e; future gwna i / na i. Same verb as to do		GWNAID: "G'won, DO it, MAKE it!"
+V0005	to say		dweud	verb			deud	gweud	Beth ddwedaist ti?	What did you say?	Stem dywed- (speech dwed-): dwedais i, dwedodd e. dweud = say (words). Say TO someone = dweud wrth. siarad = speak / talk (the activity)		DWEID: a judge putting each word on the scales: "DO WEIGH it before you SAY it."
+V0006	to tell		dweud wrth	phrase			deud wrth	gweud wrth	Dwedais i wrth Mam.	I told Mum.	Stem dywed- (speech dwed-): dwedais i wrth, dwedodd e wrth. wrth + person		dweud (say) + wrth (to, at) = say to someone = TELL.
+V0007	to go		mynd	verb					Dw i'n mynd i'r dre.	I'm going to town.	Irregular: past es i, est ti, aeth e, aethon ni; future a i; command cer (S) / dos (N)		MIND THE GAP! The doors slide shut and you're GOING.
+V0008	to come		dod	verb			dŵad		Dere 'ma! / Tyrd yma!	Come here!	Irregular: past des i, dest ti, daeth e, daethon ni; future do i; command dere (S) / tyrd (N)		DODE: the DODO COMES waddling back.
+V0009	to get	obtain, receive	cael	verb					Ges i anrheg.	I got a present.	Irregular: past ces i / ges i, cest ti, cafodd e / gaeth e; future ca i / ga i		KILE: a lost KITE drops into your garden — finders keepers, you GET it.
+V0010	to get	arrive at	cyrraedd	verb					Cyrhaeddon ni am chwech.	We arrived at six.	Stem cyrhaedd-: cyrhaeddais i, cyrhaeddodd e	to arrive	KUR-aith: you ARRIVE just as the CURRY is served.
+V0011	to know	a fact	gwybod	verb			gwbod		Dw i ddim yn gwybod.	I don't know.	Irregular: gwn i = I know, wn i ddim = I don't know, wyddost ti? = do you know? Otherwise use bod: dw i'n gwybod, o'n i'n gwybod. gwybod = know a FACT: Dw i ddim yn gwybod. adnabod / nabod = know a PERSON or place. Present: gwn i, wyddost ti?		gwybod (KNOW a fact) → gwybodaeth (information): the quiz champ who KNOWS everything.
+V0012	to know	a person or place	adnabod	verb			nabod	nabod	Dw i'n nabod Siân.	I know Siân.	Stem adnabydd- (rare): short forms seldom used; use bod: dw i'n nabod, o'n i'n nabod. adnabod / nabod = know a PERSON or place: Dw i'n nabod Siân. gwybod = know a FACT. Colloquial nabod everywhere		'NABOD ≈ NEIGHBOUR: you KNOW your neighbour (a person, not a fact).
+V0013	to think		meddwl	verb					Dw i'n meddwl bod hi'n bwrw glaw.	I think it's raining.	Stem meddyli-: meddyliais i, meddyliodd e. meddwl = think (an opinion; meddwl am = think about). credu = believe, also used for 'I think so': dw i'n credu		METH-ool: a monk by a MEADOW WELL, chin on fist, deep in THOUGHT.
+V0014	to see	notice with the eyes	gweld	verb					Welais i ddim byd.	I didn't see anything.	Stem gwel-: gwelais i, gwelodd e. gweld = see (it happens to you). edrych (ar) = look (on purpose). gwylio = watch (TV, a match).		GWELD: you SEE it WELD sparks flying.
+V0015	to look	with the eyes	edrych	verb			sbio		Edrych ar hwn!	Look at this!	Stem edrych-: edrychais i, edrychodd e. edrych ar = look at; edrych am = look for	to look (appear, seem)	ED-rich: LOOK at Ed — he's RICH!
+V0016	to look	appear, seem	edrych	verb					Ti'n edrych yn flinedig.	You look tired.	Stem edrych-: edrychais i, edrychodd e. edrych yn + soft mutation		ED-rich: Ed LOOKS RICH in that suit.
+V0017	to watch		gwylio	verb					Dyn ni'n gwylio'r teledu.	We're watching the telly.	Stem gwyli-: gwyliais i, gwyliodd e. gwylio = watch (TV, a match, over time). gweld = see; edrych = look		GWIL-yo: the whole family on the sofa, WATCHING Uncle WILL on a quiz show.
+V0018	to want		eisiau	noun	m		isio	moyn	Dw i eisiau paned.	I want a cuppa.	No stem: always with bod: dw i eisiau, o'n i eisiau. No 'yn' before eisiau: dw i eisiau. moyn does take it: dw i'n moyn		EE-shy: a toddler at the sweet counter, pointing: "I SEE YOU... I WANT!"
+V0019	to need		angen	noun	m				Mae angen bara arnon ni.	We need bread.	No stem: a noun, used with bod: dw i angen, mae angen ... arna i. angen = need; eisiau = want. Both nouns: Mae angen bara arnon ni = We need bread. Colloquial: dw i angen (no 'yn')		ANG-en: a toddler's ANGER when he NEEDS his dummy. angenrheidiol = necessary.
+V0020	to give	hand to someone	rhoi	verb					Rho fe i fi.	Give it to me.	Stem rhodd- (written) / rhoi- (speech): rhoddais i / rhoiais i, rhoddodd e / rhoiodd e. rhoi rhywbeth i rywun = give something to someone: Rho fe i fi. Commands: rho (ti) / rhowch (chi). Past: rhoiais i (speech) / rhoddais i (written). Same verb = to put	to put (place somewhere)	RHOY: GIVE it to ROY. (Same verb = put.)
+V0021	to put	place somewhere	rhoi	verb					Rhowch y bag ar y bwrdd.	Put the bag on the table.	Stem rhodd- (written) / rhoi- (speech): rhoddais i / rhoiais i, rhoddodd e / rhoiodd e. rhoi + ar / yn = put on / in: Rho fe ar y bwrdd. rhoi'r tegell ymlaen = put the kettle on. Same verb = to give. gosod = set, install (more formal)		RHOY: PUT it down, ROY! (Same verb = give.)
+V0022	to take	take hold of	cymryd	verb					Cymera un.	Take one.	Stem cymer-: cymerais i, cymerodd e; command cymer / cymerwch. cymryd = take hold of; take (medicine, time, a seat). Take SOMEWHERE = mynd â; bring = dod â.		KUM-rid: a weary waiter holding out a tray: "COME, RID me of this — TAKE it!"
+V0023	to take	carry to a place	mynd â	phrase					Aeth hi â'r plant i'r ysgol.	She took the children to school.	Irregular, like mynd: es i â, aeth e â. mynd â = 'go with' = take someone/something somewhere. â + aspirate mutation; ag before vowels. cymryd = take hold of		mynd (go) + â (with) = GO WITH it = TAKE somewhere.
+V0024	to bring		dod â	phrase					Dewch â'ch llyfrau.	Bring your books.	Irregular, like dod: des i â, daeth e â. dod â = 'come with' = bring. mynd â = take somewhere		dod (come) + â (with) = COME WITH it = BRING.
+V0025	to use		defnyddio	verb					Dw i'n defnyddio'r cyfrifiadur bob dydd.	I use the computer every day.	Stem defnyddi-: defnyddiais i, defnyddiodd e		defnydd (material, stuff) → defnyddio = USE it; defnyddiol = useful.
+V0026	to find		dod o hyd i / ffeindio	phrase				ffindo	Des i o hyd i'r allweddi.	I found the keys.	dod is irregular: des i o hyd i, daeth e o hyd i. ffeindio: stem ffeindi-: ffeindiais i, ffeindiodd e. Both used all over Wales; ffeindio is the everyday one. darganfod = to discover		dod o hyd i = "come upon it"; ffeindio is just FIND with a Welsh ending.
+V0027	to lose		colli	verb					Dw i wedi colli fy ffôn.	I've lost my phone.	Stem coll-: collais i, collodd e. Also = to miss (a bus)	to miss (a bus; a person)	Your COLLIE ran off — you've LOST it.
+V0028	to work		gweithio	verb					Mae hi'n gweithio yng Nghaerdydd.	She works in Cardiff.	Stem gweithi-: gweithiais i, gweithiodd e		gwaith (work) → gweithio (to WORK), gweithiwr (worker). Foreman: "WAIT? No — WORK!"
+V0029	to live	reside	byw	verb					Dw i'n byw ym Mhenarth.	I live in Penarth.	No stem: not used in short forms; always with bod: dw i'n byw, o'n i'n byw	alive (not dead)	BYOO: a BEAUTIFUL cottage to LIVE in. bywyd = life.
+V0030	to stay	remain	aros	verb					Arhoson ni mewn gwesty.	We stayed in a hotel.	Stem arhos-: arhosais i, arhosodd e; command arhoswch	to wait	AR-os: STAY a while and smell the ROSES.
+V0031	to wait		aros	verb					Arhoswch funud!	Wait a minute!	Stem arhos-: arhosais i, arhosodd e; command arhoswch. aros am = wait for		AR-os: a bride WAITING at the altar, clutching her ROSES.
+V0032	to start		dechrau	verb					Mae'r ffilm yn dechrau am wyth.	The film starts at eight.	Stem dechreu-: dechreuais i, dechreuodd e	beginning	DECH-rye: cut the DECK to START the game.
+V0033	to finish		gorffen	verb					Dw i wedi gorffen.	I've finished.	Stem gorffenn-: gorffennais i, gorffennodd e		gorffen (FINISH) → Gorffennaf (July: summer's finishing), gorffennol (the past).
+V0034	to stop		stopio	verb					Stopiwch fan hyn, os gwelwch yn dda.	Stop here, please.	Stem stopi-: stopiais i, stopiodd e. Formal: aros, peidio (stop doing)		
+V0035	to open	a door, a window	agor	verb					Agorwch y ffenest.	Open the window.	Stem agor-: agorais i, agorodd e. agor is the verb. The shop IS open = mae'r siop ar agor		AG-or: AGOG, she OPENS the present. ar agor = open.
+V0036	to close	a door, a window	cau	verb					Caewch y drws.	Close the door.	Stem cae-: caeais i, caeodd e; command caewch. cau is the verb. The bank IS closed = mae'r banc ar gau		KYE: slam the barn door on the KYE (cattle) — CLOSE it. ar gau = closed.
+V0037	to ask	a question	gofyn	verb					Gofynnais i gwestiwn.	I asked a question.	Stem gofynn-: gofynnais i, gofynnodd e. gofyn i rywun = ask someone; gofyn am = ask for: Gofynnodd e am help = He asked for help		GOV-in: cap in hand, you ASK the GUV'NOR for a pay rise.
+V0039	to answer		ateb	verb					Atebwch y cwestiwn.	Answer the question.	Stem ateb-: atebais i, atebodd e. Also noun ateb (m), pl atebion	answer	AT-eb: the tide table gives the ANSWER: low water AT EBB.
+V0040	to help		helpu	verb					Alla i helpu?	Can I help?	Stem help-: helpais i, helpodd e. help = help (noun). Formal: cynorthwyo		
+V0041	to try		trio / ceisio	verb					Dw i'n trio dysgu Cymraeg.	I'm trying to learn Welsh.	Stems tri- / ceisi-: triais i, triodd e; ceisiais i, ceisiodd e. Both used all over Wales; trio in speech, ceisio in writing		trio ≈ TRY-o: just TRY with a Welsh ending.
+V0042	to learn		dysgu	verb					Dw i'n dysgu Cymraeg.	I'm learning Welsh.	Stem dysg-: dysgais i, dysgodd e	to teach	dysgu → dysgwr (learner), disgybl (pupil): the DISCIPLE who LEARNS, then TEACHES.
+V0043	to teach		dysgu	verb					Mae hi'n dysgu plant.	She teaches children.	Stem dysg-: dysgais i, dysgodd e. Same verb as to learn		dysgu → dysgwr (learner), disgybl (pupil): the DISCIPLE who learns, then TEACHES.
+V0044	to understand		deall	verb			dallt		Dw i ddim yn deall.	I don't understand.	Stem deall-: deallais i, deallodd e		DEH-all: a handshake on the DEAL — "I UNDERSTAND."
+V0045	to remember		cofio	verb					Wyt ti'n cofio fi?	Do you remember me?	Stem cofi-: cofiais i, cofiodd e; command cofiwch. Also: cofion = regards (letter sign-off)		cof (memory): the childhood COVE you'll always REMEMBER. an- + cofio = forget.
+V0046	to forget		anghofio	verb					Paid ag anghofio!	Don't forget!	Stem anghofi-: anghofiais i, anghofiodd e		an- (not) + cofio (remember) = FORGET.
+V0047	to speak		siarad	verb					Dych chi'n siarad Cymraeg?	Do you speak Welsh?	Stem siarad-: siaradais i, siaradodd e. siarad = speak / talk. siarad â (S) / efo (N) = talk with. dweud = say (particular words)	to talk	SHAR-ad: SPEAK in a game of CHARADES — oh wait, you can't.
+V0048	to talk		siarad	verb					Roedden ni'n siarad am y gêm.	We were talking about the game.	Stem siarad-: siaradais i, siaradodd e. Same as to speak		SHAR-ad: TALK your way through CHARADES.
+V0049	to read		darllen	verb					Dw i'n darllen llyfr.	I'm reading a book.	Stem darllen-: darllenais i, darllenodd e		DAR-hlen: a child in bed: "DARLING, READ me a story."
+V0050	to write		ysgrifennu	verb			sgwennu	sgrifennu	Ysgrifennwch eich enw.	Write your name.	Stem ysgrifenn-: ysgrifennais i, ysgrifennodd e (N speech: sgwennais i). Short forms dominate speech		Like SCRIBBLE and SCRIBE: a monk scratching away with his quill = WRITE.
+V0051	to listen		gwrando	verb					Gwrandewch!	Listen!	Stem gwrandaw-: gwrandawais i, gwrandawodd e; command gwrandewch. gwrando ar = listen to (on purpose). clywed = hear		GWRAN-do: LISTEN to the GRANNY tell a story.
+V0052	to hear		clywed	verb					Glywaist ti hynny?	Did you hear that?	Stem clyw-: clywais i, clywodd e. clywed = hear (it happens to you). gwrando ar = listen to (on purpose).		KLUH-wed: a detective, ear pressed to the door, HEARS the CLUE.
+V0053	to eat		bwyta	verb					Beth dyn ni'n bwyta heno?	What are we eating tonight?	Stem bwyt-: bwytais i, bwytodd e; command bwytwch		bwyd (food) → bwyta (EAT) → bwyty (restaurant: the food house).
+V0054	to drink		yfed	verb					Dw i ddim yn yfed coffi.	I don't drink coffee.	Stem yf-: yfais i, yfodd e; command yfwch		UV-ed: a camel at the oasis, DRINKING EVERY drop.
+V0055	to sleep		cysgu	verb					Gysgaist ti'n dda?	Did you sleep well?	Stem cysg-: cysgais i, cysgodd e		KUSS-gee: curled up COSY under the duvet, SLEEPING. cwsg = sleep.
+V0056	to wake up		deffro	verb				dihuno	Dw i'n deffro am saith.	I wake up at seven.	Stem deffr-: deffrais i, deffrodd e. dihuno: stem dihun-: dihunais i. Not the same as codi = to get up (out of bed)		DEFF-ro: alarm blaring — WAKE UP, you're not DEAF!
+V0057	to get up		codi	verb					Dw i'n codi'n gynnar.	I get up early.	Stem cod-: codais i, cododd e. codi = to get up (out of bed); deffro = to wake up. Also = to lift, raise, build	to pick up (lift, collect)	CODY GETS UP and LIFTS the weights.
+V0058	to go to bed		mynd i'r gwely	phrase					Aeth y plant i'r gwely am wyth.	The children went to bed at eight.	Irregular, like mynd: es i i'r gwely, aeth e i'r gwely		mynd (go) + i'r (to the) + gwely (bed) = GO TO BED.
+V0059	to wash		golchi	verb					Golchwch eich dwylo.	Wash your hands.	Stem golch-: golchais i, golchodd e. ymolchi = wash oneself		GOL-chee: muddy GOLF clubs in the bath — WASH them. ymolchi = wash yourself.
+V0060	to cook		coginio	verb					Mae e'n coginio swper.	He's cooking supper.	Stem cogini-: coginiais i, coginiodd e		cegin (kitchen) → coginio (COOK), cogydd (a cook).
+V0061	to clean		glanhau	verb					Dw i'n glanhau'r tŷ ar ddydd Sadwrn.	I clean the house on Saturday.	Stem glanha-: glanhais i, glanhaodd e		glân (clean) + -hau (make) = make clean = to CLEAN.
+V0062	to buy		prynu	verb					Prynais i fara.	I bought bread.	Stem pryn-: prynais i, prynodd e		PRUN-ee: BUY a bag of PRUNES at the market.
+V0063	to sell		gwerthu	verb					Maen nhw'n gwerthu'r tŷ.	They're selling the house.	Stem gwerth-: gwerthais i, gwerthodd e		GWER-thee: a car-boot seller SELLING a rusty bike for what it's WORTH.
+V0064	to pay		talu	verb					Ga i dalu gyda cherdyn?	Can I pay by card?	Stem tal-: talais i, talodd e. talu am = pay for		TAL-ee: the barman chalks up your TALLY — time to PAY.
+V0065	to cost		costio	verb					Faint mae e'n costio?	How much does it cost?	Stem costi-: costiodd e		
+V0066	to spend	money	gwario	verb					Gwariais i ormod.	I spent too much.	Stem gwari-: gwariais i, gwariodd e		GWAR-yo: a stall of shiny WARES — you SPEND the lot.
+V0067	to spend	time	treulio	verb					Treulion ni wythnos yn Sbaen.	We spent a week in Spain.	Stem treuli-: treuliais i, treuliodd e		TRAY-lyo: SPEND a week walking a long TRAIL.
+V0068	to save	money	cynilo	verb					Dyn ni'n cynilo at y gwyliau.	We're saving for the holidays.	Stem cynil-: cynilais i, cynilodd e		kuh-NIL-o: a piggy bank starting at NIL — SAVE up.
+V0069	to save	rescue	achub	verb					Achubodd e'r ci.	He saved the dog.	Stem achub-: achubais i, achubodd e		A-CHOO! The lifeguard SAVES you from the sneeze-storm.
+V0070	to walk		cerdded	verb					Dw i'n cerdded i'r gwaith.	I walk to work.	Stem cerdd-: cerddais i, cerddodd e	walking (hill walking)	KER-thed: a dog dragging you along the KERB on a WALK.
+V0071	to run		rhedeg	verb					Rhedais i ras ddoe.	I ran a race yesterday.	Stem rhed-: rhedais i, rhedodd e. rhediad = a run (noun)		HRED-eg: a RED-faced man RUNNING for the last bus. rhediad = a run.
+V0072	to sit		eistedd	verb					Eisteddwch, plîs.	Sit down, please.	Stem eistedd-: eisteddais i, eisteddodd e; command eisteddwch		An EISTEDDfod is literally a "sitting" — SIT.
+V0073	to stand		sefyll	verb					Roedd e'n sefyll wrth y drws.	He was standing by the door.	Stem saf-: safais i, safodd e; command safwch		sefyll (STAND) → safle bws (bus stop: where you stand), sefyllfa (situation).
+V0074	to lie	lie down	gorwedd	verb					Mae'r ci'n gorwedd ar y soffa.	The dog is lying on the sofa.	Stem gorwedd-: gorweddais i, gorweddodd e		GOR-weth: LYING in the heather on a GORSE heath.
+V0075	to fall		cwympo	verb			disgyn		Cwympodd hi oddi ar y beic.	She fell off the bike.	Stem cwymp-: cwympais i, cwympodd e. disgyn: stem disgynn-: disgynnodd e		KOOM-po: the THUMP of someone FALLING over.
+V0076	to drive		gyrru	verb					Dw i'n gyrru i Gaerdydd.	I drive to Cardiff.	Stem gyrr-: gyrrais i, gyrrodd e		GUR-ee: first it meant DRIVING sheep — the dog GRRs at the flock. gyrrwr = driver.
+V0077	to travel		teithio	verb					Dw i'n hoffi teithio.	I like travelling.	Stem teithi-: teithiais i, teithiodd e		TAITH-yo: TRAVEL far — taith = a journey.
+V0078	to arrive		cyrraedd	verb					Pryd wyt ti'n cyrraedd?	When are you arriving?	Stem cyrhaedd-: cyrhaeddais i, cyrhaeddodd e. Same verb as get (arrive at)		KUR-aith: you ARRIVE just as the CURRY is served.
+V0079	to leave	depart	gadael	verb					Gadawon ni am naw.	We left at nine.	Stem gadaw-: gadawais i, gadawodd e; command gadewch. Also = to let, allow	to leave (leave behind)	GAD-ile: "GAD! I've LEFT it behind!"
+V0080	to leave	leave behind	gadael	verb					Gadewais i fy mag yn y car.	I left my bag in the car.	Stem gadaw-: gadawais i, gadawodd e; command gadewch. Same verb		GAD-ile: "GAD! I've LEFT it behind!"
+V0081	to return	go/come back	dod yn ôl	verb				dod nôl	Des i nôl ddoe.	I came back yesterday.	Irregular, like dod: des i yn ôl, daeth e yn ôl. dychwelyd = formal / written. mynd yn ôl = go back		dod (come) + yn ôl (back) = COME BACK = RETURN.
+V0082	to return	give back	rhoi yn ôl	phrase					Rhoddodd / Rhoiodd e'r llyfr yn ôl.	He gave the book back.	Stem rhodd- (written) / rhoi- (speech): rhoddais i yn ôl / rhoiais i yn ôl. Past: rhoddodd (standard) / rhoiodd (colloquial)		rhoi (give) + yn ôl (back) = GIVE BACK.
+V0083	to send		anfon	verb				danfon / hala	Anfonais i neges.	I sent a message.	Stem anfon-: anfonais i, anfonodd e. hala: stem hal-: halais i		AN-von: a parcel passed ON and ON, van to van, across Wales — SEND it.
+V0084	to receive		derbyn	verb					Dderbynioch chi'r llythyr?	Did you receive the letter?	Stem derbyni-: derbyniais i, derbyniodd e. Also = to accept		DER-bin: a parcel stamped DERBY — you RECEIVE it. derbynneb = receipt.
+V0085	to carry		cario	verb					Alla i gario hwnna i ti?	Can I carry that for you?	Stem cari-: cariais i, cariodd e		
+V0086	to hold		dal	verb					Dal fy llaw.	Hold my hand.	Stem dali-: daliais i, daliodd e. Also = to catch; and 'still' (dal i)	to catch	HOLD the DOLL — then CATCH it when it drops.
+V0087	to catch		dal	verb					Daliais i'r bws.	I caught the bus.	Stem dali-: daliais i, daliodd e. Same verb as hold		HOLD the DOLL — then CATCH it when it drops.
+V0088	to throw		taflu	verb					Taflwch y bêl!	Throw the ball!	Stem tafl-: taflais i, taflodd e		TAV-lee: THROW a stick off the bridge into the river TAFF.
+V0089	to pull		tynnu	verb					Tynnwch y drws.	Pull the door.	Stem tynn-: tynnais i, tynnodd e. Also tynnu llun = take a photo	to take off (clothes)	TUN-ee: PULL the rope through the TUNNEL.
+V0090	to push		gwthio	verb					Gwthiwch y drws.	Push the door.	Stem gwthi-: gwthiais i, gwthiodd e		GOOTH-yo: shoulder to a stuck car, PUSHING with all your GUTS.
+V0091	to cut		torri	verb					Torrais i'r bara.	I cut the bread.	Stem torr-: torrais i, torrodd e. Also = to break	to break	TORR-ee: a TORN page, a CUT finger, a BROKEN plate. wedi torri = broken.
+V0092	to break		torri	verb					Mae'r car wedi torri.	The car has broken down.	Stem torr-: torrais i, torrodd e. Same verb as cut		TORR-ee: a TORN page, a CUT finger, a BROKEN plate. wedi torri = broken.
+V0093	to fix		trwsio	verb				cyweirio	Allwch chi drwsio'r beic?	Can you fix the bike?	Stem trwsi-: trwsiais i, trwsiodd e. atgyweirio = formal		TROOSH-yo: FIX the rip in your TROUSERS.
+V0094	to build		adeiladu	verb					Maen nhw'n adeiladu ysgol newydd.	They're building a new school.	Stem adeilad-: adeiladais i, adeiladodd e. codi also used		adeilad (a building) + -u = to BUILD.
+V0095	to grow	become bigger	tyfu	verb					Mae'r plant yn tyfu'n gyflym.	The children are growing fast.	Stem tyf-: tyfais i, tyfodd e	to grow (cultivate)	TUV-ee: a baby's TUFTY hair GROWING a bit more each week.
+V0096	to grow	cultivate	tyfu	verb					Dw i'n tyfu tomatos.	I grow tomatoes.	Stem tyf-: tyfais i, tyfodd e. Same verb		TUV-ee: TUFTS of grass GROWING up through the patio.
+V0097	to change		newid	verb					Mae'r tywydd wedi newid.	The weather has changed.	Stem newidi-: newidiais i, newidiodd e. Also noun newid (m) = change	change (coins back); change (noun)	NEW-id: CHANGE to something NEW.
+V0098	to move	move house	symud	verb					Symudon ni i Benarth.	We moved to Penarth.	Stem symud-: symudais i, symudodd e		SUM-id: four removal men trying to MOVE a SUMO wrestler.
+V0099	to turn		troi	verb					Trowch i'r chwith.	Turn left.	Stem tro-: troais i, trodd e		TROY: TURN the TROJAN horse round.
+V0100	to happen		digwydd	verb					Beth ddigwyddodd?	What happened?	Stem digwydd-: digwyddodd e		DIG-wuth: HAPPEN to DIG WITH a spade and find gold.
+V0101	to become		dod yn	phrase					Daeth hi'n athrawes.	She became a teacher.	Irregular, like dod: des i'n, daeth e'n (+ soft mutation). dod yn + soft mutation		dod (come) + yn = come to be = BECOME.
+V0102	to seem		ymddangos	verb					Mae'n ymddangos yn iawn.	It seems fine.	Stem ymddangos-: ymddangosodd e. Speech often: mae'n edrych yn...		um-THANG-os: SEEM to be a THING on show (dangos = show).
+V0103	to feel		teimlo	verb					Dw i'n teimlo'n well.	I feel better.	Stem teiml-: teimlais i, teimlodd e. teimlad = a feeling (noun)		TAIM-lo: FEEL the TIME drag in the dentist's chair. teimlad = a feeling.
+V0104	to like		hoffi	verb			licio	lico	Dw i'n hoffi coffi.	I like coffee.	Stem hoff-: hoffais i, hoffodd e; hoffwn i = I'd like		hoff (favourite) → hoffi (LIKE): fy hoff goffi = my favourite coffee.
+V0105	to love		caru	verb					Dw i'n dy garu di.	I love you.	Stem car-: carais i, carodd e. cariad = love (noun), also darling / boy- or girlfriend. dwlu ar (S) / gwirioni ar (N) = love a thing		caru (LOVE) → cariad (love, darling): the LOVE of your life.
+V0106	to hate		casáu	verb					Dw i'n casáu'r glaw.	I hate the rain.	Stem casa-: casaodd e (short forms rare; use bod). Speech: dw i ddim yn hoffi...		ka-SAI: a WW1 cartoon crowd booing and HATING the KAISER.
+V0107	to prefer		bod yn well gan	phrase					Mae'n well gen i de.	I prefer tea.	No stem: works with bod: mae'n well gen i, roedd hi'n well gen i. Lit. 'it is better with me'. S: mae'n well 'da fi		bod yn well gan = "it's BETTER with (me)" = PREFER.
+V0108	to enjoy		mwynhau	verb					Mwynheais i'r noson.	I enjoyed the evening.	Stem mwynha-: mwynheais i, mwynhaodd e		MWIN-high: sipping WINE HIGH on a balcony, ENJOYING the view.
+V0109	to hope		gobeithio	verb					Gobeithio bydd hi'n braf.	Hopefully it'll be fine.	Stem gobeithi-: gobeithiais i, gobeithiodd e. Gobeithio on its own = I hope so / hopefully. gobaith = hope (noun)		gobaith (hope) → gobeithio: an angler HOPING the GOBY BITES. Gobeithio! = hopefully.
+V0110	to believe		credu	verb					Dw i ddim yn credu.	I don't believe so.	Stem cred-: credais i, credodd e. credu = believe; also 'I think (so)': Dw i'n credu bod e'n iawn. meddwl = think		credu ≈ CREED, CREDIT: what you BELIEVE.
+V0111	to decide		penderfynu	verb					Dyn ni wedi penderfynu.	We've decided.	Stem penderfyn-: penderfynais i, penderfynodd e		pen (head) + terfyn (end): bring it to an END in your head = DECIDE.
+V0112	to choose		dewis	verb					Dewiswch un.	Choose one.	Stem dewis-: dewisais i, dewisodd e. Also noun dewis (m) = choice	choice	DE-WISH: a genie says "make a WISH" — CHOOSE wisely.
+V0113	to agree		cytuno	verb					Dw i'n cytuno.	I agree.	Stem cytun-: cytunais i, cytunodd e. cytuno â = agree with		cyd (together) + un (one): two people at ONE = AGREE.
+V0114	to explain		esbonio	verb			egluro		Allwch chi esbonio eto?	Can you explain again?	Stem esboni-: esboniais i, esboniodd e. egluro: stem eglur-: eglurais i		ess-BON-yo: a teacher tapping a skeleton's BONE as she EXPLAINS.
+V0115	to show		dangos	verb					Dangoswch i fi.	Show me.	Stem dangos-: dangosais i, dangosodd e		DANG-gos: DANGLE it in front of them to SHOW it off.
+V0116	to call	phone	ffonio	verb					Ffonia fi heno.	Phone me tonight.	Stem ffoni-: ffoniais i, ffoniodd e		ffonio = PHONE + -io. CALL (on the phone).
+V0117	to call	name	galw	verb					Beth dych chi'n galw hwn?	What do you call this?	Stem galw-: galwais i, galwodd e. Also galw heibio = call by		galw ≈ CALL: CALL out a name.
+V0118	to meet		cwrdd â	phrase			cyfarfod (â)		Gwrddon ni â ffrindiau.	We met friends.	Stem cwrdd-: cwrddais i â, cwrddodd e â. cyfarfod is also the formal word everywhere		KOORTH: two old rivals MEET on the tennis COURT.
+V0119	to visit		ymweld â	phrase					Ymwelon ni â'r amgueddfa.	We visited the museum.	Stem ymwel-: ymwelais i â, ymwelodd e â. Speech: mynd i weld		ymweld = ym- + gweld (see): go to SEE = VISIT.
+V0120	to invite		gwahodd	verb					Gwahoddon nhw ni i'r parti.	They invited us to the party.	Stem gwahodd-: gwahoddais i, gwahoddodd e		GWA-hod: a bricklayer delivers your INVITATION on his HOD.
+V0121	to play	a game or sport	chwarae	verb					Mae e'n chwarae rygbi.	He plays rugby.	Stem chwarae-: chwaraeais i, chwaraeodd e		chwarae (PLAY) → chwaraeon (sport): kids PLAYING tag in the park.
+V0122	to play	an instrument	canu	verb					Dw i'n canu'r piano.	I play the piano.	Stem can-: canais i, canodd e. canu = sing, but also play an instrument	to sing; to ring (bell)	cân (a song) → canu: SING it, or PLAY it on the piano.
+V0123	to sing		canu	verb					Mae hi'n canu mewn côr.	She sings in a choir.	Stem can-: canais i, canodd e		cân (a song) → canu: SING it. Also = play an instrument, ring a bell.
+V0124	to dance		dawnsio	verb					Dyn ni'n dawnsio.	We're dancing.	Stem dawnsi-: dawnsiais i, dawnsiodd e. dawns = a dance (noun)		DOWNS-yo: hippies DANCING barefoot on the South DOWNS.
+V0125	to swim		nofio	verb					Dw i'n nofio bob bore.	I swim every morning.	Stem nofi-: nofiais i, nofiodd e		NOV-yo: a NOVICE in armbands learning to SWIM.
+V0126	to win		ennill	verb					Enillodd Cymru!	Wales won!	Stem enill- (one n): enillais i, enillodd e. Also = to earn	to earn	EN-ihl: the runner who WINS the race even though he's ILL.
+V0127	to earn		ennill	verb					Faint wyt ti'n ennill?	How much do you earn?	Stem enill- (one n): enillais i, enillodd e. Same verb as win		EN-ihl: working while ILL to EARN the rent.
+V0128	to count		cyfrif	verb					Cyfrwch i ddeg.	Count to ten.	Stem cyfrif-: cyfrifais i, cyfrifodd e		cyfrif (COUNT) → cyfrifiadur (computer): a giant COUNTING machine.
+V0129	to wear		gwisgo	verb					Mae hi'n gwisgo cot goch.	She's wearing a red coat.	Stem gwisg-: gwisgais i, gwisgodd e. Also = to get dressed	to get dressed; to put on (clothes)	gwisg = costume, outfit. WEAR your gwisg.
+V0130	to get dressed		gwisgo	verb					Gwisga, mae'n hwyr!	Get dressed, it's late!	Stem gwisg-: gwisgais i, gwisgodd e. Same verb as wear		gwisg = costume, outfit. GET DRESSED in your gwisg.
+V0131	to rain		bwrw glaw	phrase					Mae hi'n bwrw glaw.	It's raining.	Usually with bod: mae hi'n bwrw glaw, roedd hi'n bwrw glaw. Stem bwri-: bwriodd hi law. bwrw eira = to snow		bwrw (throw, strike) + glaw (rain) = RAIN pelting down.

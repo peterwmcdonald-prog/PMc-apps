@@ -21,7 +21,8 @@ Check every row, in order, for:
 3. Northern and southern forms: correct and not swapped.
 4. `exCy`: natural modern Welsh, correct mutations, uses the word in this sense; `exEn` matches it.
 5. `notes` and `also`: factually true.
-6. `hook`: any pronunciation or meaning it implies is right. It is meant to be silly; don't judge the style.
+6. Verbs: `notes` start with the stem and the past forms (e.g. `Stem gwel-: gwelais i, gwelodd e`), or say the verb is irregular or has no stem. Check every stem and form.
+7. `hook`: any pronunciation or meaning it implies is right. It is meant to be silly; don't judge the style.
 
 ## Pass 2: words that can be confused (use `index.tsv`)
 Find groups with the same or overlapping English (such as class / lesson / course) where `en` plus `sense` would not tell the learner which Welsh word is wanted. Propose a short `sense` for each. A `sense` must not contain the Welsh answer.

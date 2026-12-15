@@ -31,7 +31,7 @@ V0811	luck		lwc	noun	f				Pob lwc!	Good luck!			lwc = LUCK.
 V0812	welcome		croeso	noun	m				Croeso!	Welcome! / You're welcome!			KROI-so: WELCOME — CROISSANT welcome.
 V0813	patience		amynedd	noun	m				Mae angen amynedd.	You need patience.			a-MUN-eth: PATIENCE — AMEN, eventually.
 V0814	conversation		sgwrs	noun	f	sgyrsiau			Sgwrs dda.	A good chat.			SGOORS: CONVERSATION — SCOURS the gossip.
-V0815	chat		sgwrsio	verb					Dyn ni'n sgwrsio.	We're chatting.			sgwrs (a chat) → sgwrsio = to CHAT.
+V0815	chat		sgwrsio	verb					Dyn ni'n sgwrsio.	We're chatting.	Stem sgwrsi-: sgwrsiais i, sgwrsiodd e		sgwrs (a chat) → sgwrsio = to CHAT.
 V0816	opinion		barn	noun	f	barnau			Beth yw dy farn di?	What's your opinion?			BARN: farmers leaning on a gate swapping OPINIONS by the BARN.
 V0817	reason		rheswm	noun	m	rhesymau			Am ba reswm?	For what reason?			HRESH-oom: REASON — the REASON I'm in a RUSH.
 V0818	truth		gwir	noun	m				Dweud y gwir.	Tell the truth.	a dweud y gwir = to tell the truth		gwir (TRUTH) → cywir (correct). A dweud y gwir = to tell the truth.
@@ -90,38 +90,38 @@ V0870	dream		breuddwyd	noun	f	breuddwydion			Breuddwyd ddrwg.	A bad dream.	Gende
 V0871	memory		cof	noun	m	cofion			Cof da.	A good memory.	atgof = a memory (of something)		cofio (remember) → cof = MEMORY.
 V0872	experience		profiad	noun	m	profiadau			Profiad da.	A good experience.			profi (experience) → profiad = EXPERIENCE.
 V0873	subject	topic	pwnc	noun	m	pynciau			Pwnc diddorol.	An interesting subject.			POONK: a PUNK with a mohican — his favourite school SUBJECT is art.
-V0874	to send a text		tecstio	verb					Tecstia fi.	Text me.			tecst = TEXT → tecstio = to TEXT.
-V0875	to switch on		troi ymlaen	phrase					Troi'r teledu ymlaen.	Switch the telly on.	Also cynnau (light, fire)		troi (turn) + ymlaen (forward, on) = SWITCH ON.
-V0876	to switch off		diffodd	verb					Diffoddwch eich ffonau.	Switch off your phones.			DIFF-oth: SWITCH OFF — DIFF-ERENT OFF.
-V0877	to download		lawrlwytho	verb					Lawrlwythwch yr ap.	Download the app.			lawr (down) + llwytho (load) = DOWNLOAD.
-V0878	to post	mail	postio	verb					Postiais i'r llythyr.	I posted the letter.			
-V0879	to print		argraffu	verb					Argraffwch y ddogfen.	Print the document.			ar-GRAFF-ee: PRINT — GRAPHIC.
-V0880	to book	reserve	bwcio	verb					Dw i wedi bwcio bwrdd.	I've booked a table.	Formal archebu		bwcio = BOOK-io.
-V0881	to order		archebu	verb					Dyn ni'n barod i archebu.	We're ready to order.			ar-CHEB-ee: ORDER — ARCH EBay.
-V0882	to rent	hire	llogi	verb					Llogon ni gar.	We hired a car.	rhentu = rent (a house)		HLOG-ee: HIRE a LOG cabin for the weekend.
-V0883	to park		parcio	verb					Ble alla i barcio?	Where can I park?			
-V0884	to miss	a bus; a person	colli	verb					Collais i'r bws.	I missed the bus.	Miss a person: gweld eisiau (S) / colli (N)		KOLL-ee: MISS the bus — your COLLIE ran off.
-V0885	to miss	long for	gweld eisiau	phrase			colli		Dw i'n gweld dy eisiau di.	I miss you.	Dw i'n gweld dy eisiau di = I miss you		gweld (see) + eisiau (want) = want to see = MISS someone.
-V0886	to pick up	lift, collect	codi	verb					Codais i'r plant o'r ysgol.	I picked the children up from school.	Same verb as get up		CODY PICKS UP the weights.
-V0887	to put on	clothes	gwisgo	verb					Gwisga dy got.	Put your coat on.	Same verb as wear		gwisg = outfit. PUT ON your gwisg.
-V0888	to take off	clothes	tynnu	verb					Tynnwch eich esgidiau.	Take your shoes off.	Same verb as pull		TUN-ee: TAKE OFF — PULL it through the TUNNEL.
-V0889	to knock		cnocio	verb					Cnociwch ar y drws.	Knock on the door.			cnocio = KNOCK.
-V0890	to ring	bell	canu	verb					Mae'r ffôn yn canu.	The phone is ringing.	Same verb as sing		cân (a song) → canu: the bell SINGS out = it RINGS.
-V0891	to boil		berwi	verb					Berwa'r tegell.	Boil the kettle.			BER-wee: BOIL — BREWING.
-V0892	to bake		pobi	verb					Dw i'n pobi bara.	I'm baking bread.			POB-ee: a baker BAKING POPPY-seed loaves.
-V0893	to fry		ffrio	verb					Ffriwch y winwns.	Fry the onions.			ffrio = FRY.
-V0894	to pour		arllwys	verb			tywallt		Arllwysa'r te.	Pour the tea.			ar-HLOO-is: tip the jug and POUR it ALL LOOSE.
-V0895	to iron		smwddio	verb					Dw i'n casáu smwddio.	I hate ironing.			SMOOTH-yo: IRON — make it SMOOTH.
-V0896	to tidy		tacluso	verb					Tacluswch eich ystafell.	Tidy your room.			tak-LISS-o: TIDY — TACKLE IT.
-V0897	to shop		siopa	verb					Dw i'n siopa ar-lein.	I shop online.			
-V0898	to relax		ymlacio	verb					Dw i'n ymlacio ar y penwythnos.	I relax at the weekend.			um-LAK-yo: RELAX — UMM, LAX.
-V0899	to celebrate		dathlu	verb					Dathlon ni'r pen-blwydd.	We celebrated the birthday.			DATH-lee: CELEBRATE — DATH LEE!
-V0900	to support	a team	cefnogi	verb					Dw i'n cefnogi Cymru.	I support Wales.			cefn (back) → cefnogi = SUPPORT (back someone).
-V0901	to score		sgorio	verb					Sgoriodd e gais.	He scored a try.	cais = try (rugby); gôl = goal		sgorio = SCORE.
-V0902	to draw	picture	tynnu llun	phrase					Mae hi'n tynnu llun.	She's drawing a picture.	Same phrase as take a photo		tynnu (pull) + llun (picture) = DRAW.
-V0903	to paint		peintio	verb					Peintion ni'r gegin.	We painted the kitchen.			
-V0904	to guess		dyfalu	verb					Dyfala!	Guess!			duh-VAL-ee: GUESS — DEVIL of a guess.
-V0905	to look after		gofalu am / edrych ar ôl	phrase					Dw i'n gofalu am y plant.	I look after the children.	Both used all over Wales; edrych ar ôl is the everyday one		gofal (care) + am (for) = LOOK AFTER.
+V0874	to send a text		tecstio	verb					Tecstia fi.	Text me.	Stem tecsti-: tecstiais i, tecstiodd e		tecst = TEXT → tecstio = to TEXT.
+V0875	to switch on		troi ymlaen	phrase					Troi'r teledu ymlaen.	Switch the telly on.	Stem tro-: troais i'r golau ymlaen, trodd e'r golau ymlaen. Also cynnau (light, fire)		troi (turn) + ymlaen (forward, on) = SWITCH ON.
+V0876	to switch off		diffodd	verb					Diffoddwch eich ffonau.	Switch off your phones.	Stem diffodd-: diffoddais i, diffoddodd e		DIFF-oth: SWITCH OFF — DIFF-ERENT OFF.
+V0877	to download		lawrlwytho	verb					Lawrlwythwch yr ap.	Download the app.	Stem lawrlwyth-: lawrlwythais i, lawrlwythodd e		lawr (down) + llwytho (load) = DOWNLOAD.
+V0878	to post	mail	postio	verb					Postiais i'r llythyr.	I posted the letter.	Stem posti-: postiais i, postiodd e		
+V0879	to print		argraffu	verb					Argraffwch y ddogfen.	Print the document.	Stem argraff-: argraffais i, argraffodd e		ar-GRAFF-ee: PRINT — GRAPHIC.
+V0880	to book	reserve	bwcio	verb					Dw i wedi bwcio bwrdd.	I've booked a table.	Stem bwci-: bwciais i, bwciodd e. Formal archebu		bwcio = BOOK-io.
+V0881	to order		archebu	verb					Dyn ni'n barod i archebu.	We're ready to order.	Stem archeb-: archebais i, archebodd e		ar-CHEB-ee: ORDER — ARCH EBay.
+V0882	to rent	hire	llogi	verb					Llogon ni gar.	We hired a car.	Stem llog-: llogais i, llogodd e. rhentu = rent (a house)		HLOG-ee: HIRE a LOG cabin for the weekend.
+V0883	to park		parcio	verb					Ble alla i barcio?	Where can I park?	Stem parci-: parciais i, parciodd e		
+V0884	to miss	a bus; a person	colli	verb					Collais i'r bws.	I missed the bus.	Stem coll-: collais i, collodd e. Miss a person: gweld eisiau (S) / colli (N)		KOLL-ee: MISS the bus — your COLLIE ran off.
+V0885	to miss	long for	gweld eisiau	phrase			colli		Dw i'n gweld dy eisiau di.	I miss you.	Stem gwel-: gwelais i dy eisiau di. Dw i'n gweld dy eisiau di = I miss you		gweld (see) + eisiau (want) = want to see = MISS someone.
+V0886	to pick up	lift, collect	codi	verb					Codais i'r plant o'r ysgol.	I picked the children up from school.	Stem cod-: codais i, cododd e. Same verb as get up		CODY PICKS UP the weights.
+V0887	to put on	clothes	gwisgo	verb					Gwisga dy got.	Put your coat on.	Stem gwisg-: gwisgais i, gwisgodd e. Same verb as wear		gwisg = outfit. PUT ON your gwisg.
+V0888	to take off	clothes	tynnu	verb					Tynnwch eich esgidiau.	Take your shoes off.	Stem tynn-: tynnais i, tynnodd e. Same verb as pull		TUN-ee: TAKE OFF — PULL it through the TUNNEL.
+V0889	to knock		cnocio	verb					Cnociwch ar y drws.	Knock on the door.	Stem cnoci-: cnociais i, cnociodd e		cnocio = KNOCK.
+V0890	to ring	bell	canu	verb					Mae'r ffôn yn canu.	The phone is ringing.	Stem can-: canodd y ffôn. Same verb as sing		cân (a song) → canu: the bell SINGS out = it RINGS.
+V0891	to boil		berwi	verb					Berwa'r tegell.	Boil the kettle.	Stem berw-: berwais i, berwodd e		BER-wee: BOIL — BREWING.
+V0892	to bake		pobi	verb					Dw i'n pobi bara.	I'm baking bread.	Stem pob-: pobais i, pobodd e		POB-ee: a baker BAKING POPPY-seed loaves.
+V0893	to fry		ffrio	verb					Ffriwch y winwns.	Fry the onions.	Stem ffri-: ffriais i, ffriodd e		ffrio = FRY.
+V0894	to pour		arllwys	verb			tywallt		Arllwysa'r te.	Pour the tea.	Stem arllwys-: arllwysais i, arllwysodd e		ar-HLOO-is: tip the jug and POUR it ALL LOOSE.
+V0895	to iron		smwddio	verb					Dw i'n casáu smwddio.	I hate ironing.	Stem smwddi-: smwddiais i, smwddiodd e		SMOOTH-yo: IRON — make it SMOOTH.
+V0896	to tidy		tacluso	verb					Tacluswch eich ystafell.	Tidy your room.	Stem taclus-: taclusais i, taclusodd e		tak-LISS-o: TIDY — TACKLE IT.
+V0897	to shop		siopa	verb					Dw i'n siopa ar-lein.	I shop online.	Stem siop-: siopais i, siopodd e		
+V0898	to relax		ymlacio	verb					Dw i'n ymlacio ar y penwythnos.	I relax at the weekend.	Stem ymlaci-: ymlaciais i, ymlaciodd e		um-LAK-yo: RELAX — UMM, LAX.
+V0899	to celebrate		dathlu	verb					Dathlon ni'r pen-blwydd.	We celebrated the birthday.	Stem dathl-: dathlais i, dathlodd e		DATH-lee: CELEBRATE — DATH LEE!
+V0900	to support	a team	cefnogi	verb					Dw i'n cefnogi Cymru.	I support Wales.	Stem cefnog-: cefnogais i, cefnogodd e		cefn (back) → cefnogi = SUPPORT (back someone).
+V0901	to score		sgorio	verb					Sgoriodd e gais.	He scored a try.	Stem sgori-: sgoriais i, sgoriodd e. cais = try (rugby); gôl = goal		sgorio = SCORE.
+V0902	to draw	picture	tynnu llun	phrase					Mae hi'n tynnu llun.	She's drawing a picture.	Stem tynn-: tynnais i lun (soft mutation after the short form). Same phrase as take a photo		tynnu (pull) + llun (picture) = DRAW.
+V0903	to paint		peintio	verb					Peintion ni'r gegin.	We painted the kitchen.	Stem peinti-: peintiais i, peintiodd e		
+V0904	to guess		dyfalu	verb					Dyfala!	Guess!	Stem dyfal-: dyfalais i, dyfalodd e		duh-VAL-ee: GUESS — DEVIL of a guess.
+V0905	to look after		gofalu am / edrych ar ôl	phrase					Dw i'n gofalu am y plant.	I look after the children.	Stems gofal- / edrych-: gofalais i am, edrychais i ar ôl. Both used all over Wales; edrych ar ôl is the everyday one		gofal (care) + am (for) = LOOK AFTER.
 V0906	doctor's surgery		meddygfa	noun	f	meddygfeydd			Ffoniwch y feddygfa.	Phone the surgery.			meddyg (doctor) + -fa (place) = SURGERY.
 V0907	farmer		ffermwr	noun	m	ffermwyr			Mae e'n ffermwr.	He's a farmer.			fferm + -wr (man) = FARMER.
 V0908	shop assistant		gweithiwr siop	noun	m	gweithwyr siop			Mae hi'n gweithio mewn siop.	She works in a shop.			gweithiwr (worker) + siop = SHOP ASSISTANT.

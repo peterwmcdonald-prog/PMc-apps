@@ -1,66 +1,66 @@
 id	en	sense	cy	type	g	pl	n	s	exCy	exEn	notes	also	hook
-V0132	to snow		bwrw eira	phrase					Bwrodd hi eira neithiwr.	It snowed last night.			bwrw (throw, strike) + eira (snow) = SNOW coming down.
-V0133	to shine		disgleirio	verb					Mae'r haul yn disgleirio.	The sun is shining.	Speech: mae'r haul allan		dis-GLAIR-yo: the GLARE of the SHINING sun.
-V0134	to rest		gorffwys	verb					Mae angen i ti orffwys.	You need to rest.			GOR-fwees: a hiker flops down to REST, puffing "GOR, PHEW!"
-V0135	to smile		gwenu	verb					Gwenodd hi.	She smiled.	gwên = a smile (noun)		gwên = a smile. gwenu = to SMILE.
-V0136	to laugh		chwerthin	verb					Chwarddon ni lot.	We laughed a lot.	Past stem chwardd-	laugh (noun)	CHWER-thin: a THIN clown so funny the whole tent is LAUGHING.
-V0137	to cry		crio	verb				llefain	Mae'r babi'n crio.	The baby is crying.			crio ≈ CRY + -o.
-V0138	to shout		gweiddi	verb					Paid â gweiddi!	Don't shout!	Stem gwaedd-		GWAY-thee: a football crowd SHOUTING "WAY-HEY!" at a goal.
-V0139	to worry		poeni	verb					Paid â phoeni.	Don't worry.	poeni am = worry about. Worried = yn poeni. pryder = a worry (noun)		poen = pain. WORRY is a pain in the head.
-V0140	to kill		lladd	verb					Lladdodd y gath lygoden.	The cat killed a mouse.			HLATH: KILL with a LATHE.
-V0141	to die		marw	verb					Buodd e farw llynedd.	He died last year.	Past: bu farw (written) / buodd e farw (speech). wedi marw = dead	dead (not alive)	MAR-oo: the prize MARROW DIES in the first frost. marwolaeth = death.
-V0142	to be born		cael ei eni	phrase					Ces i fy ngeni yn Lloegr.	I was born in England.	Passive with cael + possessive		cael ei eni = "to get his birth" = to BE BORN.
-V0143	to marry		priodi	verb					Priodon nhw yn 2010.	They married in 2010.			pree-OD-ee: the PRIEST MARRIES you.
-V0144	to fly		hedfan	verb					Dyn ni'n hedfan i Ffrainc.	We're flying to France.			HED-van: a gull FLIES so low it skims your HEAD and the VAN roof.
-V0145	to climb		dringo	verb					Dringon ni'r Wyddfa.	We climbed Snowdon.			DRING-o: CLIMB to the DRINKS at the top.
-V0146	to jump		neidio	verb					Neidiodd y ci dros y wal.	The dog jumped over the wall.			NAY-dyo: a horse NEIGHING as it JUMPS the fence.
-V0147	to ride		reidio	verb					Mae hi'n reidio beic.	She rides a bike.	marchogaeth = ride a horse		
-V0148	to cross		croesi	verb					Croeswch y ffordd yn ofalus.	Cross the road carefully.			
-V0149	to follow		dilyn	verb					Dilynwch fi.	Follow me.			DIL-in: fans FOLLOWING Bob DYLAN down the street.
-V0150	to lead		arwain	verb					Arweiniodd hi'r grŵp.	She led the group.	Also arweinydd = leader, conductor		AR-wine: LEAD the choir to the WINE. arweinydd = leader, conductor.
-V0151	to allow	give permission	caniatáu	verb					Dyw ysmygu ddim yn cael ei ganiatáu.	Smoking is not permitted.	caniatáu = to PERMIT (formal: signs, rules). Permission, not obligation. In speech use cael: Dw i'n cael mynd = I'm allowed to go; Ga i? = May I? Must = rhaid / gorfod		kan-ya-TAI: a child tugging your sleeve: "CAN YOU let me?" — ALLOWED.
-V0152	to be allowed	have permission, may	cael	verb					Ga i fynd?	May I go?	Ga i fynd? = May I go? Dw i'n cael mynd = I'm allowed to go. Chei di ddim = you mustn't / you're not allowed		CAEL again: Ga i? = May I? Be ALLOWED.
-V0153	to be able		gallu	verb			medru		Alla i ddim dod.	I can't come.	alla i? = can I? Dw i ddim yn gallu = I can't		GAH-hlee: a GALLEON you're ABLE to sail single-handed.
-V0154	to have to	obligation	gorfod	verb					Dw i'n gorfod mynd.	I have to go.	gorfod is a VERB, so it works like any verb with bod: Dw i'n gorfod mynd. Easiest for tenses: O'n i'n gorfod = I had to; Bydda i'n gorfod = I'll have to. Dw i ddim yn gorfod = I don't have to. rhaid = same meaning, a noun		GOR-vod ≈ GO FORWARD! The sergeant barks and you HAVE TO.
-V0155	must	obligation	rhaid	noun	m				Rhaid i fi fynd.	I must go.	rhaid is a NOUN ('a necessity'), so no dw i: Rhaid i fi fynd (soft mutation after i fi). Past: Roedd rhaid i fi. Dim rhaid i ti = you DON'T HAVE TO. MUSTN'T = Rhaid i ti beidio / Paid â. gorfod = same meaning, but a verb		HRIDE: the jockey MUST RIDE, rain or shine.
-V0156	to check		gwirio / tsiecio	verb				tsieco	Gwiriwch y manylion.	Check the details.	Both used all over Wales; tsiecio is the everyday one		GWIR-yo: CHECK it's true (gwir = true).
-V0157	to test		profi	verb					Dyn ni'n profi'r system.	We're testing the system.	Also = to experience, prove		profi ≈ PROVE: TEST it to prove it.
-V0158	to prepare		paratoi	verb					Dw i'n paratoi swper.	I'm preparing supper.	Stem parato-		pa-RA-toy: PREPARE the PARROT's TOY.
-V0159	to plan		cynllunio	verb					Dyn ni'n cynllunio'r gwyliau.	We're planning the holidays.			cynllun (a plan) + -io = to PLAN.
-V0160	to organise		trefnu	verb					Pwy sy'n trefnu'r parti?	Who's organising the party?			trefn (order) → trefnu: put things in ORDER = ORGANISE.
-V0161	to fill		llenwi	verb					Llenwch y ffurflen.	Fill in the form.			llenwi from llawn (full) = to FILL.
-V0162	to empty		gwagio	verb					Gwagiwch y bin.	Empty the bin.			gwagio from gwag (empty) = to EMPTY.
-V0163	to share		rhannu	verb					Rhannwch y gacen.	Share the cake.	Also = to divide		rhannu from rhan (part) = to SHARE into parts.
-V0164	to borrow		benthyg	verb			benthyca		Ga i fenthyg dy bensil?	Can I borrow your pencil?	Same verb also = to lend	to lend	BEN-thig: BORROW BEN's THING.
-V0165	to lend		benthyg	verb					Wnei di fenthyg punt i fi?	Will you lend me a pound?	Same verb as borrow		BEN-thig: LEND BEN a THING.
-V0166	to keep		cadw	verb					Cadwch y newid.	Keep the change.			CAD-oo: the CAD KEEPS everything for himself.
-V0167	to hide		cuddio	verb					Cuddiodd y plant.	The children hid.			KITH-yo: HIDE under a CUDDLY blanket.
-V0168	to search		chwilio	verb					Dw i'n chwilio am fy sbectol.	I'm looking for my glasses.	chwilio am = look for		CHWIL-yo: SEARCH the CHILLY attic (chwilio am = look for).
-V0169	to kiss		cusanu	verb					Cusanodd hi'r babi.	She kissed the baby.			kiss-AN-ee: KISS ANNIE under the mistletoe.
-V0170	to touch		cyffwrdd	verb					Peidiwch â chyffwrdd!	Don't touch!	cyffwrdd â = touch		KUFF-oorth: TOUCH his CUFF.
-V0171	to smell		arogli	verb			ogleuo	gwynto	Mae'n arogli'n dda.	It smells good.			ar-OG-lee: a big green OGRE sniffing the air — SMELL.
-V0172	to taste		blasu	verb					Blaswch hwn.	Taste this.			blas (taste) → blasu (TASTE it), blasus (tasty).
-V0173	to breathe		anadlu	verb					Anadlwch yn ddwfn.	Breathe deeply.			an-AD-lee: an ADDER coiled in the heather, its body rising as it BREATHES.
-V0174	to hurt		brifo	verb					Mae fy nghefn yn brifo.	My back hurts.	Also: dolur (pain)		BREE-vo: a BIRO jabbed in your arm — it HURTS.
-V0175	to pass	an exam	pasio	verb					Pasiodd hi'r prawf.	She passed the test.			
-V0176	to fail		methu	verb					Methais i'r arholiad.	I failed the exam.	Also methu = be unable: dw i'n methu		METH-ee: FAIL at MATHS.
-V0177	to describe		disgrifio	verb					Disgrifiwch y llun.	Describe the picture.			disgrifio ≈ DESCRIBE.
-V0178	to repeat		ailadrodd	verb					Allwch chi ailadrodd hynny?	Can you repeat that?			ail (again, second) + adrodd (tell) = tell again = REPEAT.
-V0179	to spell		sillafu	verb					Sut dych chi'n sillafu hynny?	How do you spell that?			sillafu ≈ SYLLABLE: SPELL it out.
-V0180	to translate		cyfieithu	verb					Allwch chi gyfieithu hwn?	Can you translate this?			kuv-YAITH-ee: TRANSLATE into another IAITH (language).
-V0181	to mean		golygu	verb					Beth mae hynny'n ei olygu?	What does that mean?	Speech: beth yw ystyr...?		gol-UG-ee: "GOLLY, what does it MEAN?"
-V0182	to thank		diolch	verb					Diolch am bopeth.	Thanks for everything.	diolch i = thank someone	thanks	DEE-olch: a child handed a new DOLL: "Diolch!" — THANK you.
-V0183	to apologise		ymddiheuro	verb					Ymddiheurodd e.	He apologised.			um-thee-HAI-ro: APOLOGISE to the HERO.
-V0184	to expect		disgwyl	verb					Dw i'n disgwyl galwad.	I'm expecting a call.	Also = to wait (N: disgwyl = look)		DISS-goo-il: EXPECT a DISCO WHEEL.
-V0185	to belong		perthyn	verb					I bwy mae hwn yn perthyn?	Who does this belong to?	perthyn i = belong to; also be related to. perthynas = relationship / relative		PER-thin: BELONG to the PURR-THING (your cat).
-V0186	to add		ychwanegu	verb					Ychwanegwch halen.	Add salt.			uch-wan-EG-ee: the chef ADDS WAN (one) more EGG, then another.
-V0187	to join		ymuno â	phrase					Ymunais i â'r côr.	I joined the choir.			ymuno from un (one) = become one = JOIN.
-V0188	to continue		parhau	verb					Parhewch.	Carry on.	Stem parha-. Speech: cario ymlaen		PAR-high: the golfer CONTINUES, one under PAR and on a HIGH.
-V0189	to improve		gwella	verb					Mae dy Gymraeg di'n gwella.	Your Welsh is improving.	Also = get better (from illness)		gwell (better) → gwella: get better = IMPROVE.
-V0190	to practise		ymarfer	verb					Dw i'n ymarfer bob dydd.	I practise every day.			arfer (habit) → ymarfer: PRACTISE till it's a habit. fel arfer = usually.
-V0191	to study		astudio	verb					Astudiodd hi hanes.	She studied history.			
-V0192	to hurry		brysio	verb				hastu	Brysiwch!	Hurry up!	brysiwch! = hurry up! Also siapo hi (S)		BRUSS-yo: late for work, BRUSHING your teeth on the run — HURRY!
-V0193	to fetch		nôl	verb					Dw i'n mynd i nôl y plant.	I'm going to fetch the children.	Not the same as 'nôl' = back		nôl = FETCH (go and get). Not the same as yn ôl = back.
+V0132	to snow		bwrw eira	phrase					Bwrodd hi eira neithiwr.	It snowed last night.	Usually with bod: mae hi'n bwrw eira. Stem bwri-: bwriodd hi eira		bwrw (throw, strike) + eira (snow) = SNOW coming down.
+V0133	to shine		disgleirio	verb					Mae'r haul yn disgleirio.	The sun is shining.	Stem disgleiri-: disgleiriodd yr haul. Speech: mae'r haul allan		dis-GLAIR-yo: the GLARE of the SHINING sun.
+V0134	to rest		gorffwys	verb					Mae angen i ti orffwys.	You need to rest.	Stem gorffwys-: gorffwysais i, gorffwysodd e		GOR-fwees: a hiker flops down to REST, puffing "GOR, PHEW!"
+V0135	to smile		gwenu	verb					Gwenodd hi.	She smiled.	Stem gwen-: gwenais i, gwenodd e. gwên = a smile (noun)		gwên = a smile. gwenu = to SMILE.
+V0136	to laugh		chwerthin	verb					Chwarddon ni lot.	We laughed a lot.	Stem chwardd-: chwarddais i, chwarddodd e	laugh (noun)	CHWER-thin: a THIN clown so funny the whole tent is LAUGHING.
+V0137	to cry		crio	verb				llefain	Mae'r babi'n crio.	The baby is crying.	Stem cri-: criais i, criodd e. llefain: stem llef-: llefais i		crio ≈ CRY + -o.
+V0138	to shout		gweiddi	verb					Paid â gweiddi!	Don't shout!	Stem gwaedd-: gwaeddais i, gwaeddodd e		GWAY-thee: a football crowd SHOUTING "WAY-HEY!" at a goal.
+V0139	to worry		poeni	verb					Paid â phoeni.	Don't worry.	Stem poen-: poenais i, poenodd e. poeni am = worry about. Worried = yn poeni. pryder = a worry (noun)		poen = pain. WORRY is a pain in the head.
+V0140	to kill		lladd	verb					Lladdodd y gath lygoden.	The cat killed a mouse.	Stem lladd-: lladdais i, lladdodd e		HLATH: KILL with a LATHE.
+V0141	to die		marw	verb					Buodd e farw llynedd.	He died last year.	No usual short forms. Past: bu farw (written) / buodd e farw (speech). wedi marw = dead	dead (not alive)	MAR-oo: the prize MARROW DIES in the first frost. marwolaeth = death.
+V0142	to be born		cael ei eni	phrase					Ces i fy ngeni yn Lloegr.	I was born in England.	Irregular, like cael: ces i fy ngeni, cafodd e ei eni (speech: gaeth e ei eni). Passive with cael + possessive		cael ei eni = "to get his birth" = to BE BORN.
+V0143	to marry		priodi	verb					Priodon nhw yn 2010.	They married in 2010.	Stem priod-: priodais i, priododd e		pree-OD-ee: the PRIEST MARRIES you.
+V0144	to fly		hedfan	verb					Dyn ni'n hedfan i Ffrainc.	We're flying to France.	Stem hedfan-: hedfanais i, hedfanodd e		HED-van: a gull FLIES so low it skims your HEAD and the VAN roof.
+V0145	to climb		dringo	verb					Dringon ni'r Wyddfa.	We climbed Snowdon.	Stem dring-: dringais i, dringodd e		DRING-o: CLIMB to the DRINKS at the top.
+V0146	to jump		neidio	verb					Neidiodd y ci dros y wal.	The dog jumped over the wall.	Stem neidi-: neidiais i, neidiodd e		NAY-dyo: a horse NEIGHING as it JUMPS the fence.
+V0147	to ride		reidio	verb					Mae hi'n reidio beic.	She rides a bike.	Stem reidi-: reidiais i, reidiodd e. marchogaeth = ride a horse		
+V0148	to cross		croesi	verb					Croeswch y ffordd yn ofalus.	Cross the road carefully.	Stem croes-: croesais i, croesodd e		
+V0149	to follow		dilyn	verb					Dilynwch fi.	Follow me.	Stem dilyn-: dilynais i, dilynodd e		DIL-in: fans FOLLOWING Bob DYLAN down the street.
+V0150	to lead		arwain	verb					Arweiniodd hi'r grŵp.	She led the group.	Stem arweini-: arweiniais i, arweiniodd e. Also arweinydd = leader, conductor		AR-wine: LEAD the choir to the WINE. arweinydd = leader, conductor.
+V0151	to allow	give permission	caniatáu	verb					Dyw ysmygu ddim yn cael ei ganiatáu.	Smoking is not permitted.	Stem caniata-: caniataodd e. caniatáu = to PERMIT (formal: signs, rules). Permission, not obligation. In speech use cael: Dw i'n cael mynd = I'm allowed to go; Ga i? = May I? Must = rhaid / gorfod		kan-ya-TAI: a child tugging your sleeve: "CAN YOU let me?" — ALLOWED.
+V0152	to be allowed	have permission, may	cael	verb					Ga i fynd?	May I go?	Irregular, like cael: ces i, cafodd e; ga i? = may I?. Ga i fynd? = May I go? Dw i'n cael mynd = I'm allowed to go. Chei di ddim = you mustn't / you're not allowed		CAEL again: Ga i? = May I? Be ALLOWED.
+V0153	to be able		gallu	verb			medru		Alla i ddim dod.	I can't come.	Stem gall-: galla i = I can, gallwn i = I could. medru: stem medr-: medra i. alla i? = can I? Dw i ddim yn gallu = I can't		GAH-hlee: a GALLEON you're ABLE to sail single-handed.
+V0154	to have to	obligation	gorfod	verb					Dw i'n gorfod mynd.	I have to go.	No stem: always with bod. gorfod is a VERB, so it works like any verb with bod: Dw i'n gorfod mynd. Easiest for tenses: O'n i'n gorfod = I had to; Bydda i'n gorfod = I'll have to. Dw i ddim yn gorfod = I don't have to. rhaid = same meaning, a noun		GOR-vod ≈ GO FORWARD! The sergeant barks and you HAVE TO.
+V0155	must	obligation	rhaid	noun	m				Rhaid i fi fynd.	I must go.	No stem: a noun. rhaid is a NOUN ('a necessity'), so no dw i: Rhaid i fi fynd (soft mutation after i fi). Past: Roedd rhaid i fi. Dim rhaid i ti = you DON'T HAVE TO. MUSTN'T = Rhaid i ti beidio / Paid â. gorfod = same meaning, but a verb		HRIDE: the jockey MUST RIDE, rain or shine.
+V0156	to check		gwirio / tsiecio	verb				tsieco	Gwiriwch y manylion.	Check the details.	Stems gwiri- / tsieci-: gwiriais i, tsieciais i. Both used all over Wales; tsiecio is the everyday one		GWIR-yo: CHECK it's true (gwir = true).
+V0157	to test		profi	verb					Dyn ni'n profi'r system.	We're testing the system.	Stem prof-: profais i, profodd e. Also = to experience, prove		profi ≈ PROVE: TEST it to prove it.
+V0158	to prepare		paratoi	verb					Dw i'n paratoi swper.	I'm preparing supper.	Stem parato-: paratoais i		pa-RA-toy: PREPARE the PARROT's TOY.
+V0159	to plan		cynllunio	verb					Dyn ni'n cynllunio'r gwyliau.	We're planning the holidays.	Stem cynlluni-: cynlluniais i, cynlluniodd e		cynllun (a plan) + -io = to PLAN.
+V0160	to organise		trefnu	verb					Pwy sy'n trefnu'r parti?	Who's organising the party?	Stem trefn-: trefnais i, trefnodd e		trefn (order) → trefnu: put things in ORDER = ORGANISE.
+V0161	to fill		llenwi	verb					Llenwch y ffurflen.	Fill in the form.	Stem llenw-: llenwais i, llenwodd e		llenwi from llawn (full) = to FILL.
+V0162	to empty		gwagio	verb					Gwagiwch y bin.	Empty the bin.	Stem gwagi-: gwagiais i, gwagiodd e		gwagio from gwag (empty) = to EMPTY.
+V0163	to share		rhannu	verb					Rhannwch y gacen.	Share the cake.	Stem rhann-: rhannais i, rhannodd e. Also = to divide		rhannu from rhan (part) = to SHARE into parts.
+V0164	to borrow		benthyg	verb			benthyca		Ga i fenthyg dy bensil?	Can I borrow your pencil?	Stem benthyci-: benthyciais i, benthyciodd e. Same verb also = to lend	to lend	BEN-thig: BORROW BEN's THING.
+V0165	to lend		benthyg	verb					Wnei di fenthyg punt i fi?	Will you lend me a pound?	Stem benthyci-: benthyciais i, benthyciodd e. Same verb as borrow		BEN-thig: LEND BEN a THING.
+V0166	to keep		cadw	verb					Cadwch y newid.	Keep the change.	Stem cadw-: cadwais i, cadwodd e		CAD-oo: the CAD KEEPS everything for himself.
+V0167	to hide		cuddio	verb					Cuddiodd y plant.	The children hid.	Stem cuddi-: cuddiais i, cuddiodd e		KITH-yo: HIDE under a CUDDLY blanket.
+V0168	to search		chwilio	verb					Dw i'n chwilio am fy sbectol.	I'm looking for my glasses.	Stem chwili-: chwiliais i, chwiliodd e. chwilio am = look for		CHWIL-yo: SEARCH the CHILLY attic (chwilio am = look for).
+V0169	to kiss		cusanu	verb					Cusanodd hi'r babi.	She kissed the baby.	Stem cusan-: cusanais i, cusanodd e		kiss-AN-ee: KISS ANNIE under the mistletoe.
+V0170	to touch		cyffwrdd	verb					Peidiwch â chyffwrdd!	Don't touch!	Stem cyffyrdd-: cyffyrddais i, cyffyrddodd e. cyffwrdd â = touch		KUFF-oorth: TOUCH his CUFF.
+V0171	to smell		arogli	verb			ogleuo	gwynto	Mae'n arogli'n dda.	It smells good.	Stem arogl-: aroglais i, aroglodd e		ar-OG-lee: a big green OGRE sniffing the air — SMELL.
+V0172	to taste		blasu	verb					Blaswch hwn.	Taste this.	Stem blas-: blasais i, blasodd e		blas (taste) → blasu (TASTE it), blasus (tasty).
+V0173	to breathe		anadlu	verb					Anadlwch yn ddwfn.	Breathe deeply.	Stem anadl-: anadlais i, anadlodd e		an-AD-lee: an ADDER coiled in the heather, its body rising as it BREATHES.
+V0174	to hurt		brifo	verb					Mae fy nghefn yn brifo.	My back hurts.	Stem brif-: brifais i, brifodd e. Also: dolur (pain)		BREE-vo: a BIRO jabbed in your arm — it HURTS.
+V0175	to pass	an exam	pasio	verb					Pasiodd hi'r prawf.	She passed the test.	Stem pasi-: pasiais i, pasiodd e		
+V0176	to fail		methu	verb					Methais i'r arholiad.	I failed the exam.	Stem meth-: methais i, methodd e. Also methu = be unable: dw i'n methu		METH-ee: FAIL at MATHS.
+V0177	to describe		disgrifio	verb					Disgrifiwch y llun.	Describe the picture.	Stem disgrifi-: disgrifiais i, disgrifiodd e		disgrifio ≈ DESCRIBE.
+V0178	to repeat		ailadrodd	verb					Allwch chi ailadrodd hynny?	Can you repeat that?	Stem ailadrodd-: ailadroddais i, ailadroddodd e		ail (again, second) + adrodd (tell) = tell again = REPEAT.
+V0179	to spell		sillafu	verb					Sut dych chi'n sillafu hynny?	How do you spell that?	Stem sillaf-: sillafais i, sillafodd e		sillafu ≈ SYLLABLE: SPELL it out.
+V0180	to translate		cyfieithu	verb					Allwch chi gyfieithu hwn?	Can you translate this?	Stem cyfieith-: cyfieithais i, cyfieithodd e		kuv-YAITH-ee: TRANSLATE into another IAITH (language).
+V0181	to mean		golygu	verb					Beth mae hynny'n ei olygu?	What does that mean?	Stem golyg-: golygodd e. Speech: beth yw ystyr...?		gol-UG-ee: "GOLLY, what does it MEAN?"
+V0182	to thank		diolch	verb					Diolch am bopeth.	Thanks for everything.	Stem diolch-: diolchais i, diolchodd e. diolch i = thank someone	thanks	DEE-olch: a child handed a new DOLL: "Diolch!" — THANK you.
+V0183	to apologise		ymddiheuro	verb					Ymddiheurodd e.	He apologised.	Stem ymddiheur-: ymddiheurais i, ymddiheurodd e		um-thee-HAI-ro: APOLOGISE to the HERO.
+V0184	to expect		disgwyl	verb					Dw i'n disgwyl galwad.	I'm expecting a call.	Stem disgwyli-: disgwyliais i, disgwyliodd e. Also = to wait (N: disgwyl = look)		DISS-goo-il: EXPECT a DISCO WHEEL.
+V0185	to belong		perthyn	verb					I bwy mae hwn yn perthyn?	Who does this belong to?	Short forms rare; use bod: mae e'n perthyn i. perthyn i = belong to; also be related to. perthynas = relationship / relative		PER-thin: BELONG to the PURR-THING (your cat).
+V0186	to add		ychwanegu	verb					Ychwanegwch halen.	Add salt.	Stem ychwaneg-: ychwanegais i, ychwanegodd e		uch-wan-EG-ee: the chef ADDS WAN (one) more EGG, then another.
+V0187	to join		ymuno â	phrase					Ymunais i â'r côr.	I joined the choir.	Stem ymun-: ymunais i â, ymunodd e â		ymuno from un (one) = become one = JOIN.
+V0188	to continue		parhau	verb					Parhewch.	Carry on.	Stem parha-: parhaodd e. Speech: cario ymlaen		PAR-high: the golfer CONTINUES, one under PAR and on a HIGH.
+V0189	to improve		gwella	verb					Mae dy Gymraeg di'n gwella.	Your Welsh is improving.	Stem gwell-: gwellais i, gwellodd e. Also = get better (from illness)		gwell (better) → gwella: get better = IMPROVE.
+V0190	to practise		ymarfer	verb					Dw i'n ymarfer bob dydd.	I practise every day.	Stem ymarfer-: ymarferais i, ymarferodd e		arfer (habit) → ymarfer: PRACTISE till it's a habit. fel arfer = usually.
+V0191	to study		astudio	verb					Astudiodd hi hanes.	She studied history.	Stem astudi-: astudiais i, astudiodd e		
+V0192	to hurry		brysio	verb				hastu	Brysiwch!	Hurry up!	Stem brysi-: brysiais i, brysiodd e. brysiwch! = hurry up! Also siapo hi (S)		BRUSS-yo: late for work, BRUSHING your teeth on the run — HURRY!
+V0193	to fetch		nôl	verb					Dw i'n mynd i nôl y plant.	I'm going to fetch the children.	Short forms rare: say Es i i nôl... or Wnes i nôl.... Not the same as 'nôl' = back		nôl = FETCH (go and get). Not the same as yn ôl = back.
 V0194	good		da	adj					Mae'r bwyd yn dda.	The food is good.	Comparative gwell, superlative gorau		DAH: DAD's big thumbs-up — GOOD job!
 V0195	bad		drwg	adj					Mae'r tywydd yn ddrwg.	The weather is bad.	Comparative gwaeth, superlative gwaethaf		DROOG: BAD DRUG.
 V0196	big		mawr	adj					Mae'r tŷ'n fawr.	The house is big.	Comparative mwy, superlative mwyaf		MOWR: a giant roaring "MORE! MORE!" — everything about him is BIG.
