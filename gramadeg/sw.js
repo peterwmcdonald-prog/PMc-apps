@@ -1,4 +1,6 @@
-const CACHE_NAME = 'gramadeg-v59';
+const CACHE_NAME = 'gramadeg-v60';
+// Memory pictures made on this phone wait here until GitHub Pages has them (kept across app updates).
+const IMG_CACHE = 'cymraeg-img';
 const APP_SHELL = [
   './',
   './index.html',
@@ -8,6 +10,7 @@ const APP_SHELL = [
   './words.js',
   './words.css',
   './trans.js',
+  './pics.js',
   './manifest.json',
   './theme.css',
   './icons/icon-192.png',
@@ -22,7 +25,7 @@ self.addEventListener('install', event => {
 
 self.addEventListener('activate', event => {
   event.waitUntil(
-    caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k))))
+    caches.keys().then(keys => Promise.all(keys.filter(k => k !== CACHE_NAME && k !== IMG_CACHE).map(k => caches.delete(k))))
   );
   self.clients.claim();
 });
@@ -37,7 +40,9 @@ self.addEventListener('fetch', event => {
         const copy = res.clone();
         caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
       }
-      return res;
+      if (res && res.status === 200) return res;
+      // Not on GitHub yet (e.g. a picture just made on this phone): use a cached copy if there is one.
+      return caches.match(event.request, {ignoreSearch: true}).then(hit => hit || res);
     }).catch(() => caches.match(event.request, {ignoreSearch: true}))
   );
 });

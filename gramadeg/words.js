@@ -343,7 +343,8 @@ function backHtml(w, dir){
   const head = dir === 'f'
     ? `<div class="w-recap"><b>${esc(w.en)}</b>${w.sense ? ' · ' + esc(w.sense) : ''}</div><hr><div class="w-big w-ans">${esc(w.cy)}</div>`
     : `<div class="w-recap"><b>${esc(w.cy)}</b></div><hr><div class="w-big w-ans">${esc(w.en)}</div>${w.sense ? `<div class="w-sense">${esc(w.sense)}</div>` : ''}${w.also ? `<div class="w-also">Also: ${esc(w.also)}</div>` : ''}`;
-  return pinkWrap(w, head + hook + chips + ns + ex + notes + check, true);
+  const pic = typeof picOpen === 'function' ? `<button class="w-picbtn" onclick="event.stopPropagation();picOpen('${w.id}')">🖼 ${w.img ? 'New picture' : 'Add a picture'}</button>` : '';
+  return pinkWrap(w, head + hook + pic + chips + ns + ex + notes + check, true);
 }
 function frontHtml(w, dir){
   return dir === 'f'
@@ -539,6 +540,7 @@ function wEdit(id, seed){
     <button class="btn" onclick="wSaveEdit(${id ? `'${id}'` : 'null'})">${id ? 'Save' : 'Add word'}</button>
     ${id ? info + `<div class="w-actions">
       ${w._edited ? `<button class="btn sm ghost" onclick="wRevert('${id}')">Undo my edits</button>` : ''}
+      ${typeof picOpen === 'function' ? `<button class="btn sm ghost" onclick="picOpen('${id}')">${w.img ? 'Change the memory picture' : 'Add a memory picture'}</button>` : ''}
       <button class="btn sm ghost" onclick="wForget('${id}')">Start this word again</button>
       <button class="btn sm ${w.status === 'Dropped' ? 'blue' : 'red'}" onclick="wDrop('${id}')">${w.status === 'Dropped' ? 'Put back in reviews' : 'Remove from reviews'}</button></div>
       <p class="w-dim">ID ${id}${w._edited ? ' · edited on this phone' : ''}${w._added ? ' · added on this phone' : ''}</p>` : '<p class="w-dim">New words go to the front of the new-card queue.</p>'}`,
