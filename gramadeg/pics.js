@@ -27,13 +27,13 @@ function picKeySheet(msg, then){
   <li>Go to <b>Get API key</b> → <b>Create API key</b> in that same project → <b>Copy</b>.</li>
   <li>Come back here, paste it in the box and tap <b>Save</b>.</li></ol>
   <a class="btn ghost" style="text-decoration:none" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Open Google AI Studio</a>
-  <input class="typein" id="pgKeyIn" style="font-size:15px;margin-top:12px" placeholder="AIza…" autocomplete="off" autocapitalize="off" spellcheck="false" value="">
+  <input class="typein" id="pgKeyIn" style="font-size:15px;margin-top:12px" placeholder="AQ.… or AIza…" autocomplete="off" autocapitalize="off" spellcheck="false" value="">
   <button class="btn blue" onclick="picKeySave(${then ? `'${esc(then)}'` : ''})">Save</button>
   <p style="font-size:13px;color:var(--dim)">The key stays on this phone only. Each set of three pictures costs about 10p.</p></div>`);
 }
 function picKeySave(then){
   const k = ($('pgKeyIn').value || '').trim();
-  if(!/^AIza[\w-]{30,}$/.test(k)){ toast('That doesn\'t look like a Google key (starts AIza)'); return; }
+  if(!/^(AIza[\w-]{30,}|AQ\.[\w.-]{20,})$/.test(k)){ toast('That doesn\'t look like a Google key (starts AQ. or AIza)'); return; }
   try{ localStorage.setItem(PGKEY, k); localStorage.removeItem(PGMODEL); }catch(e){ toast('Could not save on this phone'); return; }
   if(then) picOpen(then); else { closeSheet(); toast('Saved'); }
 }
