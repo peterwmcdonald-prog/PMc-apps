@@ -147,10 +147,13 @@ Use British English. Reply only by calling the scenes tool once.`;
 function picOpen(id){
   const w = wordOf(id); if(!w) return;
   if(!pgKey()) return picKeySheet('', id);
+  if(PIC && PIC.id !== id && PIC.busy){ const o = wordOf(PIC.id); if(!confirm(`Pictures for ${o ? o.cy : 'another word'} are still being drawn. Drop them and start on ${w.cy}?`)) return picDraw(); }
   if(!PIC || PIC.id !== id) PIC = {id, cands: [], prev: [], busy: false, gen: 0};
+  picStatus();
   if(!PIC.cands.length && !PIC.busy) return picMore();
   picDraw();
 }
+const picInReview = () => typeof WR !== 'undefined' && WR && document.getElementById('wreview') && document.getElementById('wreview').classList.contains('on');
 function picDraw(){
   if(!PIC) return; const w = wordOf(PIC.id); if(!w) return;
   const cell = (c, i) => c.url ? `<button class="p-cand" onclick="picUse(${i})"><img src="${c.url}" alt="${esc(c.caption)}">${c.caption ? `<small>${esc(c.caption)}</small>` : ''}</button>`
@@ -158,28 +161,42 @@ function picDraw(){
     : `<div class="p-cand p-wait"><div class="spin"></div><small>${c.caption ? esc(c.caption) : 'Drawing…'}</small></div>`;
   const body = PIC.cands.length ? `<p class="p-sub">Tap the one that sticks.</p><div class="p-grid">${PIC.cands.map(cell).join('')}</div>`
     : `<div class="xload"><div class="spin"></div><p>Thinking up three pictures…</p></div>`;
-  openSheet('Memory picture', `<span data-pic></span>${w.hook ? `<div class="p-hook">${esc(w.hook)}</div>` : ''}${body}
+  const hint = PIC.busy && picInReview() ? `<p class="p-sub">No need to wait: close this and carry on with your cards. Tap 🖼 at the top when they're ready.</p>` : '';
+  openSheet('Memory picture', `<span data-pic></span>${w.hook ? `<div class="p-hook">${esc(w.hook)}</div>` : ''}${hint}${body}
     <button class="btn ghost" onclick="picMore()" ${PIC.busy ? 'disabled' : ''}>None of these – make 3 more</button>
     ${w.img ? `<button class="btn ghost" onclick="picRemove('${w.id}')">Remove the current picture</button>` : ''}`, w.cy + ' · ' + w.en);
 }
 const picOpenNow = () => $('overlay').classList.contains('on') && !!$('sheet').querySelector('[data-pic]');
-async function picMore(){
-  if(!PIC || PIC.busy) return; const w = wordOf(PIC.id), gen = ++PIC.gen; if(!w) return;
-  PIC.prev = PIC.prev.concat(PIC.cands.map(c => c.scene)).slice(-12); PIC.cands.forEach(c => c.url && URL.revokeObjectURL(c.url));
-  PIC.cands = []; PIC.busy = true; picDraw();
-  try{
-    const sc = await picScenes(w, PIC.prev); if(gen !== PIC.gen) return;
-    PIC.cands = sc.map(s => Object.assign({}, s)); picDraw();
-    await Promise.all(PIC.cands.map(c => picDrawOne(c, gen)));
-    if(PIC.cands.every(c => c.err) && /key/i.test(PIC.cands[0].err)){ PIC.busy = false; return picKeySheet(PIC.cands[0].err, PIC.id); }
-  }catch(e){ PIC.cands = [{err: e.message || 'Something went wrong'}]; }
-  finally{ if(gen === PIC.gen){ PIC.busy = false; if(picOpenNow()) picDraw(); } }
+// Top-bar button in a review: shows while pictures are drawing, highlights when they are ready.
+function picStatus(){
+  const b = document.getElementById('wpic'); if(!b) return;
+  if(!PIC || (!PIC.busy && !PIC.cands.length)){ b.hidden = true; return; }
+  const ready = PIC.cands.filter(c => c.url).length, w = wordOf(PIC.id);
+  b.hidden = false; b.classList.toggle('ready', !PIC.busy && ready > 0);
+  b.innerHTML = PIC.busy ? `🖼 <span class="spin"></span>` : `🖼 ${ready ? 'Ready' : '!'}`;
+  b.setAttribute('aria-label', (PIC.busy ? 'Drawing pictures for ' : 'Pictures for ') + (w ? w.cy : ''));
 }
-async function picDrawOne(c, gen){
-  c.err = ''; const t0 = Date.now();
+function picFromBar(){ if(PIC) picOpen(PIC.id); }
+async function picMore(){
+  const P = PIC; if(!P || P.busy) return; const w = wordOf(P.id), gen = ++P.gen; if(!w) return;
+  const live = () => PIC === P && gen === P.gen;
+  P.prev = P.prev.concat(P.cands.map(c => c.scene)).slice(-12); P.cands.forEach(c => c.url && URL.revokeObjectURL(c.url));
+  P.cands = []; P.busy = true; picDraw(); picStatus();
+  try{
+    const sc = await picScenes(w, P.prev); if(!live()) return;
+    P.cands = sc.map(s => Object.assign({}, s)); if(picOpenNow()) picDraw();
+    await Promise.all(P.cands.map(c => picDrawOne(c, gen, P)));
+    if(live() && P.cands.every(c => c.err) && /key/i.test(P.cands[0].err)){ P.busy = false; picStatus(); return picKeySheet(P.cands[0].err, P.id); }
+  }catch(e){ P.cands = [{err: e.message || 'Something went wrong'}]; }
+  finally{ if(live()){ P.busy = false; picStatus();
+    if(picOpenNow()) picDraw();
+    else if(P.cands.some(c => c.url)) toast(picInReview() ? 'Pictures ready for ' + w.cy + ' – tap 🖼 at the top' : 'Pictures ready for ' + w.cy); } }
+}
+async function picDrawOne(c, gen, P){
+  P = P || PIC; c.err = ''; const t0 = Date.now();
   try{ const d = await gemDraw(P_STYLE + '\n\nScene: ' + c.scene); c.blob = await picShrink(d.b64, d.type); c.url = URL.createObjectURL(c.blob); }
   catch(e){ c.err = (e.message || 'Failed') + ' (' + Math.round((Date.now() - t0) / 1000) + ' s)'; if(e.key){ try{ localStorage.removeItem(PGMODEL); }catch(x){} } }
-  if(PIC && gen === PIC.gen && picOpenNow()) picDraw();
+  if(PIC === P && gen === P.gen && picOpenNow()) picDraw();
 }
 async function picRedo(i){ const c = PIC && PIC.cands[i]; if(!c || !c.scene || c.busy) return; c.busy = true; c.err = ''; picDraw(); await picDrawOne(c, PIC.gen); c.busy = false; if(picOpenNow()) picDraw(); }
 async function picUse(i){
@@ -189,12 +206,12 @@ async function picUse(i){
   wSetEdit(w.id, {img: name});
   const b64 = await new Promise(res => { const f = new FileReader(); f.onload = () => res(String(f.result).split(',')[1]); f.readAsDataURL(c.blob); });
   picQueue({name, b64, cy: w.cy});
-  PIC.cands.forEach(x => x.url && URL.revokeObjectURL(x.url)); PIC = null;
+  PIC.cands.forEach(x => x.url && URL.revokeObjectURL(x.url)); PIC = null; picStatus();
   closeSheet(); if(WR && WR.cur) wDraw();
   toast('Picture saved');
   picRetry(false);
 }
-function picRemove(id){ if(!confirm('Take the picture off this card?')) return; wSetEdit(id, {img: ''}); PIC = null; closeSheet(); if(WR && WR.cur) wDraw(); }
+function picRemove(id){ if(!confirm('Take the picture off this card?')) return; wSetEdit(id, {img: ''}); PIC = null; picStatus(); closeSheet(); if(WR && WR.cur) wDraw(); }
 
 /* ---------------- upload to PMc-apps (waits if it can't) ---------------- */
 function picPending(){ try{ const a = JSON.parse(localStorage.getItem(PPEND)); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
@@ -219,4 +236,5 @@ async function picRetry(manual){
   if(typeof settingsOpen === 'function' && settingsOpen()) openSettings();
 }
 window.addEventListener('online', () => picRetry(false));
+(function(){ const u = document.getElementById('wundo'); if(u && !document.getElementById('wpic')) u.insertAdjacentHTML('beforebegin', '<button class="w-picbar" id="wpic" hidden onclick="picFromBar()"></button>'); })();
 window.addEventListener('load', () => setTimeout(() => picRetry(false), 4000));
