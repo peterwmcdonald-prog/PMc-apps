@@ -40,7 +40,8 @@ function picKeySave(then){
 function picKeyForget(){ if(confirm('Remove the Google key from this phone?')){ try{ localStorage.removeItem(PGKEY); localStorage.removeItem(PGMODEL); }catch(e){} if(typeof openSettings === 'function') openSettings(); } }
 function picSettingsHtml(){
   const n = picPending().length;
-  return `<p>${pgKey() ? 'On. On the back of a word card, tap “Add a picture” for three to choose from.' : 'Not set up yet. Uses your Google AI Pro credits.'}${n ? ` <b>${n} picture${n === 1 ? '' : 's'} waiting to upload.</b>` : ''}</p>
+  let mod = ''; try{ mod = localStorage.getItem(PGMODEL) || ''; }catch(e){}
+  return `<p>${pgKey() ? 'On' + (mod ? ' (' + esc(mod) + ')' : '') + '. On the back of a word card, tap “Add a picture” for three to choose from.' : 'Not set up yet. Uses your Google AI Pro credits.'}${n ? ` <b>${n} picture${n === 1 ? '' : 's'} waiting to upload.</b>` : ''}</p>
     ${pgKey() ? `<button class="btn ghost" onclick="picKeySheet()">Change key</button><button class="btn ghost" onclick="picKeyForget()">Remove key</button>` : `<button class="btn blue" onclick="picKeySheet()">Set up</button>`}
     ${n ? `<button class="btn ghost" onclick="picRetry(true)">Upload waiting pictures</button>` : ''}`;
 }
@@ -74,10 +75,12 @@ async function gemDraw(prompt){
     if(!model){ if(!listed){ listed = true; list = await gemModels(); continue; } break; }
     const body = {contents: [{role: 'user', parts: [{text: prompt}]}], generationConfig: {responseModalities: mods, imageConfig: {aspectRatio: '1:1'}}};
     let r, j;
-    try{ r = await timed(GEM + 'models/' + encodeURIComponent(model) + ':generateContent', {method: 'POST', headers: {'content-type': 'application/json', 'x-goog-api-key': pgKey()}, body: JSON.stringify(body)}, 120000); j = await r.json().catch(() => ({})); }
-    catch(e){ throw new Error('No connection, or Google took too long. Try again.'); }
+    for(let a = 0; ; a++){   // one quiet retry if the phone drops the connection
+      try{ ({r, j} = await gemSend(model, body)); break; }
+      catch(e){ if(a >= 1) throw new Error('No connection, or Google took too long. Try again.'); }
+    }
     if(r.ok){
-      const parts = ((((j.candidates || [])[0] || {}).content || {}).parts) || [], im = parts.find(p => p.inlineData || p.inline_data);
+      const parts = j.parts || [], im = parts.find(p => p.inlineData || p.inline_data);
       if(!im){ const why = ((j.candidates || [])[0] || {}).finishReason || (j.promptFeedback && j.promptFeedback.blockReason) || 'no picture'; throw new Error('Google drew nothing (' + why + ').'); }
       try{ localStorage.setItem(PGMODEL, model); }catch(e){}
       const d = im.inlineData || im.inline_data; return {b64: d.data, type: d.mimeType || d.mime_type || 'image/png'};
@@ -88,6 +91,26 @@ async function gemDraw(prompt){
     throw gemErr(r, j);
   }
   throw new Error('No Google picture model worked: ' + (tried.join(', ') || 'none found') + '.');
+}
+// Streamed, so the phone sees data arriving: iPhone drops a request that stays silent for about a minute.
+// Gives up only after 90 seconds with nothing arriving, or 3 minutes in all. Returns {r, j}; on success
+// j.parts holds every part from every chunk.
+async function gemSend(model, body){
+  const c = new AbortController(); let idle; const poke = () => { clearTimeout(idle); idle = setTimeout(() => c.abort(), 90000); };
+  const cap = setTimeout(() => c.abort(), 180000); poke();
+  try{
+    const r = await fetch(GEM + 'models/' + encodeURIComponent(model) + ':streamGenerateContent?alt=sse', {method: 'POST', headers: {'content-type': 'application/json', 'x-goog-api-key': pgKey()}, body: JSON.stringify(body), signal: c.signal});
+    if(!r.ok){ let j = await r.json().catch(() => ({})); if(Array.isArray(j)) j = j[0] || {}; return {r, j}; }
+    const j = {parts: [], candidates: []}; let buf = '';
+    const take = line => { if(!line.startsWith('data:')) return; let e; try{ e = JSON.parse(line.slice(5)); }catch(x){ return; }
+      const cd = (e.candidates || [])[0]; if(cd){ ((cd.content || {}).parts || []).forEach(p => j.parts.push(p)); if(cd.finishReason) j.candidates = [{finishReason: cd.finishReason}]; }
+      if(e.promptFeedback) j.promptFeedback = e.promptFeedback; };
+    const rd = r.body.getReader(), dec = new TextDecoder();
+    for(;;){ const x = await rd.read(); if(x.done) break; poke(); buf += dec.decode(x.value, {stream: true});
+      const lines = buf.split('\n'); buf = lines.pop(); lines.forEach(take); }
+    take(buf.trim());
+    return {r, j};
+  } finally { clearTimeout(idle); clearTimeout(cap); }
 }
 // 512 × 512, WebP where the phone can make it (iPhone Safari can't, so JPEG there).
 function picShrink(b64, type){ return new Promise((res, rej) => { const img = new Image();
@@ -115,7 +138,7 @@ Rules for each scene:
 Use British English. Reply only by calling the scenes tool once.`;
   const msg = `Welsh: ${w.cy}\nEnglish: ${w.en}${w.sense ? ' (' + w.sense + ')' : ''}\nWord class: ${w.type || ''}\nMemory hook (${w.hk || 'none'}): ${w.hook || '(none yet: invent a sound-alike)'}${w.notes ? '\nNotes: ' + w.notes : ''}`
     + (prev.length ? `\n\nHe has already seen and turned down these ideas; give three new, different ones:\n- ${prev.join('\n- ')}` : '');
-  const j = await aiCall({max_tokens: 2000, system: sys, messages: [{role: 'user', content: msg}], tools: [tool], tool_choice: {type: 'auto'}});
+  const j = await aiCall({max_tokens: 2000, system: sys, messages: [{role: 'user', content: msg}], tools: [tool], tool_choice: {type: 'auto'}}, {prefer: /sonnet/i, cap: 60000});   // Sonnet: much quicker than Opus for this
   const t = (j.content || []).find(c => c.type === 'tool_use'), s = t && t.input && t.input.scenes;
   return Array.isArray(s) && s.length ? s.slice(0, 3).map(x => ({scene: String(x.scene || ''), caption: String(x.caption || '')})) : fallback();
 }
@@ -131,7 +154,7 @@ function picOpen(id){
 function picDraw(){
   if(!PIC) return; const w = wordOf(PIC.id); if(!w) return;
   const cell = (c, i) => c.url ? `<button class="p-cand" onclick="picUse(${i})"><img src="${c.url}" alt="${esc(c.caption)}">${c.caption ? `<small>${esc(c.caption)}</small>` : ''}</button>`
-    : c.err ? `<div class="p-cand p-err"><small>${esc(c.err)}</small></div>`
+    : c.err ? `<button class="p-cand p-err" onclick="picRedo(${i})" ${c.scene ? '' : 'disabled'}><small>${esc(c.err)}${c.scene ? '<br><b>Tap to try this one again</b>' : ''}</small></button>`
     : `<div class="p-cand p-wait"><div class="spin"></div><small>${c.caption ? esc(c.caption) : 'Drawing…'}</small></div>`;
   const body = PIC.cands.length ? `<p class="p-sub">Tap the one that sticks.</p><div class="p-grid">${PIC.cands.map(cell).join('')}</div>`
     : `<div class="xload"><div class="spin"></div><p>Thinking up three pictures…</p></div>`;
@@ -147,15 +170,18 @@ async function picMore(){
   try{
     const sc = await picScenes(w, PIC.prev); if(gen !== PIC.gen) return;
     PIC.cands = sc.map(s => Object.assign({}, s)); picDraw();
-    await Promise.all(PIC.cands.map(async c => {
-      try{ const d = await gemDraw(P_STYLE + '\n\nScene: ' + c.scene); c.blob = await picShrink(d.b64, d.type); c.url = URL.createObjectURL(c.blob); }
-      catch(e){ c.err = e.message || 'Failed'; if(e.key){ try{ localStorage.removeItem(PGMODEL); }catch(x){} } }
-      if(gen === PIC.gen && picOpenNow()) picDraw();
-    }));
+    await Promise.all(PIC.cands.map(c => picDrawOne(c, gen)));
     if(PIC.cands.every(c => c.err) && /key/i.test(PIC.cands[0].err)){ PIC.busy = false; return picKeySheet(PIC.cands[0].err, PIC.id); }
   }catch(e){ PIC.cands = [{err: e.message || 'Something went wrong'}]; }
   finally{ if(gen === PIC.gen){ PIC.busy = false; if(picOpenNow()) picDraw(); } }
 }
+async function picDrawOne(c, gen){
+  c.err = ''; const t0 = Date.now();
+  try{ const d = await gemDraw(P_STYLE + '\n\nScene: ' + c.scene); c.blob = await picShrink(d.b64, d.type); c.url = URL.createObjectURL(c.blob); }
+  catch(e){ c.err = (e.message || 'Failed') + ' (' + Math.round((Date.now() - t0) / 1000) + ' s)'; if(e.key){ try{ localStorage.removeItem(PGMODEL); }catch(x){} } }
+  if(PIC && gen === PIC.gen && picOpenNow()) picDraw();
+}
+async function picRedo(i){ const c = PIC && PIC.cands[i]; if(!c || !c.scene || c.busy) return; c.busy = true; c.err = ''; picDraw(); await picDrawOne(c, PIC.gen); c.busy = false; if(picOpenNow()) picDraw(); }
 async function picUse(i){
   const c = PIC && PIC.cands[i]; if(!c || !c.blob) return; const w = wordOf(PIC.id); if(!w) return;
   const ext = c.blob.type === 'image/webp' ? 'webp' : 'jpg', name = w.id + '-' + Date.now().toString(36) + '.' + ext;
