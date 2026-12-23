@@ -1,4 +1,4 @@
-const CACHE_NAME = 'round-builder-v1';
+const CACHE_NAME = 'round-builder-v2';
 const APP_SHELL = ['./', './index.html', './app.js', './worker.js', './data.bin', './lib/three.min.js', './icons/apple-touch-icon.png', './icons/icon-192.png'];
 
 self.addEventListener('install', event => {
