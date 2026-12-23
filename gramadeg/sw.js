@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gramadeg-v62';
+const CACHE_NAME = 'gramadeg-v63';
 // Memory pictures made on this phone wait here until GitHub Pages has them (kept across app updates).
 const IMG_CACHE = 'cymraeg-img';
 const APP_SHELL = [
