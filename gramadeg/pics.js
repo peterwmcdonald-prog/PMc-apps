@@ -6,15 +6,17 @@
    memory hook into three different scenes; Gemini (Peter's Google key) draws them in one
    fixed cartoon style. Peter picks one, or asks for three more.
    The chosen picture is shrunk to 512 px and:
-     - shown at once from this phone's picture cache (cache 'cymraeg-img', kept by sw.js),
+     - kept in this phone's picture cache (cache 'cymraeg-img', kept by sw.js),
      - set as the word's `img` (an edit, so it rides in the GitHub backup),
-     - committed to gramadeg/img/ in PMc-apps with the GitHub key, so every device gets it.
-   If the commit fails (no signal, or the key can't write to PMc-apps) it waits in
-   localStorage 'cymraeg-img-pending' and is retried when the app opens or comes online.
+     - saved to cymraeg/pictures/ in the private backup repo (pmc-data) with the backup key.
+   If the upload fails (no signal) it waits in localStorage 'cymraeg-img-pending' and is
+   retried when the app opens or comes online.
+   Showing one: memory, then the phone's cache, then the upload queue, then pmc-data.
+   Until 24 Dec 2026 pictures were sent to PMc-apps, which the key can't write to, so none arrived.
    Keys stay on this phone; neither is in the backups.
    ===================================================================== */
 const PGKEY = 'cymraeg-gemini', PGMODEL = 'cymraeg-gemini-model', PPEND = 'cymraeg-img-pending', PCACHE = 'cymraeg-img';
-const P_REPO = 'peterwmcdonald-prog/PMc-apps', P_DIR = 'gramadeg/img/', GEM = 'https://generativelanguage.googleapis.com/v1beta/';
+const P_DIR = 'cymraeg/pictures/', GEM = 'https://generativelanguage.googleapis.com/v1beta/';
 const P_STYLE = `Flat cartoon illustration for a language-learning flashcard. Thick clean black outlines, bright simple flat colours (no more than six), plain white background, square format. One clear scene with one or two characters or objects, large in the frame, easy to read on a small phone screen. Friendly and a little silly. No text, letters, numbers, labels or speech-bubble words anywhere in the image; symbols such as arrows, ticks, stars or sound lines are fine.`;
 const pgKey = () => { try{ return localStorage.getItem(PGKEY) || ''; }catch(e){ return ''; } };
 let PIC = null;   // {id, cands:[{scene, caption, blob, url, err}], prev:[scenes], busy, gen}
@@ -147,10 +149,13 @@ Use British English. Reply only by calling the scenes tool once.`;
 function picOpen(id){
   const w = wordOf(id); if(!w) return;
   if(!pgKey()) return picKeySheet('', id);
+  if(PIC && PIC.id !== id && PIC.busy){ const o = wordOf(PIC.id); if(!confirm(`Pictures for ${o ? o.cy : 'another word'} are still being drawn. Drop them and start on ${w.cy}?`)) return picDraw(); }
   if(!PIC || PIC.id !== id) PIC = {id, cands: [], prev: [], busy: false, gen: 0};
+  picStatus();
   if(!PIC.cands.length && !PIC.busy) return picMore();
   picDraw();
 }
+const picInReview = () => typeof WR !== 'undefined' && WR && document.getElementById('wreview') && document.getElementById('wreview').classList.contains('on');
 function picDraw(){
   if(!PIC) return; const w = wordOf(PIC.id); if(!w) return;
   const cell = (c, i) => c.url ? `<button class="p-cand" onclick="picUse(${i})"><img src="${c.url}" alt="${esc(c.caption)}">${c.caption ? `<small>${esc(c.caption)}</small>` : ''}</button>`
@@ -158,65 +163,126 @@ function picDraw(){
     : `<div class="p-cand p-wait"><div class="spin"></div><small>${c.caption ? esc(c.caption) : 'Drawing…'}</small></div>`;
   const body = PIC.cands.length ? `<p class="p-sub">Tap the one that sticks.</p><div class="p-grid">${PIC.cands.map(cell).join('')}</div>`
     : `<div class="xload"><div class="spin"></div><p>Thinking up three pictures…</p></div>`;
-  openSheet('Memory picture', `<span data-pic></span>${w.hook ? `<div class="p-hook">${esc(w.hook)}</div>` : ''}${body}
+  const hint = PIC.busy && picInReview() ? `<p class="p-sub">No need to wait: close this and carry on with your cards. Tap 🖼 at the top when they're ready.</p>` : '';
+  openSheet('Memory picture', `<span data-pic></span>${w.hook ? `<div class="p-hook">${esc(w.hook)}</div>` : ''}${hint}${body}
     <button class="btn ghost" onclick="picMore()" ${PIC.busy ? 'disabled' : ''}>None of these – make 3 more</button>
     ${w.img ? `<button class="btn ghost" onclick="picRemove('${w.id}')">Remove the current picture</button>` : ''}`, w.cy + ' · ' + w.en);
 }
 const picOpenNow = () => $('overlay').classList.contains('on') && !!$('sheet').querySelector('[data-pic]');
-async function picMore(){
-  if(!PIC || PIC.busy) return; const w = wordOf(PIC.id), gen = ++PIC.gen; if(!w) return;
-  PIC.prev = PIC.prev.concat(PIC.cands.map(c => c.scene)).slice(-12); PIC.cands.forEach(c => c.url && URL.revokeObjectURL(c.url));
-  PIC.cands = []; PIC.busy = true; picDraw();
-  try{
-    const sc = await picScenes(w, PIC.prev); if(gen !== PIC.gen) return;
-    PIC.cands = sc.map(s => Object.assign({}, s)); picDraw();
-    await Promise.all(PIC.cands.map(c => picDrawOne(c, gen)));
-    if(PIC.cands.every(c => c.err) && /key/i.test(PIC.cands[0].err)){ PIC.busy = false; return picKeySheet(PIC.cands[0].err, PIC.id); }
-  }catch(e){ PIC.cands = [{err: e.message || 'Something went wrong'}]; }
-  finally{ if(gen === PIC.gen){ PIC.busy = false; if(picOpenNow()) picDraw(); } }
+// Top-bar button in a review: shows while pictures are drawing, highlights when they are ready.
+function picStatus(){
+  const b = document.getElementById('wpic'); if(!b) return;
+  if(!PIC || (!PIC.busy && !PIC.cands.length)){ b.hidden = true; return; }
+  const ready = PIC.cands.filter(c => c.url).length, w = wordOf(PIC.id);
+  b.hidden = false; b.classList.toggle('ready', !PIC.busy && ready > 0);
+  b.innerHTML = PIC.busy ? `🖼 <span class="spin"></span>` : `🖼 ${ready ? 'Ready' : '!'}`;
+  b.setAttribute('aria-label', (PIC.busy ? 'Drawing pictures for ' : 'Pictures for ') + (w ? w.cy : ''));
 }
-async function picDrawOne(c, gen){
-  c.err = ''; const t0 = Date.now();
+function picFromBar(){ if(PIC) picOpen(PIC.id); }
+async function picMore(){
+  const P = PIC; if(!P || P.busy) return; const w = wordOf(P.id), gen = ++P.gen; if(!w) return;
+  const live = () => PIC === P && gen === P.gen;
+  P.prev = P.prev.concat(P.cands.map(c => c.scene)).slice(-12); P.cands.forEach(c => c.url && URL.revokeObjectURL(c.url));
+  P.cands = []; P.busy = true; picDraw(); picStatus();
+  try{
+    const sc = await picScenes(w, P.prev); if(!live()) return;
+    P.cands = sc.map(s => Object.assign({}, s)); if(picOpenNow()) picDraw();
+    await Promise.all(P.cands.map(c => picDrawOne(c, gen, P)));
+    if(live() && P.cands.every(c => c.err) && /key/i.test(P.cands[0].err)){ P.busy = false; picStatus(); return picKeySheet(P.cands[0].err, P.id); }
+  }catch(e){ P.cands = [{err: e.message || 'Something went wrong'}]; }
+  finally{ if(live()){ P.busy = false; picStatus();
+    if(picOpenNow()) picDraw();
+    else if(P.cands.some(c => c.url)) toast(picInReview() ? 'Pictures ready for ' + w.cy + ' – tap 🖼 at the top' : 'Pictures ready for ' + w.cy); } }
+}
+async function picDrawOne(c, gen, P){
+  P = P || PIC; c.err = ''; const t0 = Date.now();
   try{ const d = await gemDraw(P_STYLE + '\n\nScene: ' + c.scene); c.blob = await picShrink(d.b64, d.type); c.url = URL.createObjectURL(c.blob); }
   catch(e){ c.err = (e.message || 'Failed') + ' (' + Math.round((Date.now() - t0) / 1000) + ' s)'; if(e.key){ try{ localStorage.removeItem(PGMODEL); }catch(x){} } }
-  if(PIC && gen === PIC.gen && picOpenNow()) picDraw();
+  if(PIC === P && gen === P.gen && picOpenNow()) picDraw();
 }
 async function picRedo(i){ const c = PIC && PIC.cands[i]; if(!c || !c.scene || c.busy) return; c.busy = true; c.err = ''; picDraw(); await picDrawOne(c, PIC.gen); c.busy = false; if(picOpenNow()) picDraw(); }
 async function picUse(i){
   const c = PIC && PIC.cands[i]; if(!c || !c.blob) return; const w = wordOf(PIC.id); if(!w) return;
   const ext = c.blob.type === 'image/webp' ? 'webp' : 'jpg', name = w.id + '-' + Date.now().toString(36) + '.' + ext;
-  try{ const cache = await caches.open(PCACHE); await cache.put(new URL('img/' + name, location.href).href, new Response(c.blob, {headers: {'content-type': c.blob.type}})); }catch(e){}
+  picRemember(name, c.blob); await picStore(name, c.blob);
   wSetEdit(w.id, {img: name});
   const b64 = await new Promise(res => { const f = new FileReader(); f.onload = () => res(String(f.result).split(',')[1]); f.readAsDataURL(c.blob); });
   picQueue({name, b64, cy: w.cy});
-  PIC.cands.forEach(x => x.url && URL.revokeObjectURL(x.url)); PIC = null;
+  PIC.cands.forEach(x => x.url && URL.revokeObjectURL(x.url)); PIC = null; picStatus();
   closeSheet(); if(WR && WR.cur) wDraw();
   toast('Picture saved');
   picRetry(false);
 }
-function picRemove(id){ if(!confirm('Take the picture off this card?')) return; wSetEdit(id, {img: ''}); PIC = null; closeSheet(); if(WR && WR.cur) wDraw(); }
+function picRemove(id){ if(!confirm('Take the picture off this card?')) return; wSetEdit(id, {img: ''}); PIC = null; picStatus(); closeSheet(); if(WR && WR.cur) wDraw(); }
 
 /* ---------------- upload to PMc-apps (waits if it can't) ---------------- */
 function picPending(){ try{ const a = JSON.parse(localStorage.getItem(PPEND)); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function picSetPending(a){ try{ localStorage.setItem(PPEND, JSON.stringify(a)); return true; }catch(e){ return false; } }
 function picQueue(item){ if(!picSetPending(picPending().filter(x => x.name !== item.name).concat(item))) toast('Phone storage full: this picture is on this phone only'); }
+// Base cards' drawings (V0156.svg …) ship with the app; pictures made on the phone are ID-stamp.jpg/webp.
+const picIsOwn = name => /^[\w-]+-[a-z0-9]+\.(jpg|webp)$/.test(name || '');
+const PMEM = {}, PLOAD = {};   // name -> object URL; name -> load in progress
+const picKeyUrl = name => new URL('img/' + name, location.href).href;
+const picType = name => /\.webp$/.test(name) ? 'image/webp' : 'image/jpeg';
+function picRemember(name, blob){ return PMEM[name] || (PMEM[name] = URL.createObjectURL(blob)); }
+async function picStore(name, blob){   // stored as plain bytes, not a Blob, which iPhone can lose track of
+  try{ const cache = await caches.open(PCACHE); await cache.put(picKeyUrl(name), new Response(await blob.arrayBuffer(), {headers: {'content-type': picType(name)}})); return true; }catch(e){ return false; } }
+async function picFromPhone(name){
+  try{ const hit = await (await caches.open(PCACHE)).match(picKeyUrl(name)); if(hit){ const buf = await hit.arrayBuffer(); if(buf.byteLength) return new Blob([buf], {type: picType(name)}); } }catch(e){}
+  const q = picPending().find(x => x.name === name); if(!q) return null;
+  try{ const s = atob(q.b64), by = new Uint8Array(s.length); for(let i = 0; i < s.length; i++) by[i] = s.charCodeAt(i);
+    const blob = new Blob([by], {type: picType(name)}); await picStore(name, blob); return blob; }catch(e){ return null; }
+}
+async function picFromGitHub(name){
+  const g = ghCfg(); if(!g.tok || !g.repo) throw new Error('none');
+  const r = await timed(GH_API + '/repos/' + g.repo + '/contents/' + P_DIR + name, {headers: ghHead(g.tok, 'application/vnd.github.raw+json'), cache: 'no-store'}, 30000);
+  if(r.status === 404) throw new Error('none'); if(!r.ok) throw new Error('net');
+  const blob = new Blob([await r.arrayBuffer()], {type: picType(name)}); await picStore(name, blob); return blob;
+}
+function picLoad(name){   // -> object URL; rejects with 'none' (no copy anywhere) or a network error
+  if(PMEM[name]) return Promise.resolve(PMEM[name]);
+  return PLOAD[name] || (PLOAD[name] = (async () => picRemember(name, await picFromPhone(name) || await picFromGitHub(name)))().finally(() => { delete PLOAD[name]; }));
+}
+// The picture on the back of a card. Own pictures are filled in by picFill() once the card is on screen.
+function picImg(name){
+  if(!picIsOwn(name)) return `<img class="w-img" src="img/${esc(name)}" alt="">`;
+  return PMEM[name] ? `<img class="w-img" src="${PMEM[name]}" alt="">` : `<div class="w-img w-imgwait" data-own="${esc(name)}"><div class="spin"></div></div>`;
+}
+function picFill(){
+  document.querySelectorAll('.w-img[data-own]').forEach(async el => {
+    const name = el.dataset.own; el.removeAttribute('data-own');
+    try{ const url = await picLoad(name); if(!el.isConnected) return; const im = new Image(); im.className = 'w-img'; im.alt = ''; im.src = url; el.replaceWith(im); }
+    catch(e){ if(el.isConnected){ el.className = 'w-imgmiss'; el.textContent = e.message === 'none' ? 'This picture was lost. Tap “New picture” to make another.' : 'Picture not loaded: no connection.'; } }
+  });
+}
+// Quietly bring down any pictures this phone is missing (e.g. after a reinstall), so cards show them at once.
+async function picWarm(){
+  if(typeof WORDS === 'undefined' || !WORDS) return;
+  for(const n of [...new Set(WORDS.map(w => w.img).filter(picIsOwn))]){ try{ if(!PMEM[n] && !await picFromPhone(n)) await picFromGitHub(n); }catch(e){ if(e.message !== 'none') return; } }
+}
 let PIC_UP = false;
 async function picRetry(manual){
   const list = picPending(); if(!list.length || PIC_UP) return; if(navigator.onLine === false){ if(manual) toast('No signal'); return; }
   const g = typeof ghCfg === 'function' ? ghCfg() : {};
-  if(!g.tok){ if(manual) toast('Connect GitHub backup first (Settings)'); return; }
+  if(!g.tok || !g.repo){ if(manual) toast('Connect GitHub backup first (Settings)'); return; }
   PIC_UP = true; let ok = 0, why = '';
   try{
     for(const it of list){
-      let r; try{ r = await timed(GH_API + '/repos/' + P_REPO + '/contents/' + P_DIR + it.name, {method: 'PUT', headers: ghHead(g.tok), cache: 'no-store',
-        body: JSON.stringify({message: 'Cymraeg: memory picture for ' + it.cy, content: it.b64})}, 45000); }catch(e){ why = 'net'; break; }
-      if(r.ok || r.status === 422){ ok++; picSetPending(picPending().filter(x => x.name !== it.name)); continue; }   // 422 = already there
+      const put = () => timed(GH_API + '/repos/' + g.repo + '/contents/' + P_DIR + it.name, {method: 'PUT', headers: ghHead(g.tok), cache: 'no-store',
+        body: JSON.stringify({message: 'Cymraeg: memory picture for ' + it.cy, content: it.b64})}, 45000);
+      let r; try{
+        for(let a = 0; a < 4; a++){   // 409 = a backup was being saved at the same moment
+          for(let n = 0; n < 60 && GH_BUSY; n++) await new Promise(z => setTimeout(z, 500));
+          r = await put(); if(r.status !== 409) break; await new Promise(z => setTimeout(z, 1000 * (a + 1))); }
+      }catch(e){ why = 'net'; break; }
+      if(r.ok || (r.status === 422 && /sha/i.test(await r.text().catch(() => '')))){ ok++; picSetPending(picPending().filter(x => x.name !== it.name)); continue; }   // 422 = already there
       why = (r.status === 401 || r.status === 403 || r.status === 404) ? 'key' : 'other'; break;
     }
   } finally { PIC_UP = false; }
-  if(why === 'key') toast('Picture saved on this phone. To share it to your other devices, give your GitHub key access to PMc-apps');
+  if(why === 'key') toast('Picture kept on this phone, but GitHub refused the backup key. Check Settings → GitHub backup');
   else if(manual) toast(ok ? 'Uploaded ' + ok : why === 'net' ? 'No connection – try again' : 'GitHub upload failed – try later');
   if(typeof settingsOpen === 'function' && settingsOpen()) openSettings();
 }
 window.addEventListener('online', () => picRetry(false));
-window.addEventListener('load', () => setTimeout(() => picRetry(false), 4000));
+(function(){ const u = document.getElementById('wundo'); if(u && !document.getElementById('wpic')) u.insertAdjacentHTML('beforebegin', '<button class="w-picbar" id="wpic" hidden onclick="picFromBar()"></button>'); })();
+window.addEventListener('load', () => setTimeout(() => picRetry(false).then(picWarm), 4000));

@@ -335,7 +335,7 @@ const welshMinsToday = () => Math.floor((secsOn(today()) + wSecs(today()) + (typ
 function pinkWrap(w, html, allow){ return allow && w.g === 'f' ? `<div class="w-card w-fem"><div class="w-ribbon">♀ feminine · benywaidd</div>${html}</div>` : `<div class="w-card">${html}</div>`; }
 function backHtml(w, dir){
   const chips = `<div class="w-chips"><span class="w-chip">${esc(TYPE_LABEL[w.type] || w.type || '')}</span>${w.g ? `<span class="w-chip w-g-${esc(w.g)}">${{m:'masculine', f:'feminine', pl:'plural noun'}[w.g] || esc(w.g)}</span>` : ''}${w.pl ? `<span class="w-chip">pl. ${esc(w.pl)}</span>` : ''}</div>`;
-  const hook = w.hook ? `<div class="w-hook w-hk-${esc(w.hk || 'sound')}">${w.img ? `<img class="w-img" src="img/${esc(w.img)}" alt="" loading="lazy">` : ''}<span>${{sound:'🔊', link:'🔗', cue:'🔤'}[w.hk] || '💡'} ${esc(HOOK_NAME[w.hk] || 'Memory hook')}</span>${esc(w.hook)}</div>` : '';
+  const hook = w.hook ? `<div class="w-hook w-hk-${esc(w.hk || 'sound')}">${w.img && typeof picImg === 'function' ? picImg(w.img) : ''}<span>${{sound:'🔊', link:'🔗', cue:'🔤'}[w.hk] || '💡'} ${esc(HOOK_NAME[w.hk] || 'Memory hook')}</span>${esc(w.hook)}</div>` : w.img && typeof picImg === 'function' ? picImg(w.img) : '';
   const ns = (w.n ? `<div class="w-ns">North: ${esc(w.n)}</div>` : '') + (w.s ? `<div class="w-ns">South: ${esc(w.s)}</div>` : '');
   const ex = w.exCy ? `<div class="w-ex"><div>${esc(w.exCy)}</div><small>${esc(w.exEn || '')}</small></div>` : '';
   const notes = w.notes ? `<div class="w-notes">${esc(w.notes)}</div>` : '';
@@ -356,14 +356,14 @@ function wDraw(){
   const kind = c.st === 0 ? 'n' : c.st === 2 ? 'r' : 'l', prac = wPrac();
   if(prac){ $('wcounts').innerHTML = `<span class="w-prac">${WR.mode === 'hard' ? 'Hardest words' : 'Lucky dip'} · ${WR.list.length + 1} left</span>`; $('wundo').disabled = !WR.undo.length;
     if(!w){ WR.cur = null; if(!wPick()) return wFinish(); return wDraw(); }
-    $('wbody').innerHTML = `<div class="w-stage" onclick="wFlip()"><span class="w-tag w-tag-p">Practice</span>${WR.flipped ? backHtml(w, dir) : frontHtml(w, dir)}</div>`;
+    $('wbody').innerHTML = `<div class="w-stage" onclick="wFlip()"><span class="w-tag w-tag-p">Practice</span>${WR.flipped ? backHtml(w, dir) : frontHtml(w, dir)}</div>`; if(WR.flipped && typeof picFill === 'function') picFill();
     $('wfoot').innerHTML = WR.flipped ? `<div class="w-grades w-grades2"><button class="w-gr w-gr1" onclick="wAnswer(1)">Missed it</button><button class="w-gr w-gr3" onclick="wAnswer(3)">Got it</button></div>` : `<button class="btn blue" onclick="wFlip()">Show answer</button>`;
     return; }
   $('wcounts').innerHTML = `<span class="wn ${kind === 'n' ? 'on' : ''}">${rem.n + (kind === 'n' ? 1 : 0)}</span><span class="wl ${kind === 'l' ? 'on' : ''}">${rem.l}</span><span class="wr ${kind === 'r' ? 'on' : ''}">${rem.r + (kind === 'r' ? 1 : 0)}</span>`;
   $('wundo').disabled = !WR.undo.length;
   if(!w){ WR.cur = null; if(!wPick()) return wFinish(); return wDraw(); }
   const tag = c.st === 0 ? '<span class="w-tag w-tag-n">New</span>' : c.st === 2 ? (WR.mode === 'ahead' ? '<span class="w-tag w-tag-p">Early review</span>' : '') : `<span class="w-tag w-tag-l">${c.st === 3 ? 'Relearning' : 'Learning'}</span>`;
-  $('wbody').innerHTML = `<div class="w-stage" onclick="wFlip()">${tag}${WR.flipped ? backHtml(w, dir) : frontHtml(w, dir)}</div>`;
+  $('wbody').innerHTML = `<div class="w-stage" onclick="wFlip()">${tag}${WR.flipped ? backHtml(w, dir) : frontHtml(w, dir)}</div>`; if(WR.flipped && typeof picFill === 'function') picFill();
   if(!WR.flipped){ $('wfoot').innerHTML = `<button class="btn blue" onclick="wFlip()">Show answer</button>`; return; }
   const now = Date.now(), o = outcomes(k, now, WR.mode === 'ahead'), lab = ['Again', 'Hard', 'Good', 'Easy'];
   $('wfoot').innerHTML = `<div class="w-grades">${o.map((x, i) => `<button class="w-gr w-gr${i + 1}" onclick="wAnswer(${i + 1})"><small>${fmtWait(x, now)}</small>${lab[i]}</button>`).join('')}</div>`;
