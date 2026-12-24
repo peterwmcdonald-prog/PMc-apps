@@ -1,12 +1,12 @@
 /* Turns a newsletter email into plain reading text. Everything is rebuilt from an allowed list of tags,
    so no scripts, styles, tracking pixels or buttons get through. Bump CLEAN_VER after changing it:
    the phone then fetches and re-cleans pieces that have no highlights. */
-const CLEAN_VER = 1;
+const CLEAN_VER = 2;
 const cleanMail = (() => {
   const INLINE = {A:1,STRONG:1,B:1,EM:1,I:1,U:1,S:1,SPAN:1,CODE:1,SUP:1,SUB:1,SMALL:1,FONT:1,MARK:1,LABEL:1,TIME:1,ABBR:1,CITE:1,Q:1,DEL:1,INS:1,WBR:1};
   const DROP = 'script,style,head,title,meta,link,svg,button,input,form,iframe,object,embed,noscript,template,video,audio,select,textarea';
-  const SUBSTACK_DROP = '.subscription-widget-wrap,.subscription-widget,.button-wrapper,.captioned-button-wrap,.cta-box,.post-cta,.paywall,.preamble,.postscript,.footer,.header-anchor-post,.email-button-outline,.email-ufi-2-top,.email-ufi-2-bottom,.post-header,.referrals-cta-text';
-  const JUNK = /^(subscribed?|subscribe (now|here)|share( this post)?|like|comments?|leave a comment|restack|read in app|refer a friend|upgrade to paid|unsubscribe\.?|stop this email\.?|invite friends|give a gift subscription|view (this email )?in (your )?browser|view online|read online|forwarded this email\?.*|·|∙|\||\.)$/i;
+  const SUBSTACK_DROP = '.subscription-widget-wrap,.subscription-widget,.button-wrapper,.captioned-button-wrap,.cta-box,.post-cta,.paywall,.preamble,.postscript,.footer,.community-chat,.header-anchor-widget,.email-button-outline,.email-ufi-2-top,.email-ufi-2-bottom,.post-header,.referrals-cta-text';
+  const JUNK = /^(subscribed?|subscribe (now|here)|share( this post)?|like|comments?|leave a comment|restack|read in app|refer a friend|upgrade to paid|unsubscribe\.?|stop this email\.?|invite friends|give a gift subscription|purchase a gift subscription.*|view (this email )?in (your )?browser|view online|read online|forwarded this email\?.*|·|∙|\||\.)$/i;
   const TAIL = /^(copyright\b|©|\(c\)|we would love to hear from our readers|you(['’]re| are)? (get|getting|receiving|received) this (email|message)?\s*because|want to change how you receive|know someone who should read this|update your preferences)/i;
   const tidy = s => s.replace(/[\u034f\u00ad\u200b-\u200f\u2060\ufeff]/g, '').replace(/[\s\u00a0\u2007]+/g, ' ');
   const text = n => tidy(n.textContent || '').trim();
@@ -146,6 +146,13 @@ const cleanMail = (() => {
     if (!substack) { const c = b.findIndex(x => x.tagName !== 'FIGURE' && TAIL.test(text(x))); if (c > 0) b = b.slice(0, c); }
     const subj = text({ textContent: m.subject }).toLowerCase();
     b = b.filter((x, i) => x.tagName === 'FIGURE' || x.tagName === 'HR' || (!JUNK.test(text(x)) && !(i < 4 && text(x).toLowerCase() === subj)));
+    // Footnotes arrive as a lone number, then the note: put them on one line. Short all-bold lines are headings.
+    b.forEach((x, i) => {
+      const y = b[i + 1];
+      if (x.tagName === 'P' && /^\d{1,3}$/.test(text(x)) && y && y.tagName === 'P') { y.prepend(text(x) + '. '); x.textContent = ''; }
+      else if (x.tagName === 'P' && !x.querySelector('a,br') && text(x).length < 90 && !/[.,:;!…”"]$/.test(text(x)) && x.childNodes.length && [...x.childNodes].every(n => n.nodeName === 'STRONG' || !text(n)) && y && y.tagName !== 'HR') b[i] = el('h3', [...x.childNodes]);
+    });
+    b = b.filter(x => x.tagName !== 'P' || text(x));
     while (b.length && b[0].tagName === 'HR') b.shift();
     while (b.length && b[b.length - 1].tagName === 'HR') b.pop();
     b = b.filter((x, i) => !(x.tagName === 'HR' && b[i - 1] && b[i - 1].tagName === 'HR'));

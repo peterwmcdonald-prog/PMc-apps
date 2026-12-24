@@ -253,7 +253,7 @@ function speak(i) {
   if (i >= p.length) { stopTalk(); toast('That is the end.'); return; }
   const me = TALK = {i, on: true}, e = p[i]; e.classList.add('say'); bar();
   const s = scr(), y = e.offsetTop - s.offsetTop; if (y < s.scrollTop || y > s.scrollTop + s.clientHeight * .6) s.scrollTo({top: y - 40, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
-  const bits = (e.innerText || e.textContent).replace(/\s+/g, ' ').match(/.{1,220}(?:[.!?…]["”’)]*\s|$)|.{1,220}(?:\s|$)|.{1,220}/g) || [], v = voices().find(x => x.voiceURI === CFG.voice) || voices()[0];
+  const bits = (e.innerText || e.textContent).replace(/[¹²³⁰⁴-⁹]+/g, '').replace(/\s+/g, ' ').match(/.{1,220}(?:[.!?…]["”’)]*\s|$)|.{1,220}(?:\s|$)|.{1,220}/g) || [], v = voices().find(x => x.voiceURI === CFG.voice) || voices()[0];
   const next = n => {
     if (TALK !== me || !me.on) return;
     if (n >= bits.length) { speak(i + 1); return; }
