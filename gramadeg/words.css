@@ -196,6 +196,8 @@
 .snap-tick input{width:20px;height:20px;accent-color:var(--blue)}
 
 .w-img{display:block;width:100%;max-width:280px;margin:2px auto 8px;border-radius:12px}
+.w-imgwait{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.5)}
+.w-imgmiss{font-size:13px;color:var(--dim);margin:0 0 8px}
 
 /* memory pictures (pics.js) */
 .w-picbtn{display:block;margin:8px auto 4px;border:1px solid #D1D1D6;background:#fff;color:var(--blue);border-radius:10px;padding:7px 14px;font-weight:600;font-size:14px}

@@ -1,5 +1,5 @@
-const CACHE_NAME = 'gramadeg-v63';
-// Memory pictures made on this phone wait here until GitHub Pages has them (kept across app updates).
+const CACHE_NAME = 'gramadeg-v64';
+// Memory pictures made on this phone (kept across app updates; read by pics.js).
 const IMG_CACHE = 'cymraeg-img';
 const APP_SHELL = [
   './',
@@ -41,7 +41,6 @@ self.addEventListener('fetch', event => {
         caches.open(CACHE_NAME).then(cache => cache.put(event.request, copy));
       }
       if (res && res.status === 200) return res;
-      // Not on GitHub yet (e.g. a picture just made on this phone): use a cached copy if there is one.
       return caches.match(event.request, {ignoreSearch: true}).then(hit => hit || res);
     }).catch(() => caches.match(event.request, {ignoreSearch: true}))
   );
