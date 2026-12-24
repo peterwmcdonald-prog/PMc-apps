@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Set up Darllen</title>
+<link rel="icon" type="image/png" href="icons/favicon.png">
+<link rel="stylesheet" href="style.css">
+<style>
+  html,body{height:auto;overflow:visible;display:block}
+  main{max-width:680px;margin:0 auto;padding:32px 20px 64px;display:flex;flex-direction:column;gap:26px;font-size:17px;line-height:1.55}
+  h1{font-size:32px;line-height:1.15}h2{font-size:22px;margin-bottom:8px}
+  ol{margin:0;padding-left:24px}li{margin-bottom:10px}
+  section{border-top:2px solid var(--ink);padding-top:16px}
+  .big{width:auto;padding:0 26px;margin:4px 0}
+</style>
+</head>
+<body>
+<main>
+  <h1 class="serif">Set up Darllen</h1>
+  <p>Do parts 1 to 3 on your laptop, signed in to the Google account that has your *&nbsp;Reading folder. Part 4 is on your phone. You only do this once.</p>
+  <p>You are making a small script in your own Google account. It can read your mail, but it cannot change or delete anything. It only passes on emails in *&nbsp;Reading, and it only sends email to you.</p>
+  <section><h2>1. Make the script</h2><ol>
+    <li>Open <a href="https://script.google.com/create" target="_blank" rel="noopener">script.google.com/create</a>. Click the title at the top, <b>Untitled project</b>, and call it Darllen.</li>
+    <li>Click in the code box, select everything there and delete it.</li>
+    <li><button class="big" data-copy="gmail-script/Code.gs">Copy the script</button><br>Paste it into the empty box.</li>
+    <li>Click the cog on the far left, <b>Project Settings</b>. Tick <b>Show "appsscript.json" manifest file in editor</b>.</li>
+    <li>Click <b>Editor</b> (the <b>&lt; &gt;</b> symbol on the far left), then the file <b>appsscript.json</b>. Select everything in it and delete it.</li>
+    <li><button class="big" data-copy="gmail-script/appsscript.json">Copy the settings</button><br>Paste them in, then save with Cmd+S.</li>
+  </ol></section>
+  <section><h2>2. Give it permission</h2><ol>
+    <li>Click the file <b>Code.gs</b>. In the bar above the code, make sure the menu says <b>setup</b>, then click <b>Run</b>.</li>
+    <li>Click <b>Review permissions</b> and choose your account.</li>
+    <li>Google will warn that it hasn't verified this app. That is because the script is your own and has not been through Google's review. Click <b>Advanced</b>, then <b>Go to Darllen (unsafe)</b>.</li>
+    <li>Check that it asks only to view your email and to send email as you. Tick both if there are boxes, then continue.</li>
+    <li>The log at the bottom should say <b>All good</b> and how many emails it found.</li>
+  </ol></section>
+  <section><h2>3. Switch it on</h2><ol>
+    <li>Click <b>Deploy</b> at the top right, then <b>New deployment</b>.</li>
+    <li>If it asks for a type, click the cog and choose <b>Web app</b>.</li>
+    <li><b>Execute as</b> should be <b>Me</b>, and <b>Who has access</b> should be <b>Anyone</b>. Your phone needs that to reach it. Nobody can get your reading without the private key, which is only given out through a code sent to your inbox.</li>
+    <li>Click <b>Deploy</b>, then copy the <b>Web app</b> address. It ends in <b>/exec</b>. Email it to yourself, or paste it straight across if your Mac and iPhone share a clipboard.</li>
+  </ol></section>
+  <section><h2>4. Connect your phone</h2><ol>
+    <li>In Safari, open <a href="./">this app's page</a>. Tap Share, then <b>Add to Home Screen</b>.</li>
+    <li>Open Darllen from the new icon, <b>not</b> from Safari. They keep separate copies of everything.</li>
+    <li>Paste the address and tap <b>Send me a code</b>. Type in the code that arrives by email.</li>
+    <li>Your reading appears over the next minute or two.</li>
+  </ol></section>
+</main>
+<div id="toast" role="status" hidden></div>
+<script src="setup.js"></script>
+</body>
+</html>
