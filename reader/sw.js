@@ -1,5 +1,5 @@
 // Opens from the phone's own copy first, so it is quick on a poor signal, then refreshes that copy for next time.
-const CACHE_NAME = 'darllen-v1', PICS = 'darllen-pics';
+const CACHE_NAME = 'darllen-v2', PICS = 'darllen-pics';
 const APP_SHELL = ['./', './index.html', './style.css', './clean.js', './app.js', './manifest.json',
   './fonts/literata.woff2', './fonts/literata-italic.woff2', './fonts/figtree.woff2', './icons/icon-192.png', './icons/apple-touch-icon.png'];
 
