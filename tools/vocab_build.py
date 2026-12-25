@@ -49,6 +49,8 @@ def read_tsv(path):
 def main(src, hooks_path, out):
     rows = read_tsv(src)
     hooks = {h['ID']: h for h in read_tsv(hooks_path)} if hooks_path and os.path.exists(hooks_path) else {}
+    # built-in pictures aren't in the master list, so carry them over from the vocab.json being replaced
+    imgs = {c['id']: c['img'] for c in json.load(open(out, encoding='utf-8'))['cards'] if c.get('img')} if os.path.exists(out) else {}
     errs, seen, cards = [], set(), []
     for r in rows:
         i = r['ID']
@@ -63,6 +65,7 @@ def main(src, hooks_path, out):
              'exCy': r['Example_CY'], 'exEn': r['Example_EN'], 'notes': r['Notes'],
              'also': r['Also_means'], 'topic': r['Topic'], 'rev': r['Reverse'] == 'Y',
              'status': r['Status'], 'tags': r['Tags']}
+        if imgs.get(i): c['img'] = imgs[i]
         h = hooks.get(i)
         if h and h['Hook']:
             if h['Welsh'] != r['Welsh']: errs.append(f'hook {i}: Welsh "{h["Welsh"]}" != master "{r["Welsh"]}"')
