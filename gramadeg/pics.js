@@ -19,7 +19,17 @@ const PGKEY = 'cymraeg-gemini', PGMODEL = 'cymraeg-gemini-model', PPEND = 'cymra
 const P_DIR = 'cymraeg/pictures/', GEM = 'https://generativelanguage.googleapis.com/v1beta/';
 const P_STYLE = `Flat cartoon illustration for a language-learning flashcard. Thick clean black outlines, bright simple flat colours (no more than six), plain white background, square format. One clear scene with one or two characters or objects, large in the frame, easy to read on a small phone screen. Friendly and a little silly. No text, letters, numbers, labels or speech-bubble words anywhere in the image; symbols such as arrows, ticks, stars or sound lines are fine.`;
 const pgKey = () => { try{ return localStorage.getItem(PGKEY) || ''; }catch(e){ return ''; } };
-let PIC = null;   // {id, cands:[{scene, caption, blob, url, err}], prev:[scenes], busy, gen}
+// One set of pictures per word, so several words can be on the go at once. PIC is the set open in the picker.
+// {id, cands:[{scene, caption, blob, url, err}], prev:[scenes], busy, gen}
+const PICS = new Map(); let PIC = null, PIC_LIST = false;   // PIC_LIST: the picker was opened from the list
+const P_MAXDRAW = 6;   // pictures drawn at the same moment (two words' worth); the rest wait their turn
+let P_ON = 0; const P_WAIT = [];
+const picLive = (P, gen) => PICS.get(P.id) === P && P.gen === gen;
+const picReady = P => !P.busy && P.cands.some(c => c.url);
+async function picSlot(fn){
+  if(P_ON >= P_MAXDRAW) await new Promise(go => P_WAIT.push(go)); else P_ON++;
+  try{ return await fn(); } finally { const go = P_WAIT.shift(); if(go) go(); else P_ON--; }
+}
 
 /* ---------------- Gemini key ---------------- */
 function picKeySheet(msg, then){
@@ -63,7 +73,7 @@ async function gemModels(){
 function gemErr(r, j){
   const m = (j.error && j.error.message) || ('error ' + r.status), st = (j.error && j.error.status) || '';
   if(/API_KEY|api key/i.test(m) || r.status === 401) return Object.assign(new Error('Google did not accept the key.'), {key: true});
-  if(r.status === 429 || st === 'RESOURCE_EXHAUSTED') return new Error('Google says there is no quota left. Picture models need billing: check “Claim monthly credits” in Google AI Studio.');
+  if(r.status === 429 || st === 'RESOURCE_EXHAUSTED') return Object.assign(new Error('Google says there is no quota left. Picture models need billing: check “Claim monthly credits” in Google AI Studio.'), {quota: true});
   if(r.status === 403) return new Error('Google refused: ' + m);
   return new Error('Google said (' + r.status + '): ' + m);
 }
@@ -146,11 +156,11 @@ Use British English. Reply only by calling the scenes tool once.`;
 }
 
 /* ---------------- the picker ---------------- */
-function picOpen(id){
+function picOpen(id, fromList){
   const w = wordOf(id); if(!w) return;
   if(!pgKey()) return picKeySheet('', id);
-  if(PIC && PIC.id !== id && PIC.busy){ const o = wordOf(PIC.id); if(!confirm(`Pictures for ${o ? o.cy : 'another word'} are still being drawn. Drop them and start on ${w.cy}?`)) return picDraw(); }
-  if(!PIC || PIC.id !== id) PIC = {id, cands: [], prev: [], busy: false, gen: 0};
+  PIC_LIST = !!fromList;
+  PIC = PICS.get(id); if(!PIC){ PIC = {id, cands: [], prev: [], busy: false, gen: 0}; PICS.set(id, PIC); }
   picStatus();
   if(!PIC.cands.length && !PIC.busy) return picMore();
   picDraw();
@@ -160,62 +170,89 @@ function picDraw(){
   if(!PIC) return; const w = wordOf(PIC.id); if(!w) return;
   const cell = (c, i) => c.url ? `<button class="p-cand" onclick="picUse(${i})"><img src="${c.url}" alt="${esc(c.caption)}">${c.caption ? `<small>${esc(c.caption)}</small>` : ''}</button>`
     : c.err ? `<button class="p-cand p-err" onclick="picRedo(${i})" ${c.scene ? '' : 'disabled'}><small>${esc(c.err)}${c.scene ? '<br><b>Tap to try this one again</b>' : ''}</small></button>`
-    : `<div class="p-cand p-wait"><div class="spin"></div><small>${c.caption ? esc(c.caption) : 'Drawing…'}</small></div>`;
+    : `<div class="p-cand p-wait"><div class="spin"></div><small>${c.caption ? esc(c.caption) : c.waiting ? 'Waiting its turn…' : 'Drawing…'}</small></div>`;
   const body = PIC.cands.length ? `<p class="p-sub">Tap the one that sticks.</p><div class="p-grid">${PIC.cands.map(cell).join('')}</div>`
     : `<div class="xload"><div class="spin"></div><p>Thinking up three pictures…</p></div>`;
-  const hint = PIC.busy && picInReview() ? `<p class="p-sub">No need to wait: close this and carry on with your cards. Tap 🖼 at the top when they're ready.</p>` : '';
+  const hint = PIC.busy ? `<p class="p-sub">No need to wait: close this and carry on. You can start pictures for other words too. ${picInReview() ? 'Tap 🖼 at the top' : 'Tap 🖼 on the Words tab'} when they're ready.</p>` : '';
   openSheet('Memory picture', `<span data-pic></span>${w.hook ? `<div class="p-hook">${esc(w.hook)}</div>` : ''}${hint}${body}
     <button class="btn ghost" onclick="picMore()" ${PIC.busy ? 'disabled' : ''}>None of these – make 3 more</button>
+    ${PICS.size > 1 ? `<button class="btn ghost" onclick="picList()">All pictures on the go (${PICS.size})</button>` : ''}
+    <button class="btn ghost" onclick="picDrop()">${PIC.busy ? 'Stop: no picture for this word' : 'Drop these: no new picture'}</button>
     ${w.img ? `<button class="btn ghost" onclick="picRemove('${w.id}')">Remove the current picture</button>` : ''}`, w.cy + ' · ' + w.en);
 }
-const picOpenNow = () => $('overlay').classList.contains('on') && !!$('sheet').querySelector('[data-pic]');
-// Top-bar button in a review: shows while pictures are drawing, highlights when they are ready.
-function picStatus(){
-  const b = document.getElementById('wpic'); if(!b) return;
-  if(!PIC || (!PIC.busy && !PIC.cands.length)){ b.hidden = true; return; }
-  const ready = PIC.cands.filter(c => c.url).length, w = wordOf(PIC.id);
-  b.hidden = false; b.classList.toggle('ready', !PIC.busy && ready > 0);
-  b.innerHTML = PIC.busy ? `🖼 <span class="spin"></span>` : `🖼 ${ready ? 'Ready' : '!'}`;
-  b.setAttribute('aria-label', (PIC.busy ? 'Drawing pictures for ' : 'Pictures for ') + (w ? w.cy : ''));
+const picSheetHas = sel => $('overlay').classList.contains('on') && !!$('sheet').querySelector(sel);
+const picOpenNow = P => picSheetHas('[data-pic]') && (!P || PIC === P);
+// Every word with pictures on the go: ready ones first.
+function picList(){
+  const all = [...PICS.values()].filter(P => wordOf(P.id)).sort((a, b) => picReady(b) - picReady(a)); if(!all.length) return closeSheet();
+  openSheet('Pictures on the go', `<span data-piclist></span><div class="p-list">${all.map(P => { const w = wordOf(P.id), n = P.cands.filter(c => c.url).length;
+    return `<button onclick="picOpen('${P.id}', true)"><span><b>${esc(w.cy)}</b> ${esc(w.en)}</span><span class="p-st${picReady(P) ? ' ready' : ''}">${P.busy ? `<span class="spin"></span>${n ? n + ' of 3' : 'Drawing'}` : n ? 'Ready' : 'Didn’t work'}</span></button>`; }).join('')}</div>
+    <p class="p-sub">Choose from these before you close the app: sets you haven't picked from aren't kept.</p>`);
 }
-function picFromBar(){ if(PIC) picOpen(PIC.id); }
+const picBtnText = w => { const P = PICS.get(w.id); return P && P.busy ? 'Drawing pictures…' : P && picReady(P) ? 'Pictures ready: choose one' : P && P.cands.length ? 'Pictures didn’t work: look' : w.img ? 'New picture' : 'Add a picture'; };
+// The 🖼 button (review top bar and Words tab): how many words are drawing and how many are ready.
+function picStatus(){
+  const all = [...PICS.values()], busy = all.filter(P => P.busy).length, ready = all.filter(picReady).length, bad = all.filter(P => !P.busy && P.cands.length && !picReady(P)).length;
+  document.querySelectorAll('[data-picbar]').forEach(b => {
+    b.hidden = !(busy || ready || bad); if(b.hidden) return;
+    b.classList.toggle('ready', ready > 0);
+    b.innerHTML = '🖼 ' + [ready ? ready + (b.id === 'wpic' ? '' : ' ready') : '', busy ? `<span class="spin"></span>${busy}` : '', !ready && !busy ? '!' : ''].filter(Boolean).join(' ');
+    b.setAttribute('aria-label', `Pictures: ${ready} ready, ${busy} drawing${bad ? `, ${bad} failed` : ''}`);
+  });
+  document.querySelectorAll('[data-picfor]').forEach(b => { const w = wordOf(b.dataset.picfor); if(w) b.textContent = '🖼 ' + picBtnText(w); });
+  if(picSheetHas('[data-piclist]')) picList();
+}
+function picFromBar(){ const all = [...PICS.keys()]; if(all.length === 1) picOpen(all[0]); else if(all.length) picList(); }
+function picForget(P){ PICS.delete(P.id); P.gen++; P.busy = false; P.cands.forEach(c => c.url && URL.revokeObjectURL(c.url)); if(PIC === P) PIC = null; picStatus(); }
+// After choosing or dropping: back to the list if that's where he came from and there is more to choose.
+function picNext(){ if(PIC_LIST && PICS.size) picList(); else closeSheet(); }
+function picDrop(){ if(!PIC) return; picForget(PIC); picNext(); }
 async function picMore(){
   const P = PIC; if(!P || P.busy) return; const w = wordOf(P.id), gen = ++P.gen; if(!w) return;
-  const live = () => PIC === P && gen === P.gen;
-  P.prev = P.prev.concat(P.cands.map(c => c.scene)).slice(-12); P.cands.forEach(c => c.url && URL.revokeObjectURL(c.url));
+  const live = () => picLive(P, gen);
+  P.prev = P.prev.concat(P.cands.map(c => c.scene).filter(Boolean)).slice(-12); P.cands.forEach(c => c.url && URL.revokeObjectURL(c.url));
   P.cands = []; P.busy = true; picDraw(); picStatus();
   try{
     const sc = await picScenes(w, P.prev); if(!live()) return;
-    P.cands = sc.map(s => Object.assign({}, s)); if(picOpenNow()) picDraw();
+    P.cands = sc.map(s => Object.assign({waiting: true}, s)); if(picOpenNow(P)) picDraw();
     await Promise.all(P.cands.map(c => picDrawOne(c, gen, P)));
-    if(live() && P.cands.every(c => c.err) && /key/i.test(P.cands[0].err)){ P.busy = false; picStatus(); return picKeySheet(P.cands[0].err, P.id); }
-  }catch(e){ P.cands = [{err: e.message || 'Something went wrong'}]; }
+    if(live() && picOpenNow(P) && P.cands.every(c => c.err) && /key/i.test(P.cands[0].err)){ P.busy = false; picStatus(); return picKeySheet(P.cands[0].err, P.id); }
+  }catch(e){ if(live()) P.cands = [{err: e.message || 'Something went wrong'}]; }
   finally{ if(live()){ P.busy = false; picStatus();
-    if(picOpenNow()) picDraw();
-    else if(P.cands.some(c => c.url)) toast(picInReview() ? 'Pictures ready for ' + w.cy + ' – tap 🖼 at the top' : 'Pictures ready for ' + w.cy); } }
+    if(picOpenNow(P)) picDraw();
+    else if(picReady(P)) toast('Pictures ready for ' + w.cy);
+    else if(P.cands.length) toast('Pictures for ' + w.cy + ' didn’t work'); } }
 }
 async function picDrawOne(c, gen, P){
-  P = P || PIC; c.err = ''; const t0 = Date.now();
-  try{ const d = await gemDraw(P_STYLE + '\n\nScene: ' + c.scene); c.blob = await picShrink(d.b64, d.type); c.url = URL.createObjectURL(c.blob); }
-  catch(e){ c.err = (e.message || 'Failed') + ' (' + Math.round((Date.now() - t0) / 1000) + ' s)'; if(e.key){ try{ localStorage.removeItem(PGMODEL); }catch(x){} } }
-  if(PIC === P && gen === P.gen && picOpenNow()) picDraw();
+  c.err = ''; c.waiting = true;
+  await picSlot(async () => {
+    if(!picLive(P, gen)) return;   // dropped while waiting: don't pay for it
+    c.waiting = false; if(picOpenNow(P)) picDraw(); const t0 = Date.now();
+    try{
+      let d; const ask = () => gemDraw(P_STYLE + '\n\nScene: ' + c.scene);
+      try{ d = await ask(); }catch(e){ if(!e.quota) throw e; await new Promise(z => setTimeout(z, 15000)); if(!picLive(P, gen)) return; d = await ask(); }   // too many at once: wait, try once more
+      const blob = await picShrink(d.b64, d.type); if(!picLive(P, gen)) return;
+      c.blob = blob; c.url = URL.createObjectURL(blob);
+    }catch(e){ c.err = (e.message || 'Failed') + ' (' + Math.round((Date.now() - t0) / 1000) + ' s)'; if(e.key){ try{ localStorage.removeItem(PGMODEL); }catch(x){} } }
+  });
+  if(picLive(P, gen)){ if(picOpenNow(P)) picDraw(); else if(picSheetHas('[data-piclist]')) picList(); }
 }
-async function picRedo(i){ const c = PIC && PIC.cands[i]; if(!c || !c.scene || c.busy) return; c.busy = true; c.err = ''; picDraw(); await picDrawOne(c, PIC.gen); c.busy = false; if(picOpenNow()) picDraw(); }
+async function picRedo(i){ const P = PIC, c = P && P.cands[i]; if(!c || !c.scene || c.busy) return; c.busy = true; c.err = ''; picDraw(); await picDrawOne(c, P.gen, P); c.busy = false; picStatus(); if(picOpenNow(P)) picDraw(); }
 async function picUse(i){
-  const c = PIC && PIC.cands[i]; if(!c || !c.blob) return; const w = wordOf(PIC.id); if(!w) return;
+  const P = PIC, c = P && P.cands[i]; if(!c || !c.blob || P.used) return; const w = wordOf(P.id); if(!w) return; P.used = true;   // a second tap does nothing
   const ext = c.blob.type === 'image/webp' ? 'webp' : 'jpg', name = w.id + '-' + Date.now().toString(36) + '.' + ext;
   picRemember(name, c.blob); await picStore(name, c.blob);
   wSetEdit(w.id, {img: name});
   const b64 = await new Promise(res => { const f = new FileReader(); f.onload = () => res(String(f.result).split(',')[1]); f.readAsDataURL(c.blob); });
   picQueue({name, b64, cy: w.cy});
-  PIC.cands.forEach(x => x.url && URL.revokeObjectURL(x.url)); PIC = null; picStatus();
-  closeSheet(); if(WR && WR.cur) wDraw();
+  const here = picOpenNow(P); picForget(P);
+  if(here) picNext(); if(WR && WR.cur) wDraw();
   toast('Picture saved');
   picRetry(false);
 }
-function picRemove(id){ if(!confirm('Take the picture off this card?')) return; wSetEdit(id, {img: ''}); PIC = null; picStatus(); closeSheet(); if(WR && WR.cur) wDraw(); }
+function picRemove(id){ if(!confirm('Take the picture off this card?')) return; wSetEdit(id, {img: ''}); const P = PICS.get(id); if(P) picForget(P); closeSheet(); if(WR && WR.cur) wDraw(); }
 
-/* ---------------- upload to PMc-apps (waits if it can't) ---------------- */
+/* ---------------- upload to pmc-data (waits if it can't) ---------------- */
 function picPending(){ try{ const a = JSON.parse(localStorage.getItem(PPEND)); return Array.isArray(a) ? a : []; }catch(e){ return []; } }
 function picSetPending(a){ try{ localStorage.setItem(PPEND, JSON.stringify(a)); return true; }catch(e){ return false; } }
 function picQueue(item){ if(!picSetPending(picPending().filter(x => x.name !== item.name).concat(item))) toast('Phone storage full: this picture is on this phone only'); }
@@ -279,10 +316,11 @@ async function picRetry(manual){
       why = (r.status === 401 || r.status === 403 || r.status === 404) ? 'key' : 'other'; break;
     }
   } finally { PIC_UP = false; }
+  if(!why && picPending().length) return picRetry(manual);   // more were chosen while these were going up
   if(why === 'key') toast('Picture kept on this phone, but GitHub refused the backup key. Check Settings → GitHub backup');
   else if(manual) toast(ok ? 'Uploaded ' + ok : why === 'net' ? 'No connection – try again' : 'GitHub upload failed – try later');
   if(typeof settingsOpen === 'function' && settingsOpen()) openSettings();
 }
 window.addEventListener('online', () => picRetry(false));
-(function(){ const u = document.getElementById('wundo'); if(u && !document.getElementById('wpic')) u.insertAdjacentHTML('beforebegin', '<button class="w-picbar" id="wpic" hidden onclick="picFromBar()"></button>'); })();
+(function(){ const u = document.getElementById('wundo'); if(u && !document.getElementById('wpic')) u.insertAdjacentHTML('beforebegin', '<button class="w-picbar" id="wpic" data-picbar hidden onclick="picFromBar()"></button>'); })();
 window.addEventListener('load', () => setTimeout(() => picRetry(false).then(picWarm), 4000));

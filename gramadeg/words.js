@@ -343,7 +343,7 @@ function backHtml(w, dir){
   const head = dir === 'f'
     ? `<div class="w-recap"><b>${esc(w.en)}</b>${w.sense ? ' · ' + esc(w.sense) : ''}</div><hr><div class="w-big w-ans">${esc(w.cy)}</div>`
     : `<div class="w-recap"><b>${esc(w.cy)}</b></div><hr><div class="w-big w-ans">${esc(w.en)}</div>${w.sense ? `<div class="w-sense">${esc(w.sense)}</div>` : ''}${w.also ? `<div class="w-also">Also: ${esc(w.also)}</div>` : ''}`;
-  const pic = typeof picOpen === 'function' ? `<button class="w-picbtn" onclick="event.stopPropagation();picOpen('${w.id}')">🖼 ${w.img ? 'New picture' : 'Add a picture'}</button>` : '';
+  const pic = typeof picOpen === 'function' ? `<button class="w-picbtn" data-picfor="${esc(w.id)}" onclick="event.stopPropagation();picOpen('${w.id}')">🖼 ${picBtnText(w)}</button>` : '';
   return pinkWrap(w, head + hook + pic + chips + ns + ex + notes + check, true);
 }
 function frontHtml(w, dir){
@@ -416,6 +416,7 @@ function renderWords(){
   const x = wTodayNums(), st = wStats(), later = x.later, mins = Math.round(wSecs(today()) / 60);
   const check = WORDS.filter(w => w.status === 'CHECK');
   el.innerHTML = `
+  <div class="w-pichome"><button class="w-picbar" data-picbar hidden onclick="picFromBar()"></button></div>
   <div class="daily w-hero">
     <div class="w-hcounts"><div><b class="wn">${x.n}</b><small>new</small></div><div><b class="wl">${x.l}</b><small>learning</small></div><div><b class="wr">${x.r}</b><small>to review</small></div></div>
     <p>${x.any ? `About ${x.est} min.` : (later.length ? `Done for now. ${later.length} learning card${later.length > 1 ? 's' : ''} back at ${new Date(later[0]).toLocaleTimeString('en-GB', {hour:'2-digit', minute:'2-digit'})}.` : 'All done for today.')}${mins ? ` ${mins} min of words today.` : ''}</p>
@@ -430,6 +431,7 @@ function renderWords(){
     <span><b>${st.started.toLocaleString()}</b> of ${st.liveF.toLocaleString()} words started · ${st.mature.toLocaleString()} known well</span><em>Path to 2,000 ${icon('chev')}</em></button>
   <button class="btn ghost" onclick="wSettings()">${icon('gear')}Words settings</button>
   <p class="w-dim" style="text-align:center;margin-top:14px">${WORDS.length.toLocaleString()} words · ${KEYS.length.toLocaleString()} cards${W.anki ? ` · Anki history imported ${esc(fmtWhen(W.ankiAt))}` : ' · Anki history not imported yet'}</p>`;
+  if(typeof picStatus === 'function') picStatus();
 }
 /* ---------------- Progress → Words: the path to 1,000 / 1,500 / 2,000 ---------------- */
 const MILESTONES = [1000, 1500, 2000];
