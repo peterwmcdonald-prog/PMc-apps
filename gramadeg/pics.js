@@ -13,6 +13,7 @@
    retried when the app opens or comes online.
    Showing one: memory, then the phone's cache, then the upload queue, then pmc-data.
    Until 24 Dec 2026 pictures were sent to PMc-apps, which the key can't write to, so none arrived.
+   Words with GIFs ready show those first; Google is only used if he turns them down.
    Keys stay on this phone; neither is in the backups.
    ===================================================================== */
 const PGKEY = 'cymraeg-gemini', PGMODEL = 'cymraeg-gemini-model', PPEND = 'cymraeg-img-pending', PCACHE = 'cymraeg-img';
@@ -25,6 +26,22 @@ const PICS = new Map(); let PIC = null, PIC_LIST = false;   // PIC_LIST: the pic
 const P_MAXDRAW = 6;   // pictures drawn at the same moment (two words' worth); the rest wait their turn
 let P_ON = 0; const P_WAIT = [];
 const picLive = (P, gen) => PICS.get(P.id) === P && P.gen === gen;
+// GIFs drawn by Claude ahead of time (gif.js, gifs/gifs.json): {wordId: [[caption, drawing] × 3]}. A chosen one is img 'gif:V0093:1'.
+let GIFS = {};
+const gifIs = name => /^gif:[VA]\d{4}:\d$/.test(name || '');
+const gifSpec = name => { const [, id, n] = String(name).split(':'); return ((GIFS[id] || [])[+n] || [])[1]; };
+const gifsFor = id => (typeof GIF !== 'undefined' && GIFS[id]) || null;
+function gifFill(){ document.querySelectorAll('[data-gif]').forEach(el => { const sp = gifSpec(el.dataset.gif); if(!sp) return; el.removeAttribute('data-gif'); try{ GIF.mount(el, sp); }catch(e){ el.className = 'w-imgmiss'; el.textContent = 'This GIF didn’t play.'; } }); }
+function gifSheet(id){
+  const w = wordOf(id), g = gifsFor(id); if(!w || !g) return;
+  openSheet('Memory GIF', `${w.hook ? `<div class="p-hook">${esc(w.hook)}</div>` : ''}<p class="p-sub">Tap the one that sticks.</p>
+    <div class="p-grid">${g.map(([c], i) => { const n = 'gif:' + id + ':' + i; return `<button class="p-cand${w.img === n ? ' on' : ''}" onclick="gifUse('${id}',${i})"><div class="p-gif" data-gif="${n}"></div><small>${esc(c)}</small></button>`; }).join('')}</div>
+    <button class="btn ghost" onclick="picOpen('${id}', false, true)">None of these: draw pictures with Google (about 10p)</button>
+    ${w.img ? `<button class="btn ghost" onclick="picRemove('${id}')">Remove the current picture</button>` : ''}`, w.cy + ' · ' + w.en);
+  gifFill();
+}
+function gifUse(id, i){ wSetEdit(id, {img: 'gif:' + id + ':' + i}); closeSheet(); if(typeof WR !== 'undefined' && WR && WR.cur) wDraw(); toast('GIF saved'); }
+timed('gifs/gifs.json', {cache: 'no-cache'}, 30000).then(r => r.ok ? r.json() : {}).then(d => { GIFS = d || {}; gifFill(); picStatus(); }).catch(() => {});
 const picReady = P => !P.busy && P.cands.some(c => c.url);
 async function picSlot(fn){
   if(P_ON >= P_MAXDRAW) await new Promise(go => P_WAIT.push(go)); else P_ON++;
@@ -53,7 +70,8 @@ function picKeyForget(){ if(confirm('Remove the Google key from this phone?')){ 
 function picSettingsHtml(){
   const n = picPending().length;
   let mod = ''; try{ mod = localStorage.getItem(PGMODEL) || ''; }catch(e){}
-  return `<p>${pgKey() ? 'On' + (mod ? ' (' + esc(mod) + ')' : '') + '. On the back of a word card, tap “Add a picture” for three to choose from.' : 'Not set up yet. Uses your Google AI Pro credits.'}${n ? ` <b>${n} picture${n === 1 ? '' : 's'} waiting to upload.</b>` : ''}</p>
+  const gn = Object.keys(GIFS).length;
+  return `<p><b>GIFs:</b> three each ready for ${gn} word${gn === 1 ? '' : 's'}, drawn by Claude at no cost. Artwork: <a href="https://openmoji.org" target="_blank" rel="noopener">OpenMoji</a>, CC BY-SA 4.0.</p><p><b>Google pictures:</b> ${pgKey() ? 'On' + (mod ? ' (' + esc(mod) + ')' : '') + '. On the back of a word card, tap “Add a picture” for three to choose from.' : 'Not set up yet. Uses your Google AI Pro credits.'}${n ? ` <b>${n} picture${n === 1 ? '' : 's'} waiting to upload.</b>` : ''}</p>
     ${pgKey() ? `<button class="btn ghost" onclick="picKeySheet()">Change key</button><button class="btn ghost" onclick="picKeyForget()">Remove key</button>` : `<button class="btn blue" onclick="picKeySheet()">Set up</button>`}
     ${n ? `<button class="btn ghost" onclick="picRetry(true)">Upload waiting pictures</button>` : ''}`;
 }
@@ -156,8 +174,9 @@ Use British English. Reply only by calling the scenes tool once.`;
 }
 
 /* ---------------- the picker ---------------- */
-function picOpen(id, fromList){
+function picOpen(id, fromList, google){
   const w = wordOf(id); if(!w) return;
+  if(!google && gifsFor(id) && !PICS.has(id)) return gifSheet(id);   // free and already made, so shown first
   if(!pgKey()) return picKeySheet('', id);
   PIC_LIST = !!fromList;
   PIC = PICS.get(id); if(!PIC){ PIC = {id, cands: [], prev: [], busy: false, gen: 0}; PICS.set(id, PIC); }
@@ -189,7 +208,7 @@ function picList(){
     return `<button onclick="picOpen('${P.id}', true)"><span><b>${esc(w.cy)}</b> ${esc(w.en)}</span><span class="p-st${picReady(P) ? ' ready' : ''}">${P.busy ? `<span class="spin"></span>${n ? n + ' of 3' : 'Drawing'}` : n ? 'Ready' : 'Didn’t work'}</span></button>`; }).join('')}</div>
     <p class="p-sub">Choose from these before you close the app: sets you haven't picked from aren't kept.</p>`);
 }
-const picBtnText = w => { const P = PICS.get(w.id); return P && P.busy ? 'Drawing pictures…' : P && picReady(P) ? 'Pictures ready: choose one' : P && P.cands.length ? 'Pictures didn’t work: look' : w.img ? 'New picture' : 'Add a picture'; };
+const picBtnText = w => { const P = PICS.get(w.id); return P && P.busy ? 'Drawing pictures…' : P && picReady(P) ? 'Pictures ready: choose one' : P && P.cands.length ? 'Pictures didn’t work: look' : gifsFor(w.id) ? (w.img ? 'Change picture' : '3 GIFs ready: choose one') : w.img ? 'New picture' : 'Add a picture'; };
 // The 🖼 button (review top bar and Words tab): how many words are drawing and how many are ready.
 function picStatus(){
   const all = [...PICS.values()], busy = all.filter(P => P.busy).length, ready = all.filter(picReady).length, bad = all.filter(P => !P.busy && P.cands.length && !picReady(P)).length;
@@ -282,10 +301,12 @@ function picLoad(name){   // -> object URL; rejects with 'none' (no copy anywher
 }
 // The picture on the back of a card. Own pictures are filled in by picFill() once the card is on screen.
 function picImg(name){
+  if(gifIs(name)) return `<div class="w-img w-gif" data-gif="${esc(name)}"></div>`;
   if(!picIsOwn(name)) return `<img class="w-img" src="img/${esc(name)}" alt="">`;
   return PMEM[name] ? `<img class="w-img" src="${PMEM[name]}" alt="">` : `<div class="w-img w-imgwait" data-own="${esc(name)}"><div class="spin"></div></div>`;
 }
 function picFill(){
+  gifFill();
   document.querySelectorAll('.w-img[data-own]').forEach(async el => {
     const name = el.dataset.own; el.removeAttribute('data-own');
     try{ const url = await picLoad(name); if(!el.isConnected) return; const im = new Image(); im.className = 'w-img'; im.alt = ''; im.src = url; el.replaceWith(im); }
