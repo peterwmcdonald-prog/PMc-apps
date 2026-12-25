@@ -60,7 +60,7 @@ A squirrel SAVES nuts. In its cheeks. All of them || bg #E9FBE5 ; floor #7BC65A 
 kuh-NIL-o: from NIL to a Scrooge duck in SAVINGS || bg #FFF4CC ; 🦆 50 40 40 face:sad>happy@40 fs:.8 hop@40-98 ; 🪙 50 0 12 rain:20@15-90 ; water #FFD43B fy:104 grow:62@15-75
 V0073 sefyll
 STAND still at the safle bws. He STOOD there until he was a skull || bg #DFF3FF ; floor #9AA3AF ; 🚏 24 52 54 ; 🧍 62 54 50 gone@44-48 ; 💀 62 60 44 pop@46-54 ; 🕸️ 84 74 24 pop@62 ; 🌞 86 14 20 orbit:9 ; 🐦 24 18 18 drop@60-74
-Everyone STANDS. Even the sausage || bg #FFF4CC ; floor #C98B52 ; 🌭 50 76 44 tilt:-45@25-45 to:50,58@25-45 grow:1.4@25-45 ; 🧍 14 62 38 tilt:0@0-1 ; 🧍 86 62 38
+Everyone STANDS. Even the sausage || bg #FFF4CC ; floor #C98B52 ; 🌭 50 76 44 tilt:-45@25-45 to:50,58@25-45 grow:1.4@25-45 ; 🧍 14 62 38 tilt:0 ; 🧍 86 62 38
 STAND up! The chair comes too || bg #BFE6FF ; floor #F2D38B ; 🧍 50 50 56 shake@8-42 hop@50-95 ; 🪑 50 74 44 shake@8-42 hop@50-95 ; 💦 70 30 16 burst:6@26-48
 V0154 gorfod
 GO FORWARD! You HAVE TO. The sergeant is a goose || bg #7BC65A ; floor #C98B52 ; 🪿 20 56 44 shake@10-90 ; lines 40 44 26 blink@10-90 ; 🥔 56 70 26 legs face:scared outr@50-90 ; 🥔 78 70 26 legs face:scared outr@40-80
@@ -71,6 +71,6 @@ TOUCH his CUFF. The robot giggles || bg #E8EAF0 ; 🤖 60 54 58 shake@36-90 ; �
 Do NOT TOUCH the CUFF. Touches the CUFF || bg #FFF4CC ; 👔 60 56 60 shake@40-60 face:scared>angry@42 fs:.5 fy:4 ; 👆 34 110 30 to:40,74@10-36 to:30,120@62-72 ; ⚡ 40 56 24 show@38-60 blink@38-60
 Gently TOUCH the cactus. Regret || bg #E9FBE5 ; floor #F2D38B ; 🌵 66 58 54 face:smug fs:.5 ; 👉 -10 56 32 to:42,56@8-34 grow:1.7@40-50 to:20,40@38-48 shake@44-90 ; ⭐ 44 54 12 burst:9@36-56
 V0174 brifo
-BREE-vo! The BIRO stabs him in the bum. It HURTS || bg #FFE3EC ; 🖊️ -10 74 38 tilt:40@0-1 to:34,66@10-26 ; 🧑 60 56 50 face:happy>shock@27 outu@30-48 ; 💥 46 64 28 pop@26-30 gone@42-48 ; 😭 60 60 44 drop@66-80
+BREE-vo! The BIRO stabs him in the bum. It HURTS || bg #FFE3EC ; 🖊️ -10 74 38 tilt:40 to:34,66@10-26 ; 🧑 60 56 50 face:happy>shock@27 outu@30-48 ; 💥 46 64 28 pop@26-30 gone@42-48 ; 😭 60 60 44 drop@66-80
 A LEGO brick HURTS more than a lion || bg #FFF4CC ; floor #C98B52 ; 🧱 54 84 12 ; 🦶 54 26 38 to:54,64@12-28 outu@32-44 shake@28-34 ; ⭐ 54 76 14 burst:12@28-56 ; 🦁 54 60 48 pop@60-70 face:cry fs:.7 shake@72-98
 The BIRO army marches on a balloon. This will HURT || bg #DFF3FF ; floor #9AA3AF ; 🎈 78 50 44 face:happy>scared@24 fs:.7 gone@60-61 ; 🖊️ -16 70 28 legs to:52,66@5-58 ; 🖊️ -36 70 28 legs to:32,68@5-58 ; 🖊️ -56 70 28 legs to:14,70@5-58 ; 💥 78 50 60 pop@60-66 gone@84

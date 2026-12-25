@@ -40,7 +40,7 @@ The scene is 100 × 100, centre 50,50. Later items are drawn on top. Times run 0
 | `outl outr outu outd gone` | leaves |
 | `to:x,y` `arc:x,y` | slides or lobs to a place. Can be chained |
 | `shake hop wob pulse float orbit squash blink` | only during its times. `blink` hides it outside them |
-| `spin:turns` `tilt:degrees` `grow:times` | adds up when repeated |
+| `spin:turns` `tilt:degrees` `grow:times` | adds up when repeated. `tilt` with no times = always at that angle |
 | `show` | visible only during its times |
 | `is:🐣@50` | turns into another emoji |
 | `face:sad>happy@50` | drawn face that changes. happy sad angry shock sleep dizzy love smug cry yum dead scared. `fy:-5` moves it, `fs:.7` sizes it |

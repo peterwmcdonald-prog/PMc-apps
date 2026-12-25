@@ -1,0 +1,92 @@
+V0184 disgwyl
+EXPECT a letter. Here comes the DISCO WHEEL (DISS-goo-il) || bg #2B2F55 ; 🪩 60 -10 60 to:58,50@34-54 spin:1@54-98 ; 🧑 18 62 40 face:sleep>shock@46 fs:.8 hop@60-98 ; 🟣 20 20 14 blink@56-98 ; 🟡 88 80 14 blink@60-98
+She's EXPECTING one egg. EXPECT the unexpected || bg #FFF4CC ; floor #C98B52 ; 🐔 34 46 48 face:happy>shock@46 fs:.8 shake@30-48 ; 🐘 74 58 50 show@46-100 pop@46-56 hop@60-98 face:love fs:.4 ; 🥚 60 76 10 burst:8@44-66
+EXPECT rain. It rains frogs || bg #9FB4C8 ; 🧑 50 68 42 face:smug>shock@40 fs:.8 ; ☂️ 50 36 50 shake@40-90 ; 🐸 50 0 18 rain:14@34-98
+V0185 perthyn
+You BELONG to the PURR-THING now || bg #FFE3EC ; 🐱 56 42 62 face:smug fs:.8 pulse ; 🧑 24 82 28 face:happy>shock@50 fs:.9 to:40,82@40-56 ; 🐾 40 66 26 drop@44-54
+The duckling thinks it BELONGS to the boot || bg #E9FBE5 ; floor #7BC65A ; 👢 60 60 50 to:120,60@50-86 hop@50-86 ; 🐤 26 76 28 face:love fs:.8 to:96,76@52-90 hop@10-90 ; ❤️ 30 48 18 pop@16-24 pulse gone@48
+One of these BELONGS with the sheep. PER-thin… || bg #7BC65A ; 🐑 20 64 32 ; 🐑 80 64 32 ; 🐺 50 60 42 face:happy fs:.8 wob ; 🐑 50 28 30 wob ; 👀 84 20 24 blink@50-96
+V0188 parhau
+PAR-HIGH: the golfer CONTINUES. Even in the lake || bg #7BC65A ; water #4BA3E3 fy:84 grow:36@14-90 ; 🏌️ 42 60 58 face:happy fs:.3 hop@10-98 ; 🐟 90 74 22 to:12,70@30-90 ; ⛳ 84 30 30
+The band CONTINUES. The ship does not || bg #2B2F55 ; 🚢 50 48 64 tilt:26@12-80 outd@60-98 ; water #1F5FA8 fy:66 ; 🎻 50 18 32 shake to:50,60@30-90 ; 🎺 26 20 28 shake to:26,58@30-90
+Granny's scarf: she CONTINUES. PAR-hi, it reaches the moon || bg #2B2F55 ; 👵 22 74 38 face:happy fs:.8 ; 🧶 40 84 20 spin:4 ; 🧣 34 62 26 pop@10-18 ; 🧣 44 52 26 pop@24-32 ; 🧣 54 42 26 pop@38-46 ; 🧣 64 32 26 pop@52-60 ; 🧣 74 24 26 pop@64-72 ; 🌕 84 16 34 face:sleep>shock@70 fs:.8
+V0193 nôl
+FETCH! KNOLL-dash: the dog FETCHES a stick, a chair, a policeman || bg #7BC65A ; 🐶 24 64 40 to:110,64@4-14 to:40,64@20-32 to:110,64@38-46 to:40,64@52-62 to:110,64@66-74 to:40,64@80-90 face:happy fs:.8 ; 🪵 124 74 22 to:62,80@20-32 ; 🪑 124 60 34 to:76,54@52-62 ; 👮 128 50 38 to:66,38@80-90
+FETCH the milk. He FETCHES the cow || bg #DFF3FF ; floor #C98B52 ; ☕ 18 74 30 face:sad>happy@60 fs:.6 ; 🧒 34 60 36 to:-30,60@6-20 show@0-28 ; 🧒 130 60 36 to:46,60@40-60 face:happy fs:.9 ; 🐮 160 54 52 to:76,54@40-60 face:shock fs:.7
+Mum: "FETCH the baby." NOLE! Wrong baby || bg #FFF4CC ; 👩 20 56 44 face:happy>shock@52 fs:.8 ; 🧒 120 60 34 to:54,60@20-46 face:smug fs:.9 ; 🦍 144 58 54 to:80,56@20-46 face:love fs:.5 ; 🍼 60 26 24 drop@60-70 hop@70-96
+V0211 caled
+KAL-ed: CALLUSED hands so HARD the nail bends || bg #FFF4CC ; box 50 88 90 16 #C98B52 ; line 50 56 50 80 #55606E 4 tilt:50@40-48 ; ✋ 50 10 40 to:50,40@30-40 to:50,16@50-62 ; lines 50 56 44 show@39-50 ; 🔩 80 26 24 face:shock fs:.9 wob
+The bread roll is HARD. It wins at bowling || bg #DFF3FF ; floor #C98B52 ; 🥯 12 74 32 to:120,74@14-56 spin:3@14-56 face:angry fs:.7 ; 🎳 72 60 44 shake@36-42 outu@42-60 spin:2@42-60 ; 💥 72 60 40 pop@36-42 gone@52
+HARD pillow. Good night. Clonk || bg #2B2F55 ; 🪨 50 76 56 ; 😴 50 0 40 to:50,48@20-34 squash@34-40 is:😵@36 shake@36-60 ; ⭐ 50 46 14 burst:9@36-66
+V0212 meddal
+METH-al: his MEDAL is chocolate. SOFT. Splat || bg #DFF3FF ; 🏅 50 34 48 squash@40-96 to:50,74@40-90 face:smug>sad@44 fs:.5 ; 🌞 84 16 30 grow:1.4@20-60 face:happy fs:.8 ; 🧑 18 74 34 face:happy>cry@56 fs:.9
+SOFT toy hug: he sinks in and disappears || bg #FFE3EC ; 🧸 50 56 76 squash@20-40 squash@44-60 ; 🧒 50 24 34 face:love fs:.9 to:50,62@20-50 gone@50-58 ; 🧦 50 34 16 pop@64-70 wob@70-98
+SOFT ice cream meets the sun. METH-al all over the dog || bg #FFF4CC ; 🍦 50 26 46 outd@30-60 ; 🐶 50 74 48 face:happy>yum@56 fs:.8 hop@66-98 ; ⚪ 50 56 16 show@54-100 grow:1.8@54-70 ; 🌞 88 14 24
+V0216 hwyr
+"WHO's LATE?" says the owl. HOO-ir. HOO-ir || bg #2B2F55 ; 🦉 66 42 56 face:sleep>angry@36 fs:.5 grow:1.3@36-50 ; 🧒 -14 76 30 to:24,76@10-34 face:scared fs:.9 shake@38-94 ; 🌕 14 16 24
+The rabbit is LATE. So is the tortoise he's riding || bg #7BC65A ; 🐢 24 74 42 flip to:70,74@4-96 ; 🐰 26 46 34 to:72,46@4-96 face:scared fs:.9 shake ; ⏰ 84 18 28 shake@20-90
+LATE for his own wedding: the cake got married instead || bg #FFE3EC ; 👰 26 56 46 face:sad>love@44 fs:.8 ; 🎂 74 62 44 up@34-46 face:love fs:.6 hop@50-98 ; ❤️ 50 26 16 burst:9@50-80 ; 🏃 130 82 24 to:96,82@70-90
+V0244 tlawd
+POOR busker sings so LOUD (TLOWD) they pay him to stop || bg #DFF3FF ; floor #9AA3AF ; 🧑‍🎤 34 54 54 shake@6-60 ; lines 60 38 30 blink@6-60 ; 🪙 50 0 14 rain:14@44-96 ; 🎩 72 80 28
+So POOR his wallet has a moth. The moth is POOR too || bg #E8EAF0 ; 👛 50 60 58 shake@10-24 face:sad fs:.5 ; 🦋 50 50 26 show@26-100 to:76,20@28-50 float
+The mouse is so POOR he shares one crumb with a ghost || bg #2B2F55 ; 🐭 26 60 42 face:sad>shock@50 fs:.9 ; ball 50 80 3 #FFD88A gone@56-60 ; 👻 76 56 46 pop@40-50 float to:62,60@50-60 face:yum fs:.7
+V0274 clyfar
+CLEVER dog finds a fish. CLEVER cat eats it || bg #E9FBE5 ; 🐶 24 58 44 face:smug>shock@60 fs:.8 ; 👓 24 52 30 ; 🐟 66 60 28 pop@20-28 gone@60-64 ; 🐱 100 40 42 to:76,54@46-60 face:yum fs:.8
+CLEVER! His brain is so big it needs a trolley || bg #FFE3EC ; floor #C98B52 ; 🧠 50 34 34 grow:1.9@14-60 face:smug fs:.7 ; 🛒 54 70 48 up@50-62 ; 💡 88 16 24 pop@66 wob@74-98
+CLEVER crow opens the door. The human pushes. It says pull || bg #DFF3FF ; 🚪 60 52 70 shake@14-46 outr@60-70 ; 🧑 26 60 42 face:angry>shock@62 fs:.8 shake@14-46 ; 🐦‍⬛ 110 24 30 to:78,46@46-58 to:92,20@64-76
+V0277 amhosibl
+IMPOSSIBLE! The hippo on the trapeze. Watch || bg #FFF4CC ; line 30 0 30 26 #111 1.5 ; line 70 0 70 26 #111 1.5 ; line 26 26 74 26 #111 2.4 ; 🦛 50 46 48 wob:16@0-60 to:50,120@62-78 face:smug>shock@58 fs:.4 ; 😱 14 84 26 ; 😱 86 84 26
+Fit the elephant in the Mini. am-HOSS-ibl… POSSIBLE! || bg #DFF3FF ; floor #9AA3AF ; 🐘 40 -20 58 to:48,46@10-30 squash@30-50 gone@50-56 ; 🚗 50 72 48 squash@30-50 grow:1.4@52-62 shake@60-96 face:happy>scared@52 fs:.4
+IMPOSSIBLE: the pig flies. The birds file a complaint || bg #BFE6FF ; 🐷 -20 50 44 to:54,40@6-40 float@40-98 face:love fs:.8 ; 🪽 -36 34 28 to:36,26@6-40 wob:24 ; 🪽 -4 34 28 flip to:74,26@6-40 wob:24 ; 🐦 20 80 26 face:shock fs:.7 ; 🐦 80 80 26 face:angry fs:.7
+V0286 hun
+The HEN (HEEN) loves her OWN reflection || bg #FFE3EC ; 🐔 26 54 46 face:love fs:.8 hop ; 🪞 74 50 64 ; 🐔 74 48 28 flip face:love fs:.8 hop ; ❤️ 50 24 14 burst:7@50-80
+Each to his OWN: the HEN has her OWN car, jet and moon || bg #2B2F55 ; 🐔 24 72 38 face:smug fs:.8 ; 🚗 70 80 32 pop@10-18 ; 🛩️ 70 48 32 pop@30-38 ; 🌕 76 18 30 pop@50-58 ; 👑 24 44 22 drop@66-78
+Everyone brings their OWN chair. The snail wins || bg #E9FBE5 ; floor #7BC65A ; 🧑 20 54 34 face:sad fs:.9 ; 🪑 20 76 26 ; 🐌 72 72 40 face:smug fs:.4 hop@40-98 ; 🏆 72 34 28 drop@46-58
+V0298 tenau
+TEN-EYE: so THIN a pin goes through the needle's EYE || bg #DFF3FF ; 🪡 60 50 74 ; box 10 40 2.5 50 #FFD43B to:56,42@16-50 to:110,44@50-84 ; ball 10 14 5 #FFD43B to:56,16@16-50 to:110,18@50-84 ; 😮 88 84 24
+THIN cat hides behind a lamp post. All of him || bg #2B2F55 ; floor #55606E ; 🐱 44 62 40 squash@0-1 gone@30-44 to:52,62@14-30 ; box 52 48 7 80 #9AA3AF ; 💡 52 8 24 ; 👀 52 50 20 pop@46-54 blink@60-98
+So THIN: he turns sideways and vanishes || bg #FFF4CC ; 🧍 50 54 72 gone@40-50 ; line 50 24 50 86 #111 1 show@48-76 ; ❓ 50 40 34 pop@56-64 gone@74 ; 🧍 50 54 72 pop@80-90
+V0302 sur
+SOUR lemon! His face folds up || bg #E9FBE5 ; 🍋 96 40 30 to:56,58@8-26 gone@26-32 ; 😮 50 54 60 show@0-32 ; 😖 50 54 60 show@32-100 squash@34-60 squash@64-90 shake@34-90
+The SOUR milk has gone off. It's gone off in a taxi || bg #FFF4CC ; floor #9AA3AF ; 🥛 30 58 46 face:angry fs:.5 legs to:64,48@20-36 outl@50-80 ; 🚕 64 70 44 up@4-12 outl@50-80 ; 💨 76 60 24 show@54-76
+SIR SOUR: the knight is a gooseberry || bg #DFF3FF ; ball 40 50 22 #A7D44B shake@40-60 ; 🗡️ 74 48 44 tilt:-60@36-44 tilt:60@50-58 ; 😖 40 50 34 ; 🐴 84 84 30 face:shock fs:.7
+V0305 cyfan
+The WHOLE family in one CARAVAN (KUV-an). And the cow || bg #BFE6FF ; floor #7BC65A ; 👨‍👩‍👧‍👦 16 60 36 to:58,56@10-26 gone@26-30 ; 🐮 -14 56 38 to:58,56@30-50 gone@50-54 face:happy fs:.7 ; 🚐 60 62 60 squash@26-32 squash@50-58 shake@58-98
+He ate the WHOLE cake. Including the chair || bg #FFE3EC ; floor #C98B52 ; 🎂 70 48 40 to:34,50@20-34 gone@34-38 ; 🪑 70 76 32 to:34,54@44-58 gone@58-62 ; 😋 28 52 40 grow:1.7@36-70
+The snake swallows a WHOLE bike || bg #7BC65A ; 🚲 74 62 48 to:46,58@20-40 gone@40-46 ; 🐍 34 54 60 squash@40-56 grow:1.3@50-66 face:happy>dizzy@60 fs:.4 ; 🔔 80 24 24 pop@66 shake@72-98
+V0308 lleol
+LOCAL shop for LOCAL sheep || bg #7BC65A ; 🏪 60 48 60 ; 🐑 -14 78 32 flip to:50,78@6-34 hop@40-60 ; 🐑 -40 78 32 flip to:24,78@6-34 ; 🧥 60 64 24 show@50-100 pop@50-58 wob@58-98
+Very LOCAL news: cat moves to other chair || bg #DFF3FF ; floor #C98B52 ; 🪑 24 66 42 ; 🪑 78 66 42 ; 🐱 24 40 36 arc:78,40@36-54 face:sleep>smug@54 fs:.9 ; 🎤 50 84 28 up@58-68 shake@70-96
+The LOCAL knows everyone. HLAY-ol: even the potholes || bg #FFF4CC ; floor #9AA3AF ; 👴 20 52 42 face:happy fs:.8 ; 👋 42 40 24 wob:24 ; 🕳️ 66 84 40 ; 👋 66 66 26 show@44-100 up@44-56 wob:24
+V0336 cyn bo hir
+SOON, says the snail. SOON. CYN BO HIR || bg #7BC65A ; 🐌 86 72 38 to:60,72@4-96 ; 🧒 16 62 36 is:👴@56 ; ⌛ 40 20 30 spin:2
+The kettle: SOON… SOON… NOW || bg #FFF4CC ; 🫖 50 60 60 face:sleep>angry@60 fs:.5 shake@34-96 grow:1.2@60-66 ; 💨 78 30 30 show@60-98 grow:1.8@60-90 ; ☕ 14 82 26
+"Before it's long": dinner SOON, the dog is already in position || bg #DFF3FF ; floor #C98B52 ; 🐶 50 60 52 face:love fs:.8 to:50,56@10-20 pulse ; 🍽️ 50 86 36 ; 💧 40 76 14 show@20-98 drop@30-44 ; 🍖 50 -20 34 to:50,14@20-90
+V0390 un deg dau
+ONE TEN TWO: TWELVE eggs march. The last one's late || bg #E9FBE5 ; 🥚 14 24 18 ; 🥚 32 24 18 ; 🥚 50 24 18 ; 🥚 68 24 18 ; 🥚 14 50 18 ; 🥚 32 50 18 ; 🥚 50 50 18 ; 🥚 68 50 18 ; 🥚 14 76 18 ; 🥚 32 76 18 ; 🥚 50 76 18 ; 🥚 120 76 22 legs to:72,74@30-60 face:scared fs:1
+TWELVE o'clock! The ghost clocks in || bg #2B2F55 ; 🕛 50 44 56 shake@20-60 ; 👻 50 60 44 up@50-66 float@66-98 ; ☕ 78 78 24 pop@72
+A ten-coin and two ducks: ONE TEN TWO = TWELVE || bg #FFF4CC ; 🔟 28 50 44 drop@4-18 ; 🦆 66 46 32 drop@26-38 hop@54-98 ; 🦆 84 68 32 drop@38-50 hop@54-98 ; ➕ 48 24 18 pop@24
+V0404 gwyrdd
+GWIRTH: GREEN EARTH. It ate all its greens || bg #2B2F55 ; 🌍 50 50 62 face:yum fs:.7 squash@24-32 squash@44-52 ; 🥦 100 20 28 to:50,58@10-26 gone@26-30 ; 🥬 0 20 28 to:50,58@32-46 gone@46-50 ; 🟢 50 50 58 show@54-100 op:.45
+GREEN with envy: the frog has a better hat || bg #FFF4CC ; 🧑 26 56 46 face:happy>angry@36 fs:.8 is:🤢@50 ; 🐸 74 62 44 face:smug fs:.7 ; 🎩 74 -20 34 to:74,32@16-32
+The sheep fell in the paint. GREEN sheep, GREEN field, lost || bg #7BC65A ; 🐑 40 30 48 to:50,60@14-30 op:1 ; 🟢 50 60 44 pop@30-38 op:.8 ; 👀 44 52 20 show@44-100 blink@50-98
+V0428 chwaer
+CHWAIR: my SISTER sings in the CHOIR. The glass gives up || bg #FFE3EC ; 👧 30 54 52 face:shock fs:.8 shake@10-60 ; lines 58 46 28 blink@10-60 ; 🍷 80 64 36 face:happy>scared@24 fs:.6 shake@24-46 gone@48-52 ; ✨ 80 64 14 burst:12@48-74
+SISTER borrows my shirt. It returns with a dog in it || bg #DFF3FF ; 👕 50 50 58 outr@14-30 ; 👕 -40 52 58 to:50,52@50-66 hop@70-98 ; 🐶 -40 24 36 to:50,24@50-66 hop@70-98 face:smug fs:.8 ; 👧 16 74 30 outr@14-30
+On her CHAIR (CHWAIR) my SISTER rules the world || bg #2B2F55 ; 🪑 50 66 60 ; 👧 50 40 44 face:smug fs:.8 ; 👑 50 -10 26 to:50,14@16-34 ; 🌍 84 74 26 orbit:8 face:scared fs:.8
+V0437 cefnder
+COUSIN KEV-ner: KEVIN arrives. With luggage. And a llama || bg #FFF4CC ; floor #C98B52 ; 👦 130 56 44 to:40,56@8-30 face:happy fs:.8 hop@50-98 ; 🧳 150 72 34 to:66,72@8-30 ; 🦙 150 50 50 to:82,48@34-54
+Which COUSIN is KEVIN? All of them || bg #DFF3FF ; 👦 20 54 38 face:happy fs:.8 hop@10-30 ; 👦 50 54 38 face:smug fs:.8 hop@30-50 ; 👦 80 54 38 face:yum fs:.8 hop@50-70 ; 🐶 50 86 26 pop@72-80 face:happy fs:.9 hop@80-98
+My COUSIN KEVIN fixed the shower || bg #E8EAF0 ; 🚿 60 26 44 shake@20-96 ; 👦 26 60 44 face:smug>shock@36 fs:.8 ; 🔧 48 46 24 tilt:90@14-28 ; water #4BA3E3 fy:104 grow:44@34-90
+V0449 wyneb
+WIN-eb: the WINNER's FACE. Bigger. BIGGER || bg #FFF4CC ; 😁 50 52 34 grow:2.3@14-70 ; 🏆 50 86 30 ; ✨ 16 18 20 blink@60-98 ; ✨ 84 18 20 blink@60-98
+The clown wipes his FACE off. Under it: a cat || bg #DFF3FF ; 🤡 50 52 62 gone@50-54 ; 🧽 10 40 28 to:76,44@12-26 to:26,56@28-40 to:90,80@42-56 ; 🐱 50 52 58 show@52-100 face:smug fs:.8 hop@66-98
+FACE in the pie. The pie now has a FACE || bg #FFE3EC ; 🥧 96 50 48 to:42,50@20-32 to:50,82@50-62 face:happy fs:.7 ; 🧑 36 48 54 face:smug>shock@32 fs:.8 shake@32-44
+V0452 trwyn
+TROO-in: a TROWEL for a NOSE. He sneezes concrete || bg #DFF3FF ; ball 36 48 24 #FFD43B ; 😐 36 48 50 shake@36-50 ; 🔻 58 50 26 tilt:-90 shake@36-50 ; 🧱 62 52 16 burst:9@48-76
+The TRAIN (TROO-in) goes in his NOSE || bg #FFF4CC ; 👃 66 48 70 shake@44-96 ; 🚂 -10 68 30 flip to:62,68@10-46 gone@44-50 ; 💨 50 82 26 show@56-96 to:20,82@56-90 grow:1.6@56-90
+Elephant catches a cold. In that NOSE || bg #E9FBE5 ; 🐘 60 48 66 shake@24-46 squash@46-54 ; 💨 26 50 30 show@50-88 to:0,50@50-88 grow:2.4@50-88 ; 🏠 14 74 28 outl@52-70 spin:-1@52-70
+V0454 dant
+TOOTH fairy? No. The DENTAL TOOTH collects YOU || bg #2B2F55 ; 🛌 40 76 52 outr@66-88 ; 🦷 76 -20 44 to:72,40@14-34 float@34-60 face:smug fs:.7 outr@66-88 ; 🪽 54 -26 24 to:50,34@14-34 wob:20 outr@66-88 ; 🪽 98 -26 24 flip to:94,34@14-34 wob:20 outr@66-88
+Loose TOOTH on a string. Tied to a rocket || bg #DFF3FF ; line 34 60 72 60 #111 1.4 show@0-48 ; 🦷 28 60 30 face:happy>shock@40 fs:.8 outu@46-64 ; 🚀 76 60 40 tilt:-45 shake@24-46 outu@46-60 ; 👋 28 60 26 pop@66-74 wob@74-98
+Granny's TEETH go for a walk || bg #FFE3EC ; floor #C98B52 ; 👵 78 52 44 face:happy>shock@34 fs:.8 ; 🦷 74 60 26 show@20-100 arc:44,74@20-34 to:-20,74@40-90 legs hop@40-90 face:smug fs:.8
