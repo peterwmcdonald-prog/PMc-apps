@@ -1,0 +1,68 @@
+V0180 cyfieithu
+Dog barks in, cat comes out: TRANSLATED into another IAITH || bg #DFF3FF ; 🐶 20 54 38 face:happy fs:.8 to:50,54@20-36 gone@34-40 ; 📠 54 54 54 shake@36-60 ; 🐱 54 54 38 show@56-100 to:86,54@58-76 face:shock fs:.8 ; ⚡ 54 20 24 blink@36-60
+TRANSLATE "moo" for the farmer. It was very rude || bg #7BC65A ; 🐮 24 58 46 face:angry fs:.7 shake@8-30 ; 💬 50 24 28 pop@10-18 to:74,26@24-38 ; 👨‍🌾 78 62 46 face:happy>shock@44 fs:.8 shake@44-70 ; 💢 78 26 24 pop@50-58 wob
+The parrot TRANSLATES for the pirate into a new IAITH: burp || bg #FFF4CC ; 🧔 34 62 54 face:happy>dizzy@60 fs:.8 ; 🦜 70 44 44 hop@14-50 shake@52-70 ; 💨 40 34 30 show@54-96 grow:1.7@54-80 to:20,26@54-90
+V0220 llwglyd
+HUNGRY! The tummy growls until it eats the plate. And the chair || bg #FFF4CC ; floor #C98B52 ; 😫 44 46 54 shake@8-46 is:😋@76 ; lines 44 70 40 blink@8-46 ; 🍽️ 90 66 34 to:52,56@48-60 gone@60-66 ; 🪑 110 66 38 to:52,56@62-74 gone@74-80
+So HUNGRY he looks under the LID (HLOOG-lid). The dinner is HUNGRY too || bg #E9FBE5 ; 🧑 22 52 44 face:yum>scared@50 fs:.8 shake@52-96 ; 🍗 64 60 44 face:angry fs:.6 show@32-100 grow:1.5@50-70 shake@54-98 ; 🎩 64 60 60 outu@28-42
+llwgu: starving! A HUNGRY hippo inhales the whole picnic || bg #DFF3FF ; 🦛 32 56 58 squash@44-52 squash@60-68 hop@74-98 ; 🍔 96 30 22 to:30,54@14-26 gone@26-30 ; 🍕 96 50 24 to:30,54@24-36 gone@36-40 ; 🍰 96 70 24 to:30,54@34-46 gone@46-50 ; 🎂 96 54 40 to:32,54@50-64 gone@64-68
+V0221 sychedig
+The camel is THIRSTY. SUCK! There goes the lake || bg #FFF4CC ; water #4BA3E3 fy:62 grow:104@24-70 ; 🐫 44 46 62 squash@26-34 squash@42-50 squash@58-66 grow:1.35@30-76 ; 🐟 80 90 20 face:happy>shock@50 fs:1.1
+THIRSTY cactus drinks the man's drink. And his hat || bg #FFE3B8 ; floor #E2B25B ; 🌵 66 58 60 face:sad>smug@44 fs:.5 grow:1.25@60-76 ; 🧑 22 62 42 face:happy>cry@44 fs:.8 ; 🥤 36 58 24 to:64,54@26-40 gone@40-46 ; 👒 22 40 26 to:66,28@56-70
+THIRSTY tongue rolls across the desert to the tap || bg #FFE3B8 ; 👅 14 66 44 to:70,70@14-54 shake@14-54 hop@66-98 ; 🚰 82 30 40 ; 💧 78 50 18 show@50-98 drop@54-66 burst:8@60-90
+V0227 anghywir
+WRONG! Shoes on hands, hat on foot. AN-cywir: not correct || bg #FFE3EC ; 🧍 50 54 62 wob ; 👟 28 48 22 wob ; 👟 72 48 22 flip wob ; 🎩 50 88 22 ; ❌ 84 18 28 pop@40-48 hop@50-98
+The WRONG end of the horse gets the carrot || bg #7BC65A ; 🐎 56 52 62 face:happy>shock@50 fs:.4 outl@60-82 ; 🥕 110 56 28 to:88,56@14-42 ; ❌ 50 22 34 pop@46-54 shake@54-90
+WRONG door! He walks into the lion's bathroom || bg #DFF3FF ; 🦁 66 56 46 face:shock fs:.7 show@40-100 shake@50-90 ; 🛁 66 76 54 show@40-100 ; 🚪 64 56 72 outu@30-42 ; 🧑 16 62 40 face:happy>scared@42 fs:.8 to:26,62@8-28 outl@62-76 ; ❌ 24 20 28 pop@50-58
+V0296 dwfn
+DOWN, DOWN, DOOVN… so DEEP an octopus says hello || bg #8FD0FF ; water #1F5FA8 fy:16 ; 🤿 50 20 40 to:50,84@8-64 shake@56-70 ; 🐟 14 44 18 outr@20-60 ; 🐙 78 76 34 up@50-64 face:smug fs:.7 ; 🫧 50 60 14 burst:12@62-92
+DOOVN DEEP hole: he drops a coin and waits… hits a mole || bg #DFF3FF ; box 50 70 100 64 #A8703A ; box 50 74 26 60 #3B2413 ; 🪙 50 10 16 to:50,86@14-56 ; 🦫 50 92 26 show@50-100 face:sleep>angry@58 fs:.8 to:50,44@62-76 shake@76-98
+DEEP bath: DOOVN goes the duck. Up comes a whale || bg #FFE3EC ; water #4BA3E3 fy:46 ; 🦆 50 38 34 to:50,120@20-48 ; 🫧 50 60 12 burst:10@44-66 ; 🐋 50 56 60 up@56-72 face:happy fs:.4 hop@76-98
+V0312 Seisnig
+Very ENGLISH: the queue. The tea joins it || bg #7BC65A ; floor #9AA3AF ; 💂 20 58 44 face:smug fs:.7 ; 💂 50 58 44 face:smug fs:.7 ; ☕ 120 66 36 legs to:80,66@20-60 face:happy fs:.7 ; ☔ 50 16 24 wob
+SAYS-nig: he SAYS "sorry" to a lamp post. How ENGLISH || bg #DFF3FF ; floor #9AA3AF ; 🎩 24 32 30 to:46,32@8-26 tilt:20@32-42 tilt:-20@46-56 ; 🧐 24 56 40 to:46,56@8-26 shake@26-32 ; box 72 54 6 68 #55606E ; 💡 72 18 26 face:shock fs:.8 ; 💦 56 40 12 burst:6@26-44
+ENGLISH breakfast fights back: the bacon is furious || bg #FFF4CC ; 🍳 50 56 74 wob ; 🫘 26 40 22 hop face:smug fs:.9 ; 🥓 70 40 30 hop@20-90 face:angry fs:.6 ; 🫖 16 82 32 inl@20-36 face:happy fs:.6 shake@40-90
+V0552 cyw iâr
+Cute CYW… chick grows… IÂR… ping! CHICKEN dinner || bg #FFF4CC ; 🐤 50 54 40 hop@2-24 is:🐔@28 is:🍗@62 grow:1.5@28-40 shake@50-62 ; 🔔 84 20 26 pop@60-66 shake@66-90
+The CHICKEN drumstick remembers it had legs || bg #E9FBE5 ; floor #C98B52 ; 🍽️ 50 78 52 ; 🍗 50 62 46 face:sleep>happy@36 fs:.6 legs to:120,60@50-86 hop@34-90
+A CHICKEN goes shopping for CHICKEN. Awkward || bg #DFF3FF ; floor #9AA3AF ; 🐔 26 56 48 face:happy>shock@46 fs:.8 shake@48-80 ; 🛒 58 66 44 ; 🍗 58 20 32 drop@26-42 to:58,52@42-46
+V0023 mynd â
+MYND (go) with it: he TAKES the dog. The dog TAKES him || bg #7BC65A ; floor #C98B52 ; 🐕 30 72 34 flip outr@20-50 ; 🚶 10 58 40 flip outr@30-60 tilt:60@30-60 ; 💨 14 76 26 pop@48-56 gone@80
+TAKE the umbrella. The umbrella TAKES granny || bg #BFE6FF ; floor #7BC65A ; 👵 40 60 44 face:happy>shock@36 fs:.8 to:120,-20@40-88 ; ☂️ 48 30 40 to:128,-46@40-88 wob@10-90 ; 💨 10 40 34 blink@20-70
+Snail MYNDs Â his house. TAKES the sofa and telly too || bg #E9FBE5 ; floor #7BC65A ; 🐌 34 72 38 flip to:66,72@4-96 ; 🛋️ 30 48 34 to:62,48@4-96 ; 📺 30 26 28 to:62,26@4-96 wob
+V0024 dod â
+DOD (come) with it: BRING cake. He BRINGS a horse || bg #FFE3EC ; floor #C98B52 ; 🎂 20 68 34 face:happy>sad@50 fs:.7 ; 🧑 120 58 40 to:86,58@10-34 face:smug fs:.8 ; 🐴 150 52 52 to:56,52@20-46 face:happy fs:.6 hop@50-96
+The dog BRINGS a stick. The whole tree, in fact || bg #7BC65A ; 🌳 140 40 66 to:52,40@10-54 wob@10-90 ; 🐶 150 74 38 to:56,74@10-54 face:love fs:.8 ; 🧑 14 66 32 face:happy>shock@44 fs:.8
+The cat BRINGS you a present. It's alive and cross || bg #DFF3FF ; floor #C98B52 ; 🐱 120 50 46 to:68,50@8-30 face:love fs:.8 ; 🎁 94 74 30 to:36,74@8-36 gone@46-50 ; 🐭 36 70 34 pop@48-56 face:angry fs:.9 shake@56-96
+V0081 dod yn ôl
+The sheep went away. It COMES BACK with sunglasses || bg #DFF3FF ; floor #7BC65A ; 🐑 50 66 46 outl@8-28 ; 🐑 -30 66 46 flip show@40-100 to:50,66@44-66 hop@68-98 ; 🕶️ -16 54 22 show@40-100 to:64,54@44-66 hop@68-98
+DOD YN ÔL: throw the cat out, it COMES BACK. Always || bg #2B2F55 ; 🚪 24 50 66 ; 🐱 30 66 32 arc:110,60@10-26 to:30,66@30-46 arc:110,40@52-66 to:30,66@70-86 face:smug fs:.9 spin:1@10-26
+Yo-yo man: goes down, COMES BACK, goes down… || bg #FFF4CC ; line 50 0 50 60 #111 1.5 ; 🧑 50 40 44 to:50,78@4-24 to:50,24@26-48 to:50,78@52-72 to:50,40@76-98 spin:2 face:dizzy fs:.8
+V0120 gwahodd
+The builder brings the INVITATION on his HOD. GWA-HOD || bg #FFF4CC ; floor #C98B52 ; 👷 -20 58 46 to:36,58@6-34 face:happy fs:.8 ; 🧱 -8 32 26 to:48,32@6-34 wob@6-40 ; 💌 -8 16 26 to:48,16@6-34 arc:80,60@44-60 grow:1.6@60-72
+INVITE one duck. ONE. They all came || bg #FFE3EC ; floor #C98B52 ; 💌 50 20 30 gone@14-22 ; 🦆 26 68 32 pop@22-30 hop@40-98 ; 🦆 50 70 32 pop@34-42 hop@42-98 ; 🦆 74 68 32 pop@44-52 hop@52-98 ; 🦆 38 44 32 pop@54-62 hop@62-98 ; 🦆 64 44 32 pop@62-70 hop@70-98
+INVITE the vampire in. Mistake || bg #2B2F55 ; 🚪 50 52 78 outl@30-46 ; 🧛 52 58 58 show@32-100 face:happy>smug@60 fs:.6 grow:1.3@60-76 ; 🦇 20 20 24 show@40-100 orbit ; 🦇 82 24 24 show@40-100 orbit:9
+V0133 disgleirio
+GLAIR! His bald head SHINES. Planes crash || bg #BFE6FF ; 👨‍🦲 50 64 62 face:smug fs:.7 ; lines 50 38 62 pulse blink@20-96 ; ✈️ 110 20 24 to:40,16@10-50 tilt:-150@50-60 outd@60-80
+The SUN polishes itself and SHINES. Too much GLARE || bg #8FD0FF ; 🌞 50 46 56 grow:1.6@30-70 face:happy>smug@50 fs:.8 ; 🧽 20 60 26 to:70,30@4-20 to:30,60@20-34 gone@34-40 ; 🕶️ 50 38 44 drop@72-84
+SHINE your shoes. dis-GLAIR-yo: now ships follow them || bg #2B2F55 ; water #1F5FA8 fy:80 ; 👞 60 62 46 face:happy fs:.6 ; ✨ 40 34 28 blink@10-98 ; ✨ 82 40 24 blink@20-98 ; ⛵ -10 72 30 to:26,72@20-90
+V0162 gwagio
+EMPTY your pockets: keys, a fish, a whole camel || bg #FFF4CC ; floor #C98B52 ; 👖 24 46 54 face:happy fs:.6 shake@8-90 ; 🔑 32 40 18 show@10-100 arc:52,80@12-26 ; 🐟 32 40 24 show@30-100 arc:70,78@32-46 ; 🐫 32 40 14 show@50-100 arc:72,54@52-70 grow:3.2@52-70
+The bath EMPTIES. GWAG! So does the duck || bg #DFF3FF ; water #4BA3E3 fy:34 grow:104@12-66 ; 🦆 50 28 34 to:50,90@12-60 spin:4@36-74 gone@62-74 face:happy>scared@36 fs:.6 ; 🕳️ 50 92 28 show@50-100
+The plunger EMPTIES the whole room. Even the cat || bg #E8EAF0 ; 🪠 22 50 50 shake@8-84 ; 🪑 78 70 30 to:24,72@10-26 gone@24-28 ; 🪴 84 40 30 to:24,72@28-42 gone@40-44 ; 🐱 72 60 32 to:24,72@46-62 gone@60-64 face:scared fs:.9 ; 🌀 24 78 24 spin:5
+V0243 cyfoethog
+So RICH the pig bathes in gold || bg #FFE3EC ; water #FFD43B fy:60 ; 🐷 50 48 50 face:smug fs:.8 float ; 👑 50 22 28 float ; 🪙 50 0 13 rain:14
+RICH dog throws money at the cat to go away || bg #FFF4CC ; 🐶 24 54 46 face:smug fs:.8 ; 🎩 24 26 32 ; 💵 36 60 26 show@14-100 arc:70,56@16-30 ; 💵 36 60 26 show@32-100 arc:74,70@34-48 ; 💵 36 60 26 show@50-100 arc:78,46@52-66 ; 🐱 80 56 36 face:angry>love@56 fs:.8
+CUV-OY-thog: "OY, my yacht has a yacht." RICH || bg #BFE6FF ; water #4BA3E3 fy:74 ; 🛥️ 44 60 66 float ; 🚤 88 66 28 float ; 🦢 12 68 26 float face:smug fs:.7 ; 💎 44 24 28 spin wob
+V0280 arferol
+A NORMAL day: fel ARFER, the goat rides past || bg #DFF3FF ; floor #9AA3AF ; 🧑 24 58 42 face:sleep fs:.8 ; ☕ 40 68 18 ; 🚲 130 72 40 to:-40,72@16-76 ; 🐐 130 50 40 to:-40,50@16-76
+Everything NORMAL. Nothing to see. The octopus is ironing || bg #FFF4CC ; floor #C98B52 ; 🐙 50 48 58 face:happy fs:.6 wob ; 👔 20 74 30 ; 👕 80 74 30 ; 👍 84 18 26 pop@40-48 hop@50-96
+NORMAL, NORMAL, NORMAL… one of these eggs is not || bg #E9FBE5 ; floor #C98B52 ; 🥚 20 72 28 ; 🥚 50 72 28 shake@30-50 gone@50-54 ; 🥚 80 72 28 ; 🦖 50 56 56 pop@52-62 face:smug fs:.4 shake@64-96
+V0301 melys
+MEL-is so SWEET (mêl = honey) even the bear melts || bg #FFF4CC ; 🐻 50 48 58 face:yum>love@50 fs:.8 squash@60-96 ; 🍯 86 74 34 to:56,66@10-30 tilt:-60@20-32 to:86,74@50-62 tilt:60@50-62 ; 🐝 20 20 20 orbit
+SWEET tooth: the tooth eats sweets and dances || bg #FFE3EC ; 🦷 50 56 56 face:yum fs:.7 legs hop@40-98 ; 🍬 10 20 24 arc:50,58@8-22 gone@22-26 ; 🍭 90 20 28 arc:50,58@26-40 gone@40-44
+So SWEET the ants carry the cake away. And you || bg #7BC65A ; 🎂 30 60 40 outr@30-60 hop@14-60 ; 🐜 22 84 22 outr@30-60 ; 🐜 42 84 22 outr@30-60 ; 🧑 16 58 34 show@56-100 inl@56-66 outr@70-96 hop@66-96 face:shock fs:.8 ; 🐜 14 82 22 show@56-100 inl@56-66 outr@70-96
+V0376 oriawr
+An hour (AWR) on your wrist: the WATCH runs. Literally || bg #DFF3FF ; floor #9AA3AF ; ⌚ 20 58 52 legs to:80,58@8-50 to:20,58@54-94 face:scared fs:.4
+The WATCH shouts the hour. ORI-OWR! Everybody jumps || bg #FFF4CC ; ⌚ 32 54 62 shake@30-60 face:sleep>angry@30 fs:.4 ; lines 32 54 84 blink@30-60 ; 😴 80 60 34 is:😱@34 outu@44-60
+The croc swallowed the WATCH. Tick tick tick || bg #E9FBE5 ; water #4BA3E3 fy:74 ; ⌚ 86 20 26 drop@4-14 to:60,56@18-32 gone@32-36 ; 🐊 48 62 66 hop@44-98 ; ⏰ 48 58 18 blink@44-98

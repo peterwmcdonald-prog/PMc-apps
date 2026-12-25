@@ -108,7 +108,7 @@ function mount(el, spec, base){
           case 'wob': if(on) rot += Math.sin(w * .9) * (v || 9); break;
           case 'spin': rot += 360 * (v || 1) * (m.timed ? io(p) : p); break;
           case 'grow': { const k = lerp(1, v || 1.5, io(p)); sx *= k; sy *= k; } break;
-          case 'tilt': rot += v * io(p); break;
+          case 'tilt': rot += m.timed ? v * io(p) : v; break;   // no times: always at that angle
           case 'squash': if(on){ const k = Math.sin(p * Math.PI); sy *= 1 - .55 * k; sx *= 1 + .4 * k; } break;
           case 'pulse': if(on){ const k = 1 + .1 * Math.sin(w * 1.6); sx *= k; sy *= k; } break;
           case 'float': if(on){ y += Math.sin(w * .5) * 3; x += Math.cos(w * .35) * 1.5; } break;
