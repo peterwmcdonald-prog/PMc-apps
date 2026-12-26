@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gramadeg-v69';
+const CACHE_NAME = 'gramadeg-v70';
 // Memory pictures made on this phone (kept across app updates; read by pics.js).
 const IMG_CACHE = 'cymraeg-img';
 const APP_SHELL = [
