@@ -29,7 +29,7 @@ The scene is 100 × 100, centre 50,50. Later items are drawn on top. Times run 0
 | Item | Means |
 |---|---|
 | `🐶 x y size` | any emoji (or an OpenMoji name with _ for spaces) |
-| `box x y w h colour` · `ball x y r colour` · `line x1 y1 x2 y2 colour width` | shapes |
+| `box x y w h colour` · `ball x y r colour` · `line x1 y1 x2 y2 colour width` | shapes. A `box` is placed by its CENTRE; on a `line`, `to:` is a shift, not a place |
 | `bg colour` · `floor colour` · `flash colour` · `len seconds` | background, ground at y 88, flicker, loop length |
 | `water colour fy:LEVEL grow:NEWLEVEL@a-b` | liquid filling from below (level = y of the surface) |
 | `lines x y size` | shout or impact lines |
