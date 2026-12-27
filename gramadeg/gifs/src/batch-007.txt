@@ -1,7 +1,3 @@
-V0474 peswch
-A PESKY COUGH in the silent theatre. The curtain falls off || bg #7A1F3D ; box 50 15 100 30 #B22222 to:50,100@60-74 ; 🎻 74 48 34 wob@4-40 ; 🧑 28 68 42 face:happy>scared@28 fs:.8 shake@36-60 ; lines 28 68 70 blink@36-60 ; 😠 74 72 28 pop@44-52
-COUGH, COUGH… PESS-OOCH! Up comes a frog || bg #DFF3FF ; floor #C98B52 ; 👨 28 54 50 face:shock>happy@50 fs:.8 shake@8-44 ; 🐸 36 60 26 show@44-100 arc:76,72@44-60 hop@64-98 face:smug fs:.7
-The volcano has a little COUGH. Oh dear || bg #BFE6FF ; floor #7BC65A ; 🌋 50 58 66 shake@16-46 face:scared fs:.3 ; 🔥 50 20 14 burst:12@46-80 ; 🍯 86 74 28 pop@66-74
 V0482 fferyllfa
 FERAL! The CHEMIST's pills have gone wild || bg #DFF3FF ; floor #C98B52 ; 🧑‍⚕️ 50 44 40 face:happy>scared@24 fs:.8 shake@24-96 ; 💊 10 70 24 to:86,70@10-40 to:14,70@50-84 hop face:angry fs:.7 ; 💊 90 80 24 to:20,80@10-44 to:90,80@50-88 hop face:angry fs:.7
 The CHEMIST: "one spoonful". The dragon's fire turns to bubbles || bg #FFF4CC ; floor #9AA3AF ; 🐲 28 52 52 face:sad>happy@50 fs:.5 ; 🥄 100 50 28 to:48,58@14-34 gone@38 ; 🔥 60 40 26 show@4-30 pulse ; 🫧 60 44 16 burst:12@50-96
@@ -110,18 +106,6 @@ V0675 bòs
 BOSS baby. "You're late." The staff salute || bg #DFF3FF ; floor #C98B52 ; box 50 75 60 26 #8A5A33 ; 👶 50 44 40 face:angry fs:.9 hop@30-50 ; 👔 50 68 24 ; 🫡 14 40 24 pop@36-44 ; 🫡 86 40 24 pop@42-50
 BOSS chair spins. It's the cat. It was always the cat || bg #2B2F55 ; floor #55606E ; box 50 55 44 50 #111111 ; 🐱 50 48 40 show@40-100 pop@40-50 face:smug fs:.9 ; 🐟 80 78 24 pop@60-68 ; lines 50 48 86 show@40-52
 The BOSS shouts. His hair resigns || bg #FFE3EC ; 👨‍🦲 50 60 54 face:angry fs:.8 shake@10-60 ; ball 50 34 15 #7A4A24 to:90,6@40-60 to:130,-20@60-70 ; lines 50 64 90 blink@10-60
-V0679 myfyriwr
-STUDENT lost in thought. Really lost. Send a dog || bg #BFE6FF ; 💭 46 34 66 ; 🧑‍🎓 46 32 26 face:sad fs:.8 orbit:7 ; 🐕 100 82 30 to:40,82@30-70 ; 🔦 86 74 18 op:.9 to:26,76@30-70
-MUV-UR-YOOR bed! The STUDENT and noon meet for the first time || bg #FFF4CC ; floor #C98B52 ; 🛏️ 46 68 60 ; 🧑‍🎓 34 50 28 face:sleep>shock@50 fs:.8 ; 🌞 90 90 32 to:80,22@8-50 face:happy>angry@50 fs:.6 shake@52-96
-STUDENT cooks: one pan, one bean, one fire engine || bg #FFE3EC ; floor #C98B52 ; 🧑‍🎓 24 50 38 face:happy>scared@36 fs:.8 ; 🍳 56 66 34 ; 🔥 56 46 30 pop@28-38 pulse@38-70 gone@72 ; 🚒 130 72 40 to:84,72@50-66 ; 💦 62 44 26 pop@66-72
-V0680 disgybl
-PUPIL gobbles his homework. The dog is innocent || bg #DFF3FF ; floor #C98B52 ; 🧑‍🎓 32 50 46 face:yum fs:.8 squash@20-30 squash@36-46 ; 📄 66 56 26 to:36,56@12-26 gone@30 ; 🐶 78 68 34 face:shock fs:.8 ; 😇 78 34 18 pop@50-58
-DISC-GOBBLE: the PUPIL catches frisbees in his teeth || bg #7BC65A ; 🥏 -10 20 26 to:46,58@14-34 spin:3@14-34 ; 🧒 56 58 46 face:happy>yum@34 fs:.8 hop@40-96 ; 🧑‍🏫 88 40 30 face:shock fs:.8
-Every PUPIL looks out of the window. A llama looks in || bg #FFF4CC ; box 50 27 52 38 #8FD0FF ; 🦙 120 30 40 to:50,30@16-40 face:smug fs:.3 ; box 50 65 100 6 #8A5A33 ; 🧒 20 78 26 face:happy>shock@42 fs:.8 ; 🧒 50 78 26 face:happy>love@42 fs:.8 ; 🧒 80 78 26 face:happy>shock@42 fs:.8
-V0682 gwers
-WORST LESSON ever: teacher bores even the clock to sleep || bg #E9FBE5 ; 🧑‍🏫 24 50 44 face:happy fs:.8 wob ; 🕒 78 24 34 face:happy>sleep@40 fs:.5 tilt:30@50-64 ; 😴 70 74 28 pop@20-28 ; 💤 90 54 18 pop@56-64 float
-Flying LESSON for penguins. Off you go! Oh || bg #BFE6FF ; box 20 77 40 46 #FFFFFF ; 🐧 24 38 32 face:happy>shock@40 fs:.4 to:50,30@20-38 to:62,110@42-60 ; 🦅 82 20 34 face:happy fs:.4 ; 💦 62 84 30 pop@58-64
-Dance LESSON: the elephant leads. The floor follows || bg #FFE3EC ; floor #C98B52 ; 🐘 40 50 54 hop:.8 face:love fs:.3 ; 🐭 78 68 26 face:scared fs:.9 shake ; 🎵 20 14 20 float ; 🎵 82 24 20 float
 V0687 prawf
 PROOF of the pudding: TEST it. And TEST it. And TEST it || bg #FFF4CC ; floor #C98B52 ; 🧑‍🔬 24 50 46 face:happy>yum@20 fs:.8 grow:1.4@20-90 ; 🍮 74 66 44 grow:.7@20-34 grow:.6@44-58 grow:.3@68-82 ; 🥄 60 48 20 orbit:14
 PROWF! The dog marks the TEST with his paw || bg #DFF3FF ; box 50 57 48 62 #FFFFFF ; 🐾 50 -20 30 to:42,44@14-26 ; 🐾 50 -20 30 to:60,64@34-46 ; 🐶 82 26 34 face:smug fs:.8 shake@14-20
@@ -134,10 +118,6 @@ V0699 dysgwr
 LEARNER driver. Everyone get on the roof || bg #DFF3FF ; floor #55606E ; 🚗 90 72 40 to:50,72@4-24 to:70,72@28-46 to:14,72@50-90 shake ; 🏠 50 44 40 ; 🧑 42 18 18 drop@8-18 face:scared fs:.8 ; 🐶 58 18 18 drop@14-24 face:scared fs:.8
 LEARNER on ice skates holds onto a penguin. Mistake || bg #BFE6FF ; floor #E8F6FF ; 🧑 36 52 40 face:scared>dizzy@56 fs:.8 wob:20@4-54 tilt:-90@56-66 to:36,74@56-66 ; ⛸️ 36 80 22 ; 🐧 62 66 32 face:happy fs:.4 outr@56-74
 DUSK-OOR: the LEARNER studies till DUSK. Owl marks it || bg #2B2F55 ; floor #8A5A33 ; 🌇 78 24 34 ; 🧑 30 56 42 face:happy>sleep@50 fs:.8 ; 📚 60 74 30 ; 🦉 60 44 30 drop@54-66 face:smug fs:.6
-V0700 camgymeriad
-MISTAKE: he salted the tea and sugared the chips || bg #FFF4CC ; floor #C98B52 ; 🧑 50 40 42 face:happy>shock@54 fs:.8 shake@54-80 ; ☕ 22 72 34 ; 🍟 78 72 34 ; 🧂 22 40 22 tilt:140 shake@8-40 gone@46 ; box 78 40 13 13 #FFFFFF show@8-46 shake@8-46
-CAM = bent: one little MISTAKE and the bridge meets a cow || bg #BFE6FF ; water #2E7FBF fy:84 ; line 0 60 48 60 #55606E 7 ; line 52 44 100 44 #55606E 7 ; 👷 24 40 34 face:happy>shock@44 fs:.8 ; 🐄 78 26 34 flip ; 🤦 50 84 26 pop@52-60
-MISTAKE at the barber's: "a little off the top" || bg #FFE3EC ; 💈 88 40 34 ; 🧑‍🦱 40 54 52 is:👨‍🦲@44 face:happy>cry@50 fs:.8 ; ✂️ 90 14 26 to:44,24@12-28 shake@28-44 to:96,10@50-58 ; 💨 40 28 34 show@38-52
 V0701 enghraifft
 ENGLISH RIFF! For EXAMPLE: granny on guitar || bg #2B2F55 ; floor #55606E ; 👵 50 48 46 face:smug fs:.8 hop@10-96 ; 🎸 52 66 40 wob:20@10-96 ; ⚡ 16 24 24 blink ; ⚡ 84 24 24 blink@10-98
 A good EXAMPLE: mummy duck. A bad EXAMPLE: uncle duck || bg #7BC65A ; 🦆 24 40 34 to:14,40@4-90 ; 🐥 44 44 16 to:34,44@4-90 hop ; 🐥 58 44 16 to:48,44@4-90 hop ; 🦆 74 76 36 spin:2 face:dizzy fs:.3 ; 🕶️ 40 80 18

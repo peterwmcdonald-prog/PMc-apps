@@ -50,7 +50,7 @@ function face(f){   // drawn in a 40 × 40 box centred on 0,0
     happy: eye(.6, -.6) + p('M-9 7Q0 19 9 7Z', 2, '#fff'), sad: eye(-1, 2) + p('M-7 14Q0 6 7 14') + p('M-15 -11L-6 -14M15 -11L6 -14'),
     angry: eye(1, 1) + p('M-8 13Q0 7 8 13') + p('M-16 -14L-4 -9M16 -14L4 -9', 3), shock: eye(0, 0) + `<ellipse cx="0" cy="11" rx="4.5" ry="6" fill="#111"/>` + p('M-14 -15Q-9 -18 -5 -15M14 -15Q9 -18 5 -15'),
     scared: eye(0, 0) + p('M-9 11l3-3 3 3 3-3 3 3 3-3 3 3') + p('M-15 -12L-6 -15M15 -12L6 -15'), sleep: p('M-15 -3Q-9 2 -4 -3M15 -3Q9 2 4 -3', 2.6) + `<ellipse cx="0" cy="10" rx="3" ry="4" fill="#111"/>`,
-    dizzy: p('M-13 -8l8 8M-5 -8l-8 8M13 -8l-8 8M5 -8l8 8', 2.8) + p('M-8 11q4-5 8 0t8 0'), dead: p('M-13 -8l8 8M-5 -8l-8 8M13 -8l-8 8M5 -8l8 8', 2.8) + p('M-7 11H7') + `<path d="M1 11v6q3 3 6 0v-6z" fill="#F36" ${K} stroke-width="1.6"/>`,
+    dizzy: `<circle cx="-9" cy="-4" r="6.6" fill="#fff" ${K} stroke-width="1.6"/><circle cx="9" cy="-4" r="6.6" fill="#fff" ${K} stroke-width="1.6"/>` + p('M-12 -7l6 6M-6 -7l-6 6M12 -7l-6 6M6 -7l6 6', 2.8) + p('M-8 11q4-5 8 0t8 0'), dead: p('M-13 -8l8 8M-5 -8l-8 8M13 -8l-8 8M5 -8l8 8', 2.8) + p('M-7 11H7') + `<path d="M1 11v6q3 3 6 0v-6z" fill="#F36" ${K} stroke-width="1.6"/>`,
     love: `<path d="M-9 3l-6-6a3.6 3.6 0 0 1 6-4 3.6 3.6 0 0 1 6 4zM9 3l-6-6a3.6 3.6 0 0 1 6-4 3.6 3.6 0 0 1 6 4z" fill="#E22" ${K} stroke-width="1.6"/>` + p('M-8 8Q0 18 8 8Z', 2, '#fff'),
     smug: eye(2, 0) + p('M-14 -11H-4M4 -14L14 -12', 2.6) + p('M-6 11Q3 13 8 6'), cry: eye(0, 2) + p('M-8 15Q0 5 8 15Z', 2, '#fff') + `<path d="M-13 3q-4 8 0 9t2-9M13 3q4 8 0 9t-2-9" fill="#4BF" ${K} stroke-width="1.2"/>`,
     yum: eye(0, -1) + p('M-9 7Q0 17 9 7Z', 2, '#fff') + `<path d="M1 12v6q3.5 4 7 0v-9z" fill="#F36" ${K} stroke-width="1.6"/>`

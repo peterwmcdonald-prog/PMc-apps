@@ -26,10 +26,6 @@ V0235 prydferth
 PRYD-FAIR: the pig looks in the mirror. BEAUTIFUL! || bg #FFE3EC ; floor #C98B52 ; 🪞 76 48 60 shake@50-60 ; 🐷 30 52 44 face:happy>love@34 fs:.8 pulse@36-96 ; 💄 14 80 20 arc:34,66@14-28 gone@30 ; ✨ 48 24 24 blink@40-98
 BEAUTIFUL butterfly lands. The tough old helmet blushes || bg #7BC65A ; 🦋 90 10 30 to:50,34@8-40 float ; 🪖 50 66 56 face:angry>love@42 fs:.6 ; 💗 24 30 20 pop@50-58 float ; 💗 78 24 20 pop@60-68 float
 So BEAUTIFUL that flowers grow where she sneezes || bg #DFF3FF ; floor #7BC65A ; 👸 22 56 46 face:love>shock@28 fs:.8 shake@22-34 ; 💨 44 52 26 pop@32-36 gone@44 ; 🌷 56 74 30 up@38-48 ; 🌻 74 68 38 up@46-56 ; 🌹 92 74 30 up@54-64
-V0236 hyll
-An UGLY old HULL. Its face frightens the sharks || bg #BFE6FF ; water #1F6FA8 fy:66 ; ⛵ 40 46 58 face:angry fs:.5 wob ; 🦠 26 62 14 ; 🦠 52 64 14 ; 🦈 90 78 34 to:70,78@4-28 outr@40-56 flip face:happy>scared@32 fs:.5
-UGLY jumper. Even the moth says HLLEE-yuck || bg #FFF4CC ; 👕 50 54 66 wob ; 🐸 50 50 24 ; 🦋 100 20 24 to:62,36@8-36 to:120,10@50-66 face:yum>shock@38 fs:.8 ; 🤢 14 22 28 pop@52-60 shake@60-96
-UGLY duckling grows up… into a frog. Oh || bg #7BC65A ; water #4BA3E3 fy:72 ; 🐥 50 54 40 face:sad fs:.6 is:🐸@50 grow:1.4@50-62 face:sad>happy@50 shake@36-50 ; 🦢 90 58 32 face:shock fs:.3 show@54-100
 V0238 brwnt
 The rugby ball takes the BRUNT. Splat: DIRTY! || bg #7BC65A ; floor #8A5A33 ; 🧑 50 54 48 face:happy>shock@34 fs:.8 ; 🏉 -10 30 30 arc:46,56@16-34 gone@38 ; ball 40 48 7 #6B4226 pop@34-40 ; ball 62 58 9 #6B4226 pop@36-42 ; ball 50 76 11 #6B4226 pop@38-44 ; ball 34 68 6 #6B4226 pop@40-46
 DIRTY pig takes a bath. Now the bath is DIRTY || bg #FFE3EC ; floor #C98B52 ; 🛁 50 66 66 ; 🐷 50 -20 36 to:50,46@16-32 face:happy fs:.8 ; box 50 74 72 24 #6B4226 pop@36-52 op:.8 ; 🧼 86 30 24 face:happy>scared@36 fs:.7 to:120,20@54-70
@@ -44,14 +40,6 @@ V0250 ysgafn
 us-GAVN: she GAVE him a feather. So LIGHT he floats || bg #BFE6FF ; floor #7BC65A ; 🪶 80 10 30 to:58,52@8-34 to:58,2@40-92 float ; 🐘 44 60 50 to:44,24@40-92 face:happy>love@40 fs:.4 float@40-98
 LIGHT as air: the cow blows away on the breeze || bg #DFF3FF ; floor #7BC65A ; 🐄 50 66 44 to:80,36@26-46 to:140,4@46-74 spin:1@30-74 ; 🌬️ 14 44 40 grow:1.2@20-30 pulse@24-70 ; 🍃 40 40 18 blink@24-70
 Weightlifter lifts a LIGHT marshmallow. Shows off || bg #FFE3EC ; floor #C98B52 ; 🧑 50 62 46 face:angry>smug@44 fs:.8 shake@10-40 ; box 50 68 24 16 #FFFFFF to:50,24@36-50 ; 🎉 14 24 26 pop@56-64 ; 👏 86 24 26 pop@60-68 shake@68-98
-V0256 swnllyd
-SŴN (noise)! So LOUD the cat's hair falls off || bg #FFF4CC ; 📢 20 50 46 flip shake@20-90 ; lines 40 50 60 blink@20-90 ; 🐈 76 58 46 is:🐀@52 shake@20-52 ; 💨 76 50 40 pop@48-56 gone@66
-LOUD baby. Grandad turns his ears off. Smug || bg #DFF3FF ; floor #C98B52 ; 👶 24 62 40 face:cry fs:.9 shake ; lines 24 62 64 blink ; 👴 76 54 44 face:scared>smug@50 fs:.8 ; 🎧 76 44 44 drop@36-50
-The LOUDEST thing in the library is a crisp || bg #E9FBE5 ; floor #C98B52 ; 📚 16 66 40 shake@36-60 ; 🐿️ 52 60 44 face:happy>scared@44 fs:.4 ; 🥨 52 26 20 to:46,56@20-34 gone@36 ; 💥 52 50 80 show@36-50 ; 🤫 84 30 34 pop@52-60 grow:1.4@62-80
-V0258 sâl
-Too ILL for the January SALE. He goes in the bed || bg #FFE3EC ; floor #9AA3AF ; 🛏️ 60 64 60 to:20,64@36-92 ; 🤒 52 48 26 to:12,48@36-92 ; 🛍️ 92 30 26 float ; 🛍️ 16 22 24 float
-The thermometer is ILL. Who takes ITS temperature? || bg #DFF3FF ; 🌡️ 50 52 66 wob face:sad fs:.4 ; 🌡️ 86 40 20 inr@28-44 ; 🧣 50 66 30 drop@14-28
-ILL whale: one sneeze, and SAAL goes the sail || bg #BFE6FF ; water #2E7FBF fy:64 ; 🐳 34 62 50 face:sad>shock@40 fs:.4 shake@28-42 ; 💦 50 30 34 pop@42-48 gone@62 ; ⛵ 78 56 32 to:120,-20@44-70 spin:1@44-70
 V0263 peryglus
 DANGEROUS! Beware of the… bunny? PERIL! || bg #7BC65A ; ⚠️ 22 40 46 shake@4-40 ; 🐰 64 62 44 face:happy>angry@44 fs:.7 hop@4-40 grow:1.7@44-60 shake@60-98
 DANGEROUS toast: it leaps out armed || bg #FFF4CC ; floor #C98B52 ; box 50 74 52 28 #A9B0BA ; 🍞 50 74 36 to:50,34@26-36 face:happy>angry@36 fs:.7 shake@44-98 ; box 50 75 52 26 #C3C9D1 ; 🗡️ 78 34 30 pop@40-48 wob@48-98
@@ -60,18 +48,10 @@ V0267 caredig
 KIND shark, full of CARiad (love), helps granny cross || bg #DFF3FF ; floor #55606E ; 🦈 30 56 46 flip to:62,56@6-90 face:love fs:.4 hop ; 👵 6 60 36 to:38,60@6-90 face:shock>happy@50 fs:.8 ; ❤️ 74 22 18 pop@40-48 float
 CARE-DIG: she CARES, so she DIGS out the snowman. KIND! || bg #BFE6FF ; floor #FFFFFF ; ⛄ 66 60 50 face:sad>love@56 fs:.3 ; 🧣 66 60 30 show@56-100 drop@52-64 ; 👷 24 58 44 face:happy fs:.8 ; ⛏️ 44 56 26 wob:24@6-46 gone@50
 KIND cat gives the mouse its cheese. AND a hug || bg #FFE3EC ; floor #C98B52 ; 🐱 24 56 46 to:40,56@52-66 face:happy>love@52 fs:.9 ; 🧀 42 74 24 to:62,76@16-34 ; 🐭 74 66 34 to:66,62@52-66 face:scared>love@38 fs:.9 shake@4-36 ; 💞 54 22 26 pop@66-74 float
-V0269 crac
-So ANGRY the egg CRACKS. The chick is ANGRY too || bg #FFF4CC ; floor #C98B52 ; 🥚 50 56 60 face:angry fs:.6 shake@8-50 gone@50-54 ; 💥 50 54 80 show@50-60 ; 🐥 50 60 40 show@54-100 face:angry fs:.7 hop@60-98
-ANGRY plate CRACKS because you didn't finish || bg #DFF3FF ; floor #C98B52 ; ball 50 52 30 #FFFFFF shake@24-50 ; 🥦 50 34 24 ; 😡 50 58 30 pop@20-28 grow:1.3@30-50 shake@28-60 ; line 50 24 42 44 #111 2 show@44-100 ; line 42 44 56 62 #111 2 show@48-100 ; line 56 62 46 82 #111 2 show@52-100
-ANGRY little cloud: CRAC! Lightning on your chips || bg #2B2F55 ; floor #55606E ; ☁️ 50 26 56 face:angry fs:.5 shake@10-98 ; ⚡ 50 56 34 show@36-48 ; 🍟 50 74 32 is:🔥@44 face:happy fs:.5
 V0278 syml
 SIMPLE: one button. He finds a way to break it || bg #E9FBE5 ; floor #C98B52 ; box 50 72 40 32 #A9B0BA ; ball 50 56 11 #E22222 squash@34-42 ; 🐵 50 20 34 face:happy>shock@46 fs:.8 to:50,34@28-36 to:50,20@40-46 ; 💥 50 66 60 show@50-62 ; 💨 26 60 26 show@62-100 float
 SIMMLE… SIMPLE recipe: hot water. It still burns || bg #FFF4CC ; floor #9AA3AF ; 🍲 50 60 58 shake@10-50 ; 🔥 50 86 30 pulse ; 🧑‍🍳 50 24 34 face:happy>shock@50 fs:.8 ; 🔥 50 44 40 pop@46-54 pulse@54-98
 SIMPLE robot: walks, bumps, falls. Very happy || bg #DFF3FF ; floor #9AA3AF ; box 87 59 10 58 #A0522D ; 🤖 20 60 40 to:62,60@6-40 tilt:-90@46-58 to:50,74@46-58 hop@6-40 ; 💫 60 30 24 pop@44-52 spin:2@52-98
-V0279 go iawn
-Is the moustache REAL? GO YOWN! It really was || bg #FFE3EC ; 👨 40 54 58 face:smug>cry@50 fs:.8 ; 🥸 40 54 58 show@0-46 ; ✋ 84 56 30 to:60,58@14-34 to:96,40@44-56 ; 〰️ 50 60 26 show@46-100 to:88,36@44-56 ; lines 40 54 84 show@46-66
-The teddy is a REAL bear. Slowly he realises || bg #7BC65A ; 🧸 62 50 56 is:🐻@40 grow:1.3@40-54 face:smug fs:.4 ; 🧒 24 66 38 face:love>scared@54 fs:.8 outl@70-86
-REAL gold? Bite it. It's chocolate. REAL chocolate! || bg #FFF4CC ; 🏴‍☠️ 84 20 28 wob ; 🧔 40 54 54 face:smug>yum@44 fs:.8 ; 🥇 90 66 34 to:54,64@16-34 grow:.6@36-44 ; 🍫 78 64 30 pop@48-56 hop@58-96
 V0282 ardderchog
 Over THE ARCH! EXCELLENT! Now where's my shoe? || bg #7BC65A ; line 58 80 58 20 #FFFFFF 4 ; line 90 80 90 20 #FFFFFF 4 ; line 58 46 90 46 #FFFFFF 4 ; 🧑 18 62 40 face:happy fs:.8 hop@50-96 ; 🏉 30 78 24 arc:110,0@16-40 spin:2@16-40 ; 👟 28 82 18 arc:74,2@18-44 spin:3@18-44 to:74,84@46-60
 EXCELLENT pizza: the chef kisses it. It kisses back || bg #FFF4CC ; 🧑‍🍳 26 52 48 face:love fs:.8 to:36,52@30-44 ; 🍕 76 54 46 to:64,54@30-44 face:happy>love@44 fs:.5 ; 💋 50 20 24 pop@44-52 grow:1.5@52-90
@@ -80,14 +60,6 @@ V0289 diwethaf
 The LAST biscuit. Everyone wants it. The biscuit leaves || bg #FFE3EC ; floor #C98B52 ; 🐶 16 48 32 face:yum fs:.8 to:28,48@30-44 ; 🐱 84 48 32 face:yum fs:.9 to:72,48@30-44 ; 🍪 50 72 32 face:happy>scared@24 fs:.7 legs to:50,120@46-62
 LAST in the race: the tortoise. He won a hat || bg #7BC65A ; floor #C98B52 ; 🐇 70 70 30 outl@4-22 ; 🐎 90 60 40 outl@12-32 ; 🐢 96 72 34 to:50,72@10-60 face:sad>smug@62 fs:.5 ; 🎩 42 50 22 drop@60-72
 LAST bus: DIWETHAF! He runs for it. It was a cake || bg #2B2F55 ; floor #55606E ; 🚌 30 56 54 is:🎂@62 ; 🧑 94 64 38 to:66,64@14-54 face:scared>love@62 fs:.8 hop@14-54
-V0292 agos
-Get NEAR the AGA. Nearer. Toasted! || bg #FFF4CC ; floor #C98B52 ; box 79 61 38 54 #B22222 ; box 79 54 26 16 #33241A ; 🔥 79 54 16 pulse ; 🐧 18 62 40 to:44,62@8-50 face:happy>shock@60 fs:.4 ; 💨 44 30 30 pop@58-66 float@66-98 ; 🔥 44 40 20 pop@62-70 pulse@70-98
-Too NEAR: the selfie llama fills the whole phone || bg #BFE6FF ; floor #7BC65A ; 🦙 50 60 34 grow:3@20-60 face:love fs:.3 to:44,90@20-60 ; 🤳 86 74 30 shake@50-96
-NEAR… NEARER… the shark only wants a cuddle || bg #1F6FA8 ; 🐠 76 50 32 face:happy>scared@30 fs:.6 shake@30-60 ; 🦈 -10 50 48 flip to:42,50@8-56 face:smug>love@58 fs:.4 ; ❤️ 62 20 20 pop@60-68 pulse@68-98
-V0294 llydan
-The LADDER across the WIDE river isn't quite WIDE || bg #7BC65A ; box 51 70 62 60 #4BA3E3 ; 🪜 44 44 50 tilt:90 to:44,96@56-70 ; 🧑 20 24 30 to:54,24@10-48 to:54,90@56-70 face:happy>shock@48 fs:.8 ; 💦 54 60 34 pop@68-74
-WIDE hippo, narrow door. Pop! || bg #DFF3FF ; box 79 16 42 32 #E8B04A ; box 79 85 42 30 #E8B04A ; 🦛 24 52 44 flip to:58,52@10-34 squash@36-52 shake@36-56 to:130,52@60-72 face:happy>scared@36 fs:.4 ; 💥 60 52 50 show@58-68
-WIDE smile: HLUD-an the crocodile gets a dentist || bg #E9FBE5 ; 🐊 50 58 66 grow:1.3@16-46 ; 🧑‍⚕️ 34 40 26 drop@44-58 face:happy>scared@66 fs:.8 shake@66-96 ; 🪥 60 34 22 pop@50-58 wob@58-96
 V0307 llawer / lot
 One cat. A LOT of cats. MANY too many cats || bg #FFE3EC ; floor #C98B52 ; 👵 50 48 40 face:love fs:.8 ; 🐱 16 72 26 pop@8-14 ; 🐱 38 78 26 pop@18-24 ; 🐱 62 78 26 pop@26-32 ; 🐱 84 72 26 pop@32-38 ; 🐱 18 34 26 pop@38-44 ; 🐱 82 34 26 pop@44-50 ; 🐱 50 18 26 pop@50-56 hop@58-96
 MANY tennis balls. The dog's head explodes with joy || bg #7BC65A ; 🎾 50 0 13 rain:22 ; 🐶 50 58 50 face:love fs:.8 hop@10-98
@@ -120,43 +92,7 @@ V0407 gwyn
 WHITE-out: the polar bear loses his own nose || bg #FFFFFF ; 🐻‍❄️ 50 50 56 face:happy>shock@50 fs:.7 ; ❄️ 50 0 14 rain:20 ; ball 24 84 3 #111 pop@56-62
 GWIN: Snow WHITE's washing machine works too well || bg #DFF3FF ; floor #9AA3AF ; box 50 57 48 62 #E9ECF1 shake@10-56 ; ball 50 60 17 #8FD0FF shake@10-56 ; 🐼 50 60 24 spin:4@10-56 is:🐻‍❄️@58 to:50,40@60-72 grow:1.8@60-72 face:dizzy fs:.7
 GWEN the ghost only owns WHITE sheets || bg #2B2F55 ; line 0 20 100 20 #C3C9D1 1.5 ; box 19 36 22 32 #FFFFFF wob ; box 81 36 22 32 #FFFFFF wob ; 👻 50 40 44 face:smug fs:.4 float ; 🧺 50 80 30
-V0434 ŵyr
-OOH, HERE's my GRANDCHILD! Kiss, kiss, kiss || bg #FFE3EC ; floor #C98B52 ; 👵 120 52 48 to:66,52@16-34 face:love fs:.8 ; 👦 28 62 36 face:happy>scared@24 fs:.8 shake@24-96 ; 💋 22 40 14 pop@40-44 ; 💋 34 66 14 pop@50-54 ; 💋 22 72 14 pop@60-64 ; 💋 36 48 14 pop@70-74
-OO-EER! The GRANDCHILD drives. Grandad prays || bg #DFF3FF ; floor #55606E ; 🚜 50 64 60 shake to:30,64@8-50 to:66,64@54-94 ; 👶 52 34 24 face:love fs:.9 shake to:32,34@8-50 to:68,34@54-94 ; 👴 72 44 24 face:scared fs:.8 to:52,44@8-50 to:88,44@54-94
-Grandma knits the GRANDCHILD a coat. Bit big || bg #FFF4CC ; floor #C98B52 ; 👵 18 50 36 face:smug fs:.8 ; 🧶 34 76 20 spin:3@4-40 ; 👧 66 56 30 face:happy>shock@46 fs:.8 ; 🧥 66 -50 66 to:66,60@36-50 ; 👧 66 30 24 show@50-100 face:sad fs:.8
-V0445 ymwelydd
-The VISITOR brings one suitcase. Then the piano || bg #FFF4CC ; floor #C98B52 ; 🚪 18 48 66 ; 🧑 110 56 40 to:50,56@8-26 face:happy fs:.8 ; 🧳 124 76 24 to:68,76@8-26 ; 🎹 150 40 40 to:80,46@36-56 ; 🛋️ 160 74 40 to:84,76@58-78
-A VISITOR from space only wants the loo || bg #1B1F45 ; floor #7BC65A ; 🛸 60 -20 46 to:60,20@6-26 float ; 👽 60 58 34 show@28-100 pop@28-36 to:30,60@44-64 face:scared fs:.7 hop@44-96 ; 🚽 14 70 34 pop@36-44
-GUEST for a night. Ten years on, he's still here || bg #DFF3FF ; floor #C98B52 ; 🛋️ 50 64 68 ; 🦥 50 48 42 face:happy>sleep@40 fs:.4 ; 🕸️ 82 24 30 pop@50-60 ; 🕸️ 16 22 26 pop@60-70 ; 🍕 50 82 22 pop@30-38
-V0451 clust
-CLICK! A torch in one EAR. Light out of the other || bg #2B2F55 ; 🔦 10 46 30 tilt:-45 to:18,46@4-14 ; 🧑 50 50 54 face:happy>shock@26 fs:.8 ; box 93 46 30 12 #FFE27A show@26-100
-The EAR hears gossip. It grows. It leaves to tell || bg #FFE3EC ; floor #C98B52 ; 👂 30 50 40 grow:1.4@14-40 face:happy fs:.4 legs to:130,50@54-80 ; 🤫 80 26 26 pop@6-14 gone@46 ; 💬 60 22 24 pop@12-20 gone@46
-Elephant EARS. One flap. Take-off! || bg #BFE6FF ; floor #7BC65A ; 🐘 50 60 54 squash@10-20 squash@24-34 to:50,18@38-80 float@40-98 face:happy>shock@38 fs:.3 ; 👂 22 48 34 flip wob:30 to:22,8@38-80 ; 👂 78 48 34 wob:30 to:78,8@38-80
-V0453 ceg
-KEG! A giant MOUTH drinks the pub || bg #FFF4CC ; 👄 34 54 56 squash@30-40 squash@46-56 squash@62-72 ; 🍺 90 16 24 arc:40,54@16-32 gone@33 ; 🛢️ 92 46 34 show@30-100 arc:40,54@34-48 gone@49 ; 🍻 92 80 28 show@46-100 arc:40,54@50-64 gone@65 ; 💨 66 40 30 pop@74-80 float@80-98
-MOUTH so big the dentist brings a boat || bg #7A1F3D ; 🦷 16 14 26 ; 🦷 40 12 26 ; 🦷 64 12 26 ; 🦷 88 14 26 ; water #E98BA5 fy:70 ; 🚣 90 62 40 to:34,62@8-90 float ; 🪥 60 34 24 orbit
-The MOUTH says no. The spoon does the aeroplane || bg #DFF3FF ; 👶 72 56 52 face:angry>yum@66 fs:.9 ; 🥄 6 30 28 arc:36,20@6-26 arc:30,70@28-46 arc:62,64@48-66 ; ✈️ 4 18 22 flip arc:34,10@6-26 arc:30,56@28-46 gone@60
 V0455 gwallt
 HAIR piled as high as a WALL. A bird moves in || bg #FFE3EC ; 👩 50 74 40 face:smug fs:.8 ; box 50 51 32 22 #7A4A24 up@8-18 ; box 50 32 28 20 #8A5A33 pop@20-28 ; box 50 15 24 18 #7A4A24 pop@32-40 ; 🐦 50 -10 20 to:50,4@46-60 face:happy fs:.7
 The HAIR goes on holiday. The head stays home || bg #BFE6FF ; floor #7BC65A ; 👨‍🦲 30 58 48 face:sad fs:.8 ; ball 30 32 14 #7A4A24 to:70,60@14-34 to:130,60@44-70 hop@36-70 ; 🧳 82 76 20 to:142,76@44-70 show@30-100
 Bad HAIR day: brush goes in. Brush never seen again || bg #FFF4CC ; 🧑‍🦱 50 54 62 face:happy>scared@44 fs:.7 shake@20-60 ; 🪮 92 12 28 to:52,28@10-30 shake@30-42 gone@42-48 ; 🐭 50 22 20 pop@60-68 face:happy fs:.9
-V0457 ysgwydd
-SQUEEZE her SHOULDER. us-GOO-ith: out comes goo || bg #DFF3FF ; 🧑 50 58 56 face:happy>shock@36 fs:.8 ; 🤏 82 58 32 to:72,66@14-32 ; ball 80 76 5 #7BD65A burst:12@34-70 ; ball 72 80 8 #7BD65A pop@38-50
-A parrot on one SHOULDER. A whole zoo on the other || bg #7BC65A ; 🏴‍☠️ 14 14 22 wob ; 🧔 50 66 56 face:happy>shock@50 fs:.8 tilt:14@50-64 ; 🦜 28 46 24 drop@8-20 ; 🐘 74 -30 40 to:76,36@34-50 ; 🐒 76 -30 22 to:78,10@56-68
-Cry on my SHOULDER. Oh. I need a boat now || bg #FFE3EC ; water #4BA3E3 fy:104 grow:56@24-90 ; 🧑 62 50 46 face:happy>scared@50 fs:.8 ; 😭 36 46 38 shake
-V0460 bys
-BEES! A BEE lands on your FINGER. It sits, it knits || bg #7BC65A ; ☝️ 50 68 60 ; 🐝 100 10 28 orbit:6@0-40 to:50,28@10-44 face:happy fs:.7 ; 🧶 64 30 16 pop@50-58 spin:3@58-98
-FINGER in the pie. Something bites back || bg #FFF4CC ; floor #C98B52 ; 🥧 50 70 56 shake@34-60 ; 👇 50 20 40 to:50,50@14-32 to:50,-30@44-54 ; 🦀 50 46 30 pop@44-54 face:angry fs:.5 hop@54-96
-FINGER stuck. Now it's BEES, bottle, FINGER, crowd || bg #DFF3FF ; 👆 34 56 40 shake@20-60 ; 🍾 34 32 34 tilt:160 drop@8-20 ; 🧑 78 60 40 face:happy fs:.8 to:60,52@30-44 to:92,58@50-56 ; 💥 40 36 44 show@56-64 ; 🐝 50 40 20 burst:8@58-96
-V0463 coes
-COY flamingo shows a LEG. Just the one || bg #FFE3EC ; water #4BA3E3 fy:84 ; 🦩 50 50 70 wob ; 🧣 40 40 22 ; 😳 84 26 28 pop@30-38 hop@38-96
-The LEG goes for a run. Nobody else is ready || bg #DFF3FF ; floor #9AA3AF ; 🦵 18 62 44 hop to:130,62@10-54 ; 🧑 24 40 36 face:happy>shock@24 fs:.8 to:30,72@40-52 ; 💨 40 70 22 pop@20-26 gone@40
-How many LEGS? The centipede is putting on socks || bg #E9FBE5 ; floor #C98B52 ; 🐛 50 42 62 face:happy>sleep@74 fs:.3 ; 🧦 18 76 20 up@8-16 ; 🧦 34 76 20 up@20-28 ; 🧦 50 76 20 up@32-40 ; 🧦 66 76 20 up@44-52 ; 🧦 82 76 20 up@56-64
-V0467 gwaed
-BLOOD test. The nurse is a very polite mosquito || bg #DFF3FF ; floor #C98B52 ; 💪 24 60 44 ; 🦟 100 20 40 to:58,46@14-38 face:happy fs:.4 ; 🩸 78 22 20 pop@44-52 pulse@52-98 ; 🩹 26 60 18 pop@66-74
-The vampire GUIDES a tour of the BLOOD bank || bg #2B2F55 ; floor #55606E ; 🏦 70 46 54 ; 🧛 24 56 42 face:smug fs:.7 hop@10-90 ; 🩸 50 80 18 pop@20-28 face:happy fs:.7 hop@28-96 ; 🩸 72 80 18 pop@34-42 face:happy fs:.7 hop@42-96
-A drop of BLOOD. He faints before it lands || bg #FFE3EC ; floor #C98B52 ; 🩸 64 -10 26 to:64,40@10-90 face:happy fs:.7 ; 🧑 32 54 46 face:happy>dizzy@28 fs:.8 tilt:-90@36-50 to:32,72@36-50 ; ☝️ 60 76 26
-V0473 annwyd
-ANNOYED: another COLD. His nose blows the house down || bg #BFE6FF ; floor #7BC65A ; 🤧 22 58 46 shake@20-40 ; 💨 48 56 36 pop@40-46 gone@66 ; 🏠 78 60 42 to:130,-10@44-64 spin:1@44-64
-The nose with a COLD runs. Literally runs || bg #FFE3EC ; floor #9AA3AF ; 👃 24 44 44 legs to:120,44@14-60 ; 🧻 -20 62 28 flip to:90,62@26-80 ; 🧑 -30 60 38 to:60,60@36-90 face:shock fs:.8
-Sneeze number one hundred. The tissue resigns || bg #FFF4CC ; floor #C98B52 ; 🤧 32 54 50 shake@10-40 ; 🧻 74 60 36 face:happy>angry@44 fs:.6 outr@66-82 ; 🧳 84 80 18 pop@54-60 outr@66-82 ; 🦠 40 40 10 burst:12@36-60

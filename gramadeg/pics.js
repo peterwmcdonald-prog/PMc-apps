@@ -35,18 +35,32 @@ const gifSpec = name => gifPick(name)[1];
 const gifCap = name => esc(gifPick(name)[0] || '');
 const gifWhole = name => (GIFS[String(name).split(':')[1]] || []).length === 1;
 const gifsFor = id => (typeof GIF !== 'undefined' && GIFS[id]) || null;
-function gifFill(){ document.querySelectorAll('[data-gifcap]').forEach(el => { const n = el.dataset.gifcap, c = gifCap(n); if(!c) return; el.removeAttribute('data-gifcap'); el.innerHTML = c; const h = el.parentNode.querySelector('.w-hookold'); if(h && gifWhole(n)) h.remove(); });
+function gifFill(){ document.querySelectorAll('[data-gifcap]').forEach(el => { const n = el.dataset.gifcap, c = gifCap(n); if(!c) return; el.removeAttribute('data-gifcap'); el.innerHTML = c; const h = el.parentNode.querySelector('.w-hookold:not(.w-old-link)'); if(h && gifWhole(n)) h.remove(); });
   document.querySelectorAll('[data-gif]').forEach(el => { const sp = gifSpec(el.dataset.gif); if(!sp) return; el.removeAttribute('data-gif'); try{ GIF.mount(el, sp); }catch(e){ el.className = 'w-imgmiss'; el.textContent = 'This GIF didn’t play.'; } }); }
 function gifSheet(id){
   const w = wordOf(id), g = gifsFor(id); if(!w || !g) return;
   openSheet('Memory GIF', `${w.hook ? `<div class="p-hook">${esc(w.hook)}</div>` : ''}<p class="p-sub">Tap the one that sticks.</p>
     <div class="p-grid">${g.map(([c], i) => { const n = 'gif:' + id + ':' + i; return `<button class="p-cand${w.img === n ? ' on' : ''}" onclick="gifUse('${id}',${i})"><div class="p-gif" data-gif="${n}"></div><small>${esc(c)}</small></button>`; }).join('')}</div>
     <button class="btn ghost" onclick="picOpen('${id}', false, true)">None of these: draw pictures with Google (about 10p)</button>
+    ${W.gifd[id] && w.img !== W.gifd[id] ? `<button class="btn ghost" onclick="gifBack('${id}')">Put my old picture back</button>` : ''}
     ${w.img ? `<button class="btn ghost" onclick="picRemove('${id}')">Remove the current picture</button>` : ''}`, w.cy + ' · ' + w.en);
   gifFill();
 }
+// A rebuilt word has one GIF. It goes on the card by itself, once, in place of a still picture, an old GIF or nothing.
+// The picture it replaced is kept in W.gifd, so it can be put back; a later choice or removal is left alone.
+function gifAdopt(){
+  if(typeof V === 'undefined' || !V || !Object.keys(GIFS).length) return;
+  let n = 0;
+  Object.keys(GIFS).forEach(id => {
+    if(GIFS[id].length !== 1 || id in W.gifd) return; const w = wordOf(id); if(!w) return;
+    const new_ = 'gif:' + id + ':0', old = w.img || '';
+    W.gifd[id] = gifIs(old) ? '' : old; if(old !== new_) W.ed[id] = Object.assign({}, W.ed[id] || {}, {img: new_}); n++;
+  });
+  if(n){ wSave(); rebuildWords(); }
+}
+function gifBack(id){ wSetEdit(id, {img: W.gifd[id]}); closeSheet(); if(WR && WR.cur) wDraw(); toast('Old picture back'); }
 function gifUse(id, i){ wSetEdit(id, {img: 'gif:' + id + ':' + i}); closeSheet(); if(typeof WR !== 'undefined' && WR && WR.cur) wDraw(); toast('GIF saved'); }
-timed('gifs/gifs.json', {cache: 'no-cache'}, 30000).then(r => r.ok ? r.json() : {}).then(d => { GIFS = d || {}; gifFill(); picStatus(); }).catch(() => {});
+timed('gifs/gifs.json', {cache: 'no-cache'}, 30000).then(r => r.ok ? r.json() : {}).then(d => { GIFS = d || {}; gifAdopt(); gifFill(); picStatus(); }).catch(() => {});
 const picReady = P => !P.busy && P.cands.some(c => c.url);
 async function picSlot(fn){
   if(P_ON >= P_MAXDRAW) await new Promise(go => P_WAIT.push(go)); else P_ON++;
