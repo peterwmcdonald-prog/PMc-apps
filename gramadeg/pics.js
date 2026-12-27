@@ -26,12 +26,17 @@ const PICS = new Map(); let PIC = null, PIC_LIST = false;   // PIC_LIST: the pic
 const P_MAXDRAW = 6;   // pictures drawn at the same moment (two words' worth); the rest wait their turn
 let P_ON = 0; const P_WAIT = [];
 const picLive = (P, gen) => PICS.get(P.id) === P && P.gen === gen;
-// GIFs drawn by Claude ahead of time (gif.js, gifs/gifs.json): {wordId: [[caption, drawing] × 3]}. A chosen one is img 'gif:V0093:1'.
+// GIFs drawn by Claude ahead of time (gif.js, gifs/gifs.json): {wordId: [[caption, drawing], …]}, one to three each; a rebuilt word has one. A chosen one is img 'gif:V0093:1'.
 let GIFS = {};
 const gifIs = name => /^gif:[VA]\d{4}:\d$/.test(name || '');
-const gifSpec = name => { const [, id, n] = String(name).split(':'); return ((GIFS[id] || [])[+n] || [])[1]; };
+const gifPick = name => { const [, id, n] = String(name).split(':'), g = GIFS[id] || []; return g[+n] || g[0] || []; };   // a rebuilt word has fewer: an old choice shows the new one
+const gifSpec = name => gifPick(name)[1];
+// The words under a chosen GIF are that GIF's own. The word's stored hook follows only for old GIFs, which don't all carry the sound.
+const gifCap = name => esc(gifPick(name)[0] || '');
+const gifWhole = name => (GIFS[String(name).split(':')[1]] || []).length === 1;
 const gifsFor = id => (typeof GIF !== 'undefined' && GIFS[id]) || null;
-function gifFill(){ document.querySelectorAll('[data-gif]').forEach(el => { const sp = gifSpec(el.dataset.gif); if(!sp) return; el.removeAttribute('data-gif'); try{ GIF.mount(el, sp); }catch(e){ el.className = 'w-imgmiss'; el.textContent = 'This GIF didn’t play.'; } }); }
+function gifFill(){ document.querySelectorAll('[data-gifcap]').forEach(el => { const n = el.dataset.gifcap, c = gifCap(n); if(!c) return; el.removeAttribute('data-gifcap'); el.innerHTML = c; const h = el.parentNode.querySelector('.w-hookold'); if(h && gifWhole(n)) h.remove(); });
+  document.querySelectorAll('[data-gif]').forEach(el => { const sp = gifSpec(el.dataset.gif); if(!sp) return; el.removeAttribute('data-gif'); try{ GIF.mount(el, sp); }catch(e){ el.className = 'w-imgmiss'; el.textContent = 'This GIF didn’t play.'; } }); }
 function gifSheet(id){
   const w = wordOf(id), g = gifsFor(id); if(!w || !g) return;
   openSheet('Memory GIF', `${w.hook ? `<div class="p-hook">${esc(w.hook)}</div>` : ''}<p class="p-sub">Tap the one that sticks.</p>
@@ -71,7 +76,7 @@ function picSettingsHtml(){
   const n = picPending().length;
   let mod = ''; try{ mod = localStorage.getItem(PGMODEL) || ''; }catch(e){}
   const gn = Object.keys(GIFS).length;
-  return `<p><b>GIFs:</b> three each ready for ${gn} word${gn === 1 ? '' : 's'}, drawn by Claude at no cost. Artwork: <a href="https://openmoji.org" target="_blank" rel="noopener">OpenMoji</a>, CC BY-SA 4.0.</p><p><b>Google pictures:</b> ${pgKey() ? 'On' + (mod ? ' (' + esc(mod) + ')' : '') + '. On the back of a word card, tap “Add a picture” for three to choose from.' : 'Not set up yet. Uses your Google AI Pro credits.'}${n ? ` <b>${n} picture${n === 1 ? '' : 's'} waiting to upload.</b>` : ''}</p>
+  return `<p><b>GIFs:</b> ready for ${gn} word${gn === 1 ? '' : 's'}, drawn by Claude at no cost. Artwork: <a href="https://openmoji.org" target="_blank" rel="noopener">OpenMoji</a>, CC BY-SA 4.0.</p><p><b>Google pictures:</b> ${pgKey() ? 'On' + (mod ? ' (' + esc(mod) + ')' : '') + '. On the back of a word card, tap “Add a picture” for three to choose from.' : 'Not set up yet. Uses your Google AI Pro credits.'}${n ? ` <b>${n} picture${n === 1 ? '' : 's'} waiting to upload.</b>` : ''}</p>
     ${pgKey() ? `<button class="btn ghost" onclick="picKeySheet()">Change key</button><button class="btn ghost" onclick="picKeyForget()">Remove key</button>` : `<button class="btn blue" onclick="picKeySheet()">Set up</button>`}
     ${n ? `<button class="btn ghost" onclick="picRetry(true)">Upload waiting pictures</button>` : ''}`;
 }
@@ -208,7 +213,7 @@ function picList(){
     return `<button onclick="picOpen('${P.id}', true)"><span><b>${esc(w.cy)}</b> ${esc(w.en)}</span><span class="p-st${picReady(P) ? ' ready' : ''}">${P.busy ? `<span class="spin"></span>${n ? n + ' of 3' : 'Drawing'}` : n ? 'Ready' : 'Didn’t work'}</span></button>`; }).join('')}</div>
     <p class="p-sub">Choose from these before you close the app: sets you haven't picked from aren't kept.</p>`);
 }
-const picBtnText = w => { const P = PICS.get(w.id); return P && P.busy ? 'Drawing pictures…' : P && picReady(P) ? 'Pictures ready: choose one' : P && P.cands.length ? 'Pictures didn’t work: look' : gifsFor(w.id) ? (w.img ? 'Change picture' : '3 GIFs ready: choose one') : w.img ? 'New picture' : 'Add a picture'; };
+const picBtnText = w => { const P = PICS.get(w.id); return P && P.busy ? 'Drawing pictures…' : P && picReady(P) ? 'Pictures ready: choose one' : P && P.cands.length ? 'Pictures didn’t work: look' : gifsFor(w.id) ? (w.img ? 'Change picture' : (gifsFor(w.id).length === 1 ? 'GIF ready: add it' : gifsFor(w.id).length + ' GIFs ready: choose one')) : w.img ? 'New picture' : 'Add a picture'; };
 // The 🖼 button (review top bar and Words tab): how many words are drawing and how many are ready.
 function picStatus(){
   const all = [...PICS.values()], busy = all.filter(P => P.busy).length, ready = all.filter(picReady).length, bad = all.filter(P => !P.busy && P.cands.length && !picReady(P)).length;

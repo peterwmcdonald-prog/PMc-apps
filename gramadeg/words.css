@@ -65,6 +65,8 @@
 .w-ans{color:#0F5E8C;font-size:40px}
 .w-also{font-size:14px;color:var(--dim)}
 .w-hook{text-align:left;border-radius:14px;padding:10px 12px;font-size:16px;line-height:1.35;background:#FFF4CC;color:#4A3A00}
+.w-gifcap{font-weight:600}
+.w-hookold{margin-top:8px;font-size:14px;opacity:.8}
 .w-hook span{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px;opacity:.75}
 .w-hk-link{background:#DDF3E4;color:#14502B} .w-hk-cue{background:#EDE4FA;color:#3F2470}
 .w-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
