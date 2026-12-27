@@ -46,7 +46,7 @@ function wClean(d){
   if(obj(d.cfg)) b.cfg = Object.assign({}, WDEF, d.cfg);
   if(obj(d.extra)) b.extra = d.extra;
   b.anki = d.anki || null; b.ankiAt = d.ankiAt || null; b.nextA = Math.max(1, d.nextA|0);
-  if(obj(d.gifd)) b.gifd = d.gifd;   // words whose rebuilt GIF went on by itself: {id: picture it replaced, or ''}
+  if(obj(d.gifd)) b.gifd = d.gifd;   // pictures a new GIF replaced: {id: old picture}
   if(Array.isArray(d.pri)) b.pri = d.pri.filter(x => typeof x === 'string');
   return b;
 }
@@ -62,7 +62,7 @@ function wordOf(id){ return BYID[id]; }
 function rebuildWords(){
   // Words added on the phone may also be in vocab.json (copied into the master list); the phone's copy wins.
   const mine = new Set(W.add.map(a => a.id)), base = ((V && V.cards) || []).filter(b => !mine.has(b.id));
-  WORDS = base.concat(W.add).map(b => { const e = W.ed[b.id]; const w = Object.assign({}, b, e || {}); w._edited = !!e; w._added = b.id[0] === 'A'; return w; });
+  WORDS = base.concat(W.add).map(b => { const e = W.ed[b.id]; const w = Object.assign({}, b, e || {}); if(typeof gifAuto === 'function') w.img = gifAuto(b.id, w.img, !!(e && e.img)); w._edited = !!e; w._added = b.id[0] === 'A'; return w; });
   BYID = {}; WORDS.forEach(w => BYID[w.id] = w);
   const all = WORDS.filter(w => w.status !== 'Dropped'), pri = new Set(W.pri || []);
   const first = w => w._added || pri.has(w.id), live = all.filter(first).concat(all.filter(w => !first(w)));
