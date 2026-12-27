@@ -1,19 +1,28 @@
 # Memory GIFs: how to add a batch
 
-Three silly looping cartoons for every word in the Cymraeg app, drawn by Claude in Claude chats. **Never use an API key or paid service for these.** Peter asked for them to be "as memorable / silly as possible".
+Silly looping cartoons for words in the Cymraeg app, drawn by Claude in Claude chats. **Never use an API key or paid service for these.** Peter asked for them to be "as memorable / silly as possible".
 
 ## Steps
 1. `git pull` main. `npm pack openmoji && tar xzf openmoji-*.tgz` in a scratch folder outside the repo.
 2. `python3 tools/gif_next.py 30 [path to pmc-data/cymraeg/backup.json]` prints the next words that need GIFs, in order: most missed, then not yet started, then the rest. Without the backup it goes in ID order.
-3. Write `gramadeg/gifs/src/batch-NNN.txt` (next free number). Never edit the order of an earlier batch: a chosen GIF is stored as `gif:<ID>:<0-2>`.
+3. Write `gramadeg/gifs/src/batch-NNN.txt` (next free number). A chosen GIF is stored as `gif:<ID>:<0-2>`. To rebuild a word, replace its lines in its own batch with ONE new line: the app then shows that one, whichever was chosen before.
 4. `node tools/gif_build.mjs <openmoji package folder>`: lists every mistake, or builds `gifs.json` and copies the drawings.
 5. `python3 tools/gif_sheet.py /tmp/sheets <IDs>` and **look at every sheet**. Fix anything unclear, tiny, off-screen, blank or not matching its caption.
 6. Raise `CACHE_NAME` in `sw.js` by one. Commit to a branch, open a pull request and merge it (`gh api`, REST only). Change nothing outside `gramadeg/gifs/` and that line.
 
+## Lessons from Peter's feedback (27 Dec 2026). These come first
+His verdict on the first 319 words: "not great for linking the image to the Welsh word". The model to copy is `V0239 llawn` in batch-006.
+1. **The sound-alike must be the thing on screen.** *llawn* rhymes with CLOWN, so the picture is clowns. A gag about the English meaning alone teaches nothing.
+2. **The sound-alike must DO the meaning.** Clowns make the car FULL. Cover the words: could you still say both the Welsh sound and the English?
+3. **The caption starts with the sound link, and describes this picture.** "llawn rhymes with CLOWN. The car is so FULL of CLOWNS it falls to bits". The app prints it under the GIF. Change the word's stored hook in mnemonics.tsv to match.
+4. **Build up, then pay off.** One at a time, worse each time, then it breaks. Use `len 6` or `len 7`. Hold the ending for a beat. A single event is not a gag.
+5. **Build props from shapes if they must break.** An emoji car can't fall apart; boxes and balls can.
+6. **No honest sound-alike, no sound GIF.** Family words (deintydd from dant) show the parent word. Words that are the same in English (bws) need no GIF.
+7. One strong GIF per word beats three weak ones.
+
 ## What makes a good one
-- Cards are tested English→Welsh, so the GIF must link the **sound or word-family hook** to the meaning. The hook's thing must be DOING the meaning. At least one of the three stays close to the stored hook; the others can use a better sound-alike.
-- One clear gag with a build-up and a twist: escalation, revenge, objects with faces, tiny beats huge, dignity lost. Three different ideas, not three versions.
-- It must read in 4.5 seconds at phone size. Main thing 45–75 across, at most 3–5 items. Fill the frame.
+- One clear gag with a build-up and a twist: escalation, revenge, objects with faces, tiny beats huge, dignity lost.
+- It must read at phone size. Main thing 45–75 across, at most 3–5 items. Fill the frame.
 - Nouns: make the object a character that does something linked to the sound.
 - Check the Welsh and the sound is right: ll = HL, dd = TH, f = V, w = OO, u = EE. Never invent a word root.
 - No words, letters or numbers in the drawing. Caption under 14 words, sound-alike and meaning in CAPITALS.
@@ -22,7 +31,7 @@ Three silly looping cartoons for every word in the Cymraeg app, drawn by Claude 
 ## The language
 ```
 V0088 taflu
-Caption || item ; item ; item        (three of these lines per word)
+Caption || item ; item ; item        (one line per word; three at most)
 ```
 The scene is 100 × 100, centre 50,50. Later items are drawn on top. Times run 0–100 (4.5 s, then it loops).
 
