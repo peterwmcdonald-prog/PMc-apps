@@ -31,7 +31,7 @@ const dNice = n => new Date(n * DAY).toLocaleDateString('en-GB', {day:'numeric',
 
 /* ---------------- state ---------------- */
 let V = null, W = wLoad(), WR = null, WQ = '';
-function wBlank(){ return {v:1, c:{}, ed:{}, add:[], log:[], day:{}, secs:{}, cfg:Object.assign({}, WDEF), extra:{}, anki:null, nextA:1, pri:[]}; }
+function wBlank(){ return {v:1, c:{}, ed:{}, add:[], log:[], day:{}, secs:{}, cfg:Object.assign({}, WDEF), extra:{}, anki:null, nextA:1, pri:[], gifd:{}}; }
 function wClean(d){
   const b = wBlank(); if(!d || typeof d !== 'object' || Array.isArray(d)) return b;
   const obj = x => x && typeof x === 'object' && !Array.isArray(x);
@@ -46,6 +46,7 @@ function wClean(d){
   if(obj(d.cfg)) b.cfg = Object.assign({}, WDEF, d.cfg);
   if(obj(d.extra)) b.extra = d.extra;
   b.anki = d.anki || null; b.ankiAt = d.ankiAt || null; b.nextA = Math.max(1, d.nextA|0);
+  if(obj(d.gifd)) b.gifd = d.gifd;   // words whose rebuilt GIF went on by itself: {id: picture it replaced, or ''}
   if(Array.isArray(d.pri)) b.pri = d.pri.filter(x => typeof x === 'string');
   return b;
 }
@@ -335,7 +336,8 @@ const welshMinsToday = () => Math.floor((secsOn(today()) + wSecs(today()) + (typ
 function pinkWrap(w, html, allow){ return allow && w.g === 'f' ? `<div class="w-card w-fem"><div class="w-ribbon">♀ feminine · benywaidd</div>${html}</div>` : `<div class="w-card">${html}</div>`; }
 function backHtml(w, dir){
   const chips = `<div class="w-chips"><span class="w-chip">${esc(TYPE_LABEL[w.type] || w.type || '')}</span>${w.g ? `<span class="w-chip w-g-${esc(w.g)}">${{m:'masculine', f:'feminine', pl:'plural noun'}[w.g] || esc(w.g)}</span>` : ''}${w.pl ? `<span class="w-chip">pl. ${esc(w.pl)}</span>` : ''}</div>`;
-  const gifOn = typeof gifIs === 'function' && gifIs(w.img), oldHook = w.hook ? `<div class="w-hookold"><span>${{sound:'🔊', link:'🔗', cue:'🔤'}[w.hk] || '💡'} ${esc(HOOK_NAME[w.hk] || 'Memory hook')}</span>${esc(w.hook)}</div>` : '';
+  const gifOn = typeof gifIs === 'function' && gifIs(w.img), oldHook = w.hook ? `<div class="w-hookold w-old-${esc(w.hk || 'sound')}"><span>${{sound:'🔊', link:'🔗', cue:'🔤'}[w.hk] || '💡'} ${esc(HOOK_NAME[w.hk] || 'Memory hook')}</span>${esc(w.hook)}</div>` : '';
+  // A rebuilt GIF's own words replace a sound-alike hook; a real link (word family) stays, as it is a fact.
   const hook = gifOn ? `<div class="w-hook">${picImg(w.img)}<div class="w-gifcap" data-gifcap="${esc(w.img)}"></div>${oldHook}</div>` : w.hook ? `<div class="w-hook w-hk-${esc(w.hk || 'sound')}">${w.img && typeof picImg === 'function' ? picImg(w.img) : ''}<span>${{sound:'🔊', link:'🔗', cue:'🔤'}[w.hk] || '💡'} ${esc(HOOK_NAME[w.hk] || 'Memory hook')}</span>${esc(w.hook)}</div>` : w.img && typeof picImg === 'function' ? picImg(w.img) : '';
   const ns = (w.n ? `<div class="w-ns">North: ${esc(w.n)}</div>` : '') + (w.s ? `<div class="w-ns">South: ${esc(w.s)}</div>` : '');
   const ex = w.exCy ? `<div class="w-ex"><div>${esc(w.exCy)}</div><small>${esc(w.exEn || '')}</small></div>` : '';
@@ -655,7 +657,7 @@ function wLoadVocab(){
   timed('vocab.json', {cache:'no-cache'}).then(r => { if(!r.ok) throw 0; return r.json(); }).then(d => {
     if(!d || !Array.isArray(d.cards)) throw 0; V = d; rebuildWords();
     return timed('anki-history.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).then(wApplyAnki).catch(() => {});
-  }).then(() => { rebuildWords(); wBadge(); if(document.querySelector('#home.on') && ['today', 'words', 'progress'].includes(TAB)) renderTab(); if(typeof tPrefetch === 'function') tPrefetch(); })
+  }).then(() => { rebuildWords(); if(typeof gifAdopt === 'function') gifAdopt(); wBadge(); if(document.querySelector('#home.on') && ['today', 'words', 'progress'].includes(TAB)) renderTab(); if(typeof tPrefetch === 'function') tPrefetch(); })
     .catch(() => { const el = $('tab-words'); if(el && TAB === 'words') el.innerHTML = '<p style="text-align:center;margin-top:40px">Could not load the words.</p><button class="btn" onclick="wLoadVocab()">Try again</button>'; });
 }
 function wBadge(){ try{ const b = document.querySelector('#nav button[data-tab="words"]'); if(!b || !V) return; const q = counts(), n = q.fresh.length + q.learn.length + q.rev.length; b.dataset.badge = n ? (n > 99 ? '99+' : n) : ''; }catch(e){} }

@@ -1,6 +1,6 @@
 // Build gramadeg/gifs/gifs.json from gramadeg/gifs/src/*.txt and copy in the drawings it needs.
 //   node tools/gif_build.mjs <openmoji package folder>      (npm pack openmoji; tar xzf openmoji-*.tgz → ./package)
-// Stops with a list of every mistake: unknown words, not exactly three per word, unknown emoji or moves.
+// Stops with a list of every mistake: unknown words, more than three per word or none, unknown emoji or moves.
 import fs from 'fs'; import path from 'path'; import {createRequire} from 'module';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../gramadeg'), om = process.argv[2];
 const {parse} = createRequire(import.meta.url)(path.join(root, 'gif.js'));
@@ -23,7 +23,7 @@ for(const f of fs.readdirSync(path.join(root, 'gifs/src')).filter(f => f.endsWit
     outp[id].push([l.slice(0, i).trim(), spec]);
   });
 }
-for(const [id, a] of Object.entries(outp)) if(a.length !== 3) bad.push(`${id}: ${a.length} GIFs, needs 3`);
+for(const [id, a] of Object.entries(outp)) if(a.length < 1 || a.length > 3) bad.push(`${id}: ${a.length} GIFs, needs 1 to 3`);
 if(bad.length){ console.error(bad.join('\n')); process.exit(1); }
 for(const h of used){ const to = path.join(root, 'gifs/e', h + '.svg'); if(!fs.existsSync(to)) fs.copyFileSync(path.join(om, 'color/svg', h + '.svg'), to); }
 fs.writeFileSync(path.join(root, 'gifs/gifs.json'), JSON.stringify(outp));

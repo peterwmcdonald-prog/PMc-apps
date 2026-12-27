@@ -5,7 +5,7 @@ Silly looping cartoons for words in the Cymraeg app, drawn by Claude in Claude c
 ## Steps
 1. `git pull` main. `npm pack openmoji && tar xzf openmoji-*.tgz` in a scratch folder outside the repo.
 2. `python3 tools/gif_next.py 30 [path to pmc-data/cymraeg/backup.json]` prints the next words that need GIFs, in order: most missed, then not yet started, then the rest. Without the backup it goes in ID order.
-3. Write `gramadeg/gifs/src/batch-NNN.txt` (next free number). A chosen GIF is stored as `gif:<ID>:<0-2>`. To rebuild a word, replace its lines in its own batch with ONE new line: the app then shows that one, whichever was chosen before.
+3. Write `gramadeg/gifs/src/batch-NNN.txt` (next free number). A chosen GIF is stored as `gif:<ID>:<0-2>`. To rebuild a word, take its old lines out and write ONE new line (in the newest batch file). The app then puts that GIF on the card by itself, once, even over a still picture (`gifAdopt` in pics.js; the old picture can be put back).
 4. `node tools/gif_build.mjs <openmoji package folder>`: lists every mistake, or builds `gifs.json` and copies the drawings.
 5. `python3 tools/gif_sheet.py /tmp/sheets <IDs>` and **look at every sheet**. Fix anything unclear, tiny, off-screen, blank or not matching its caption.
 6. Raise `CACHE_NAME` in `sw.js` by one. Commit to a branch, open a pull request and merge it (`gh api`, REST only). Change nothing outside `gramadeg/gifs/` and that line.
@@ -19,6 +19,8 @@ His verdict on the first 319 words: "not great for linking the image to the Wels
 5. **Build props from shapes if they must break.** An emoji car can't fall apart; boxes and balls can.
 6. **No honest sound-alike, no sound GIF.** Family words (deintydd from dant) show the parent word. Words that are the same in English (bws) need no GIF.
 7. One strong GIF per word beats three weak ones.
+8. Keep ideas he has already picked. His earlier still pictures (pmc-data/cymraeg/pictures) show what he likes: PROF testing a bath, CAMEL cloud, CAR + EGG, drop too WIDE for the door.
+9. Check strips of about 11 moments from start to finish, not one frame. Look for empty screens, things visible before they should be, and a last frame worth holding.
 
 ## What makes a good one
 - One clear gag with a build-up and a twist: escalation, revenge, objects with faces, tiny beats huge, dignity lost.
