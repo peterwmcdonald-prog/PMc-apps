@@ -21,6 +21,9 @@ His verdict on the first 319 words: "not great for linking the image to the Wels
 7. One strong GIF per word beats three weak ones.
 8. Keep ideas he has already picked. His earlier still pictures (pmc-data/cymraeg/pictures) show what he likes: PROF testing a bath, CAMEL cloud, CAR + EGG, drop too WIDE for the door.
 9. Check strips of about 11 moments from start to finish, not one frame. Look for empty screens, things visible before they should be, and a last frame worth holding.
+10. **Think hard about the Welsh pronunciation** (his words). Run `python3 tools/gif_sound.py` and compare the stressed vowel with the English word before drawing. Wrong ones it caught: sâl is SAHL not SAIL, gwydr is GWID-r not WIDER, llawr rhymes with TOWER not LOWER, trwyn is TROO-in not TRAIN. Watch: f = V, dd = TH as in "the", w = OO, u = EE, y = UH in the middle and IH/EE at the end, â/î/ô long, stress on the last syllable but one.
+11. If only the spelling matches, the caption must say so: "looks like DEER (say DIE-ar)".
+12. What stuck, of 12 shown: carreg (CAR + EGG), taflu (TOFFEE), tlawd (LOUD), llydan (LADDER). He wants: silly or unusual above all, pile-ups that collapse, crashes and explosions. A loose sound-alike is fine if it's funny.
 
 ## What makes a good one
 - One clear gag with a build-up and a twist: escalation, revenge, objects with faces, tiny beats huge, dignity lost.
