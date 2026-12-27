@@ -3,6 +3,9 @@ PEOPLE=set('👶🧒👦👧🧑👱👨🧔👩🧓👴👵👮💂🥷👷🤴
 LEFT=set('🚗🚙🚌🚎🚐🚑🚒🚓🚕🚚🚛🚜🏎🚲🛵🏍🛺🛻🚂🚃🚋🐘🐢🐎🐕🐖🐄🐂🐃🐏🐑🐐🐪🐫🦙🦒🦌🐁🐀🐇🦔🐈🐅🐆🦓🦏🦛🦘🐿🦫🐓🦃🦆🦢🦚🦜🦤🪿🐊🦎🦕🦖🐋🐳🐟🐠🐡🦈🐬🦐🐛🐜🐝🚁🚢🛶⛵🚤🏃🚶🐉🦬🫎🫏🦣🐒🦍🦧🐩🦮🦗')
 LEFT-=set('🐕🦙🦒🦕🦖🐠') 
 PAL=[('#DFF3FF','#9AA3AF'),('#FFF0D2','#C9A06A'),('#E4F1E1','#8CC06B'),('#F3E6F7','#B48CC2'),('#FFE6E6','#D99AA0'),('#E5F6F4','#7FB5AE'),('#FFF6CC','#D9B86A'),('#E8ECFB','#8892B8'),('#FDEBDD','#B98B5E'),('#E9F7DC','#7FB861')]
+ANIMALS=LEFT-set('🚗🚙🚌🚎🚐🚑🚒🚓🚕🚚🚛🚜🏎🚲🛵🏍🛺🛻🚂🚃🚋🚁🚢🛶⛵🚤🏃🚶')|set('🐕🦙🦒🦕🦖🐠🐶🐱🐭🐹🐰🦊🐻🐼🐨🐯🦁🐮🐷🐸🐵🐔🐧🐦🐤🐥🐣🐺🐗🐴🐙🦑🦀🐡🦋🐞🐌🧍🦉🦇🐲🐳')
+def bits(e):
+    e=e.rstrip('*'); return '⭐' if e in PEOPLE or e.replace('\ufe0f','') in PEOPLE|ANIMALS or e in('🐻‍❄️','🐈‍⬛','🐦‍⬛') else e
 class S:
     def __init__(s,wid): s.r=random.Random(wid); s.bg,s.fl=PAL[int(wid)%10]; s.L=6; s.o=[]; s.floor=True; s.rgt=[]
     def e(s,em,x,y,z,mv='',f=None,d=None,fs=None):
@@ -59,14 +62,14 @@ def pile(s,b,*it):
 def crash(s,A,M,R):
     s.e(M,26,66,42,'hop@4-30 shake@34-60 gone@62-63','happy scared@32')
     s.e(A,130,64,46,'to:78,64@6-18 hop@18-26 to:90,64@28-36 shake@36-52 to:44,64@54-62 to:80,68@63-74 tilt:-24@63-70','happy angry@30 dizzy@64',d='L')
-    s.e('💨',98,72,26,'show@38-54'); s.e(M.rstrip('*'),28,64,14,'burst:7@62-84')
+    s.e('💨',98,72,26,'show@38-54'); s.e(bits(M),28,64,14,'burst:7@62-84')
     s.e('💥',34,62,84,'show@61-68'); s.e(R,28,62,46,'pop@67-72 hop@78-100','shock smug@80')
 @tpl
 def grow(s,A,R,I=None):
     s.e(A,50,64,26,'squash@8-12 grow:1.35@12-16 squash@24-28 grow:1.35@28-32 squash@40-44 grow:1.35@44-48 to:50,54@28-48 shake@52-66 gone@67-68','happy smug@28 shock@46 scared@56')
     if I:
         for k,t in enumerate((3,19,35)): s.e(I,110,30,18,f'arc:50,60@{t}-{t+8} gone@{t+7}-{t+9}')
-    s.e((I or A).rstrip('*'),50,56,13,'burst:12@67-94'); s.e('💥',50,56,104,'show@66-73'); s.e(R,50,64,40,'pop@73-78 hop@82-100','shock dizzy@86')
+    s.e(bits(I or A),50,56,13,'burst:12@67-94'); s.e('💥',50,56,104,'show@66-73'); s.e(R,50,64,40,'pop@73-78 hop@82-100','shock dizzy@86')
 @tpl
 def swallow(s,A,*q):
     *it,R=q; n=len(it); g=50/n
@@ -104,7 +107,7 @@ def hammer(s,H,A,R=None):
     s.e(H,92,30,30,'to:62,42@9-13 to:92,30@15-23 to:62,42@27-31 to:92,30@33-41 to:62,42@45-49 to:92,20@52-62 grow:2@54-64 to:62,36@66-70 to:120,0@76-88')
     for t in (13,31,49): s.e('💥',54,46,30,f'show@{t}-{t+4}')
     s.e('💥',44,58,100,'show@69-75')
-    if R: s.e(A.rstrip('*'),40,60,13,'burst:9@70-90'); s.e(R,42,62,46,'pop@75-80 hop@84-100','dizzy happy@88')
+    if R: s.e(bits(A),40,60,13,'burst:9@70-90'); s.e(R,42,62,46,'pop@75-80 hop@84-100','dizzy happy@88')
 @tpl
 def rush(s,A,B,C):
     s.a('box 84 48 34 80 #7A4A22','box 84 48 26 72 #FFD98A shake@58-70')
@@ -145,7 +148,7 @@ def ride(s,A,B,C):
     for a,b in ((0,18),(20,34),(36,46)): s.e('🌳',122,62,34,f'show@{a}-{b} to:-26,62@{a}-{b}')
     s.e(A,50,42,30,'hop:1@2-24 hop:2@24-46 hop:3@46-58 to:40,4@60-70 to:46,40@78-86 to:46,22@86-90 to:46,40@90-94','happy love@20 shock@36 scared@58 dizzy@84')
     s.e(B,50,66,50,'hop:1@2-24 hop:2@24-46 hop:3@46-58 tilt:20@58-64 to:44,30@60-70 to:50,68@78-86 tilt:-20@80-86 squash@86-92','happy',d='L')
-    s.e('🪨',122,84,22,'to:34,84@50-59 to:-30,84@59-68'); s.e(C,124,76,28,'to:50,76@66-80 squash@84-98 gone@86-88','happy scared@76'); s.e(C.rstrip('*'),50,76,14,'burst:8@86-99'); s.e('💨',92,74,28,'show@20-58'); s.e('💥',50,76,76,'show@85-91')
+    s.e('🪨',122,84,22,'to:34,84@50-59 to:-30,84@59-68'); s.e(C,124,76,28,'to:50,76@66-80 squash@84-98 gone@86-88','happy scared@76'); s.e(bits(C),50,76,14,'burst:8@86-99'); s.e('💨',92,74,28,'show@20-58'); s.e('💥',50,76,76,'show@85-91')
 @tpl
 def drop(s,A,B):
     s.e(A,44,66,40,'hop@2-14 to:20,66@18-22 to:44,66@26-30 shake@40-56 squash@55-128','happy smug@8 shock@36 scared@46 dizzy@57')
@@ -167,7 +170,7 @@ def pot(s,*q):
     n=len(it)
     for i,e in enumerate(it): a=4+i*10; s.e(e,[14,86,50][i],20,22,f'pop@{a}-{a+3} arc:50,66@{a+4}-{a+11} gone@{a+10}-{a+12}')
     s.a('box 50 72 50 32 #5B7FB5 squash@14-17 squash@24-27 shake@36-42 shake@48-54 shake@58-66','box 22 66 8 5 #333','box 78 66 8 5 #333','box 50 -20 54 6 #8FB0DD to:50,54@34-38 hop:2@40-46 hop:2@48-54 hop:3@56-66 to:50,-50@67-72 tilt:200@67-72')
-    s.e('💨',50,40,24,'show@40-46'); s.e('💨',50,36,36,'show@49-56'); s.a('lines 50 50 110 show@67-74'); s.e(it[0],50,54,12,'burst:8@67-88'); s.e(R,50,60,30,'show@67-100 to:50,34@67-74 grow:1.6@67-75 hop@82-100','happy smug@84'); 
+    s.e('💨',50,40,24,'show@40-46'); s.e('💨',50,36,36,'show@49-56'); s.a('lines 50 50 110 show@67-74'); s.e(bits(it[0]),50,54,12,'burst:8@67-88'); s.e(R,50,60,30,'show@67-100 to:50,34@67-74 grow:1.6@67-75 hop@82-100','happy smug@84'); 
 @tpl
 def gift(s,A,R):
     s.e(R,64,70,20,'show@60-100 to:64,34@60-68 grow:2.6@60-68 wob:16@68-86 hop@88-100','smug happy@84'); s.a('line 64 76 64 52 #8A95A3 4 show@61-100')

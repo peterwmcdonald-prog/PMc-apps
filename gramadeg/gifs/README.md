@@ -33,6 +33,16 @@ His verdict on the first 319 words: "not great for linking the image to the Wels
 - No words, letters or numbers in the drawing. Caption under 14 words, sound-alike and meaning in CAPITALS.
 - Kind and clean: nothing gory, rude, cruel or about real people, groups or brands. Sad or sensitive words (die, ill, cry, war, church) get gentle ones.
 
+## Set pieces: how most words are made (since 27 Dec 2026)
+All 1,754 words have one GIF. 101 are hand-drawn (batch-006 llawn, batch-010). The other 1,653 are one line each in `gifs/scenes/gNN.txt`:
+```
+0545 fish 🦘 🍺 🐊 | cwrw: KOO-roo. KANGA-ROO likes a BEER
+ID   set piece, its actors   | caption (sound first)
+```
+`*` after an object gives it a face. The 29 set pieces are functions in `tools/gif_scenes.py`: pile crash grow swallow rain chase reveal hammer rush launch seesaw slip multiply morph ride drop tug shout pot gift fish balloon domino bounce spin stick wake zoom march.
+To change a word: edit its line, then `python3 tools/gif_put.py` and `node tools/gif_build.mjs <openmoji package folder>`. Never edit batch-1NN.txt by hand.
+A word he still misses deserves a hand-drawn scene: write it in batch-010.txt and delete its line from `gifs/scenes`.
+
 ## The language
 ```
 V0088 taflu
