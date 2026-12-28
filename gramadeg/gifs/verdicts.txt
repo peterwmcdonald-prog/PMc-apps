@@ -63,7 +63,7 @@ V0305 looked cyfan
 V0308 looked lleol
 V0312 looked Seisnig
 V0336 looked cyn bo hir
-V0376 looked oriawr
+V0376 link oriawr
 V0404 looked gwyrdd
 V0428 looked chwaer
 V0434 looked ŵyr
@@ -95,7 +95,7 @@ V0532 looked sebon
 V0552 looked cyw iâr
 V0553 looked cig eidion
 V0563 looked moronen
-V0564 looked wynionyn
+V0564 link wynionyn
 V0565 looked cenhinen
 V0585 looked esgid
 V0667 looked pellter
@@ -122,3 +122,24 @@ V0835 looked gwaelod
 V0841 looked diwylliant
 V0845 looked nifer
 V0847 looked maint
+V0171 looked arogli
+V0169 looked cusanu
+V0179 looked sillafu
+V0140 looked lladd
+V0167 looked cuddio
+V0176 looked methu
+V0069 looked achub
+V0082 looked rhoi yn ôl
+V0134 looked gorffwys
+V0137 looked crio
+V0173 looked anadlu
+V0235 looked prydferth
+V0238 looked brwnt
+V0295 looked cul
+V0302 looked sur
+V0446 looked dieithryn
+V0529 looked tywel
+V0863 looked llwyddiant
+V0865 looked cyfraith
+V0866 looked rhyfel
+V0867 looked heddwch

@@ -17,7 +17,6 @@ V0784 48a5a0e3dfba daear
 V0800 d0020b9e1038 llygoden
 V0801 a8bd6499ddf9 cwningen
 V0802 b9d95ee38a13 cadno
-V0808 f48f55fea37f pryder
 V0809 50618c5cd34a gwên
 V0813 560904bd60d7 amynedd
 V0833 9777e08c594c ochr

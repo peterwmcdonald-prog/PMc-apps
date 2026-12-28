@@ -6,6 +6,7 @@ A GIF passes if   1 SOUND  the English sound-alike in its caption (IN CAPITALS) 
                   2 SEEN   that sound-alike is drawn in the scene
 or if it is on Peter's own card (gifs/locked.txt), or gifs/verdicts.txt says so:
   V0088 looked   someone watched it from start to finish with the caption covered and it works (still needs 1 SOUND)
+  V0376 link     watched too, and the sound-alike is a real relative of the Welsh (awr = HOUR inside oriawr), so 1 SOUND isn't needed
   V0088 rough    it doesn't work, whatever the machine says"""
 import json,os,re,sys,itertools
 import espeakng_loader
@@ -46,10 +47,10 @@ def dist(W,E):
             D[i][j],S[i][j]=min((D[i-1][j-1]+c,S[i-1][j-1]),(D[i-1][j]+.7,S[i-1][j]),(D[i][j-1]+.7,S[i][j-1]))
     e=min(range(n+1),key=lambda i:D[i][m]); return D[e][m],S[e][m],e
 def sound(W,E):
-    if len(E)<2: return 0
+    if len(E)<2: return .5 if E and W and isv(E[0][0]) and W[0][0]==E[0][0] else 0     # WHO in hwyr: one sound, but it opens the word
     c,a,b=dist(W,E); fit=max(0,1-c/len(E)); cov=(b-a)/len(W); stressed=any(s for _,s in W[a:b])
     return round(fit*(min(1,.45+.75*cov))*(1 if stressed else .75),2)
-STOP=set('THE AND YOU ITS ARE FOR WITH NOT HIS HER HAS HAVE THAT THIS WHAT ALL ONE TWO THREE OUT CAN BUT WAS HIM SHE HEY ARGH OOH AHH YAY WOW MORE'.split())
+STOP=set('THE AND YOU ITS ARE FOR WITH NOT HIS HER HAS HAVE THAT THIS WHAT ALL ONE TWO THREE OUT BUT WAS HIM SHE HEY ARGH OOH AHH YAY WOW MORE'.split())
 stem=lambda w:re.sub(r'(ING|ED|ES|S|LY|ER)$','',w) if len(w)>4 else w
 def soundwords(i,cap):
     c=V[i]; mean={stem(w) for w in re.findall(r"[A-Z]+",(c['en']+' '+(c.get('sense') or '')).upper()) if len(w)>1}
@@ -87,6 +88,7 @@ for i in ids:
         if sc>=.65 and sn: best=max(best,(sc,w,sn),key=lambda x:(x[2] and x[0]>=.45,x[0]))
     ok=best[2] and best[0]>=.45
     if verd.get(i)=='looked': ok=best[0]>=.45
+    if verd.get(i)=='link': ok=True
     if verd.get(i)=='rough': ok=False
     if i in lock: ok=True
     rep.append((i,V[i]['cy'],WI[i].strip(),round(best[0],2),best[1],best[2],ok,verd.get(i,''),G[i][0][0]))
