@@ -1,0 +1,25 @@
+# GIFs on Peter's own cards. gif_build.mjs refuses to change these. Made by tools/gif_lock.py.
+V0157 66011b86743d profi
+V0239 c8754e882255 llawn
+V0296 accf3acefaa2 dwfn
+V0467 438a301d7a24 gwaed
+V0500 24d406fad621 llawr
+V0524 a118eec551c3 cyllell
+V0585 da801bfc49fc esgid
+V0680 fe753e0219be disgybl
+V0709 b8731515c16e llythyren
+V0720 a596ab7904e8 derbynneb
+V0754 b616dc86e578 rhyngrwyd
+V0762 f24ae2eba639 cwmwl
+V0782 3f08f44f2f48 planhigyn
+V0783 fda81e24b7e8 carreg
+V0784 48a5a0e3dfba daear
+V0800 d0020b9e1038 llygoden
+V0801 a8bd6499ddf9 cwningen
+V0802 b9d95ee38a13 cadno
+V0808 f48f55fea37f pryder
+V0809 50618c5cd34a gwên
+V0813 560904bd60d7 amynedd
+V0833 9777e08c594c ochr
+V0835 e50b8e6260ce gwaelod
+V0841 8e870c4754c5 diwylliant

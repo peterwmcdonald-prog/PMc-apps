@@ -1,0 +1,122 @@
+# What a person or Claude saw when watching the GIF with the caption covered. ID, looked or rough, then the word.
+V0021 looked rhoi
+V0022 looked cymryd
+V0023 looked mynd â
+V0024 looked dod â
+V0026 looked dod o hyd i / ffeindio
+V0041 looked trio / ceisio
+V0056 looked deffro
+V0068 looked cynilo
+V0073 looked sefyll
+V0074 looked gorwedd
+V0081 looked dod yn ôl
+V0088 looked taflu
+V0093 looked trwsio
+V0102 looked ymddangos
+V0107 looked bod yn well gan
+V0120 looked gwahodd
+V0128 looked cyfrif
+V0133 looked disgleirio
+V0135 looked gwenu
+V0138 looked gweiddi
+V0142 looked cael ei eni
+V0151 looked caniatáu
+V0154 looked gorfod
+V0156 looked gwirio / tsiecio
+V0157 looked profi
+V0159 looked cynllunio
+V0162 looked gwagio
+V0164 looked benthyg
+V0170 looked cyffwrdd
+V0174 looked brifo
+V0177 looked disgrifio
+V0178 looked ailadrodd
+V0180 looked cyfieithu
+V0184 looked disgwyl
+V0185 looked perthyn
+V0186 looked ychwanegu
+V0188 looked parhau
+V0193 looked nôl
+V0211 looked caled
+V0212 looked meddal
+V0216 looked hwyr
+V0220 looked llwglyd
+V0221 looked sychedig
+V0227 looked anghywir
+V0236 looked hyll
+V0239 looked llawn
+V0243 looked cyfoethog
+V0244 looked tlawd
+V0256 looked swnllyd
+V0258 looked sâl
+V0269 looked crac
+V0274 looked clyfar
+V0279 looked go iawn
+V0280 looked arferol
+V0286 looked hun
+V0292 looked agos
+V0294 looked llydan
+V0296 looked dwfn
+V0298 looked tenau
+V0301 looked melys
+V0305 looked cyfan
+V0308 looked lleol
+V0312 looked Seisnig
+V0336 looked cyn bo hir
+V0376 looked oriawr
+V0404 looked gwyrdd
+V0428 looked chwaer
+V0434 looked ŵyr
+V0437 looked cefnder
+V0444 looked arddegwr
+V0445 looked ymwelydd
+V0449 looked wyneb
+V0451 looked clust
+V0452 looked trwyn
+V0453 looked ceg
+V0454 looked dant
+V0456 looked gwddf
+V0457 looked ysgwydd
+V0460 looked bys
+V0461 looked cefn
+V0463 looked coes
+V0467 looked gwaed
+V0470 looked iechyd
+V0473 looked annwyd
+V0474 looked peswch
+V0481 looked deintydd
+V0485 looked cwsg
+V0493 looked ystafell ymolchi
+V0500 looked llawr
+V0519 looked peiriant golchi
+V0524 looked cyllell
+V0527 looked gwydr
+V0532 looked sebon
+V0552 looked cyw iâr
+V0553 looked cig eidion
+V0563 looked moronen
+V0564 looked wynionyn
+V0565 looked cenhinen
+V0585 looked esgid
+V0667 looked pellter
+V0679 looked myfyriwr
+V0680 looked disgybl
+V0682 looked gwers
+V0700 looked camgymeriad
+V0709 looked llythyren
+V0720 looked derbynneb
+V0754 looked rhyngrwyd
+V0762 looked cwmwl
+V0782 looked planhigyn
+V0783 looked carreg
+V0784 looked daear
+V0800 looked llygoden
+V0801 looked cwningen
+V0802 looked cadno
+V0808 looked pryder
+V0809 looked gwên
+V0813 looked amynedd
+V0819 looked ystyr
+V0833 looked ochr
+V0835 looked gwaelod
+V0841 looked diwylliant

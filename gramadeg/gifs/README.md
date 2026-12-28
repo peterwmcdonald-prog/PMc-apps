@@ -2,13 +2,21 @@
 
 Silly looping cartoons for words in the Cymraeg app, drawn by Claude in Claude chats. **Never use an API key or paid service for these.** Peter asked for them to be "as memorable / silly as possible".
 
-## Steps
-1. `git pull` main. `npm pack openmoji && tar xzf openmoji-*.tgz` in a scratch folder outside the repo.
-2. `python3 tools/gif_next.py 30 [path to pmc-data/cymraeg/backup.json]` prints the next words that need GIFs, in order: most missed, then not yet started, then the rest. Without the backup it goes in ID order.
-3. Write `gramadeg/gifs/src/batch-NNN.txt` (next free number). A chosen GIF is stored as `gif:<ID>:<0-2>`. To rebuild a word, take its old lines out and write ONE new line (in the newest batch file). GIFs never go on a card by themselves (Peter, 28 Dec 2026): they wait behind the “GIF ready: add it” button.
-4. `node tools/gif_build.mjs <openmoji package folder>`: lists every mistake, or builds `gifs.json` and copies the drawings.
-5. `python3 tools/gif_sheet.py /tmp/sheets <IDs>` and **look at every sheet**. Fix anything unclear, tiny, off-screen, blank or not matching its caption.
-6. Raise `CACHE_NAME` in `sw.js` by one. Commit to a branch, open a pull request and merge it (`gh api`, REST only). Change nothing outside `gramadeg/gifs/` and that line.
+## The method (28 Dec 2026). Follow it in this order, every time
+Peter, 28 Dec: "Some of these gifs are rubbish… You did overwrite. You need a method for making better gifs and checking them." The bulk run of 27 Dec replaced three GIFs he had chosen, and most of it never showed the sound-alike on screen.
+
+1. **Lock.** `git pull` both repos, then `python3 tools/gif_lock.py <pmc-data/cymraeg/backup.json>`. Every GIF on his own cards goes in `gifs/locked.txt` and the build refuses to change it. It also prints the ones he binned with “👎 Rubbish: redraw it”: do those first, with a new idea, not a tidier version of the old one.
+2. **Pick the words.** Binned first, then rough ones he misses most (`gif_next.py`). About 20 at a time, never hundreds.
+3. **Find the sound before the joke.** Write down two or three English sound-alikes. Compare each with `python3 tools/gif_sound.py cy:clyfar en:clover`: stressed vowel first. Keep one you can DRAW: a thing or an action, not an abstract word.
+4. **Write the brief in one line:** the SOUND thing does the MEANING, it gets worse, it breaks. If you can't, change the sound-alike.
+5. **Draw it by hand** in the newest batch file (`batch-0NN.txt`; delete its line from `gifs/scenes`). The set pieces are what went wrong; don't add more.
+6. **Build**: `python3 tools/gif_put.py`, then `node tools/gif_build.mjs <openmoji package folder>`. Every GIF is now marked rough.
+7. **Watch it**: `python3 tools/gif_strip.py /tmp/out <IDs>`. Cover the caption. Can you say the Welsh sound AND the English? Is each thing recognisable at phone size, on screen, and not early? If yes, add `V0274 looked clyfar` to `gifs/verdicts.txt`; if not, fix it.
+8. **Machine check**: `python3 tools/gif_check.py <openmoji package folder>`. A GIF is ready only if its sound-alike is close to the Welsh (0.45 or more) and is on screen (found in the drawing, or someone watched it). Add IDs to see the working. It must be run after every build, or the app shows everything as rough.
+9. Raise `CACHE_NAME` in `sw.js`, branch, pull request, merge.
+
+In the app: ready = “GIF ready: add it” (one tap). Rough = “Rough GIF: look first” (opens it, he decides). GIFs never go on a card by themselves.
+(`npm pack openmoji && tar xzf openmoji-*.tgz` in a scratch folder gives the package folder. Phonetics: `pip install espeakng-loader phonemizer-fork`.)
 
 ## Lessons from Peter's feedback (27 Dec 2026). These come first
 His verdict on the first 319 words: "not great for linking the image to the Welsh word". The model to copy is `V0239 llawn` in batch-006.
@@ -34,14 +42,14 @@ His verdict on the first 319 words: "not great for linking the image to the Wels
 - Kind and clean: nothing gory, rude, cruel or about real people, groups or brands. Sad or sensitive words (die, ill, cry, war, church) get gentle ones.
 
 ## Set pieces: how most words are made (since 27 Dec 2026)
-All 1,754 words have one GIF. 101 are hand-drawn (batch-006 llawn, batch-010). The other 1,653 are one line each in `gifs/scenes/gNN.txt`:
+All 1,754 words have one GIF. 121 are hand-drawn. The rest are one line each in `gifs/scenes/gNN.txt`, and most of those are rough: the sound-alike is only in the caption. **Replace them by hand; don't add more.**
 ```
 0545 fish 🦘 🍺 🐊 | cwrw: KOO-roo. KANGA-ROO likes a BEER
 ID   set piece, its actors   | caption (sound first)
 ```
 `*` after an object gives it a face. The 29 set pieces are functions in `tools/gif_scenes.py`: pile crash grow swallow rain chase reveal hammer rush launch seesaw slip multiply morph ride drop tug shout pot gift fish balloon domino bounce spin stick wake zoom march.
 To change a word: edit its line, then `python3 tools/gif_put.py` and `node tools/gif_build.mjs <openmoji package folder>`. Never edit batch-1NN.txt by hand.
-A word he still misses deserves a hand-drawn scene: write it in batch-010.txt and delete its line from `gifs/scenes`.
+To hand-draw a word, write it in the newest batch-0NN.txt and delete its line from `gifs/scenes`.
 
 ## The language
 ```

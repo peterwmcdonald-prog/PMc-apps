@@ -31,7 +31,7 @@ const dNice = n => new Date(n * DAY).toLocaleDateString('en-GB', {day:'numeric',
 
 /* ---------------- state ---------------- */
 let V = null, W = wLoad(), WR = null, WQ = '';
-function wBlank(){ return {v:1, c:{}, ed:{}, add:[], log:[], day:{}, secs:{}, cfg:Object.assign({}, WDEF), extra:{}, anki:null, nextA:1, pri:[], gifd:{}}; }
+function wBlank(){ return {v:1, c:{}, ed:{}, add:[], log:[], day:{}, secs:{}, cfg:Object.assign({}, WDEF), extra:{}, anki:null, nextA:1, pri:[], gifd:{}, gifbad:{}}; }
 function wClean(d){
   const b = wBlank(); if(!d || typeof d !== 'object' || Array.isArray(d)) return b;
   const obj = x => x && typeof x === 'object' && !Array.isArray(x);
@@ -47,6 +47,7 @@ function wClean(d){
   if(obj(d.extra)) b.extra = d.extra;
   b.anki = d.anki || null; b.ankiAt = d.ankiAt || null; b.nextA = Math.max(1, d.nextA|0);
   if(d.gifClick) b.gifClick = 1;   // the 28 Dec 2026 tidy-up (gifAdopt) has run
+  if(obj(d.gifbad)) b.gifbad = d.gifbad;   // GIFs he binned: {id: its caption}. Lapses when the GIF is redrawn
   if(obj(d.gifd)) b.gifd = d.gifd;   // pictures a new GIF replaced: {id: old picture}
   if(Array.isArray(d.pri)) b.pri = d.pri.filter(x => typeof x === 'string');
   return b;
@@ -348,7 +349,7 @@ function backHtml(w, dir){
   const head = dir === 'f'
     ? `<div class="w-recap"><b>${esc(w.en)}</b>${w.sense ? ' · ' + esc(w.sense) : ''}</div><hr><div class="w-big w-ans">${esc(w.cy)}</div>`
     : `<div class="w-recap"><b>${esc(w.cy)}</b></div><hr><div class="w-big w-ans">${esc(w.en)}</div>${w.sense ? `<div class="w-sense">${esc(w.sense)}</div>` : ''}${w.also ? `<div class="w-also">Also: ${esc(w.also)}</div>` : ''}`;
-  const pic = typeof picOpen === 'function' ? `<button class="w-picbtn" data-picfor="${esc(w.id)}" onclick="event.stopPropagation();picOpen('${w.id}')">🖼 ${picBtnText(w)}</button>` : '';
+  const pic = typeof picOpen === 'function' ? `<button class="w-picbtn" data-picfor="${esc(w.id)}" onclick="event.stopPropagation();picOpen('${w.id}')">🖼 ${picBtnText(w)}</button>${gifOn ? `<button class="w-picbtn w-binbtn" onclick="event.stopPropagation();gifBin('${w.id}')">👎 Rubbish: redraw it</button>` : ''}` : '';
   return pinkWrap(w, head + hook + pic + chips + ns + ex + notes + check, true);
 }
 function frontHtml(w, dir){

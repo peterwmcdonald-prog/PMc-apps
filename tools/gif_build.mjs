@@ -1,7 +1,7 @@
 // Build gramadeg/gifs/gifs.json from gramadeg/gifs/src/*.txt and copy in the drawings it needs.
 //   node tools/gif_build.mjs <openmoji package folder>      (npm pack openmoji; tar xzf openmoji-*.tgz → ./package)
 // Stops with a list of every mistake: unknown words, more than three per word or none, unknown emoji or moves.
-import fs from 'fs'; import path from 'path'; import {createRequire} from 'module';
+import fs from 'fs'; import path from 'path'; import {createRequire} from 'module'; import {createHash} from 'crypto';
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../gramadeg'), om = process.argv[2];
 const {parse} = createRequire(import.meta.url)(path.join(root, 'gif.js'));
 const list = JSON.parse(fs.readFileSync(path.join(om, 'data/openmoji.json'))), key = s => s.replace(/\uFE0F/g, '');
@@ -24,7 +24,13 @@ for(const f of fs.readdirSync(path.join(root, 'gifs/src')).filter(f => f.endsWit
   });
 }
 for(const [id, a] of Object.entries(outp)) if(a.length < 1 || a.length > 3) bad.push(`${id}: ${a.length} GIFs, needs 1 to 3`);
+// The lock: GIFs on Peter's own cards never change unless he says so. tools/gif_lock.py writes the list.
+const lf = path.join(root, 'gifs/locked.txt');
+if(fs.existsSync(lf)) for(const l of fs.readFileSync(lf, 'utf8').split('\n')){ const m = /^(V\d{4}|A\d{4}) ([0-9a-f]{12})/.exec(l); if(!m) continue;
+  const g = (outp[m[1]] || [])[0], h = g && createHash('sha1').update(g[0] + '||' + g[1]).digest('hex').slice(0, 12);
+  if(h !== m[2]) bad.push(`${m[1]} ${words.get(m[1])}: LOCKED. This GIF is on Peter's card, so it can't change. If he asked for a new one, take its line out of gifs/locked.txt first.`); }
 if(bad.length){ console.error(bad.join('\n')); process.exit(1); }
 for(const h of used){ const to = path.join(root, 'gifs/e', h + '.svg'); if(!fs.existsSync(to)) fs.copyFileSync(path.join(om, 'color/svg', h + '.svg'), to); }
 fs.writeFileSync(path.join(root, 'gifs/gifs.json'), JSON.stringify(outp));
+console.log('Every GIF is now marked rough until tools/gif_check.py has passed it.');
 console.log(`${Object.keys(outp).length} words, ${Object.values(outp).flat().length} GIFs, ${used.size} drawings`);
