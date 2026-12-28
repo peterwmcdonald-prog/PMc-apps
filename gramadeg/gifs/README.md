@@ -9,6 +9,7 @@ Peter, 28 Dec: "Some of these gifs are rubbish… You did overwrite. You need a 
 2. **Pick the words.** Binned first, then rough ones he misses most (`gif_next.py`). About 20 at a time, never hundreds.
 3. **Find the sound before the joke.** Write down two or three English sound-alikes. Compare each with `python3 tools/gif_sound.py cy:clyfar en:clover`: stressed vowel first. Keep one you can DRAW: a thing or an action, not an abstract word.
 4. **Write the brief in one line:** the SOUND thing does the MEANING, it gets worse, it breaks. If you can't, change the sound-alike.
+   **Set it somewhere.** Peter, 28 Dec, on floating mouse and cat heads for *nifer*: "needs to be in a context to make it more memorable. As in lots of mice running out of a mousehole with a surprised person onlooking." So every scene has a place (a room, a bar, a street), something happening in it, and someone reacting. No heads on a blank background.
 5. **Draw it by hand** in the newest batch file (`batch-0NN.txt`; delete its line from `gifs/scenes`). The set pieces are what went wrong; don't add more.
 6. **Build**: `python3 tools/gif_put.py`, then `node tools/gif_build.mjs <openmoji package folder>`. Every GIF is now marked rough.
 7. **Watch it**: `python3 tools/gif_strip.py /tmp/out <IDs>`. Cover the caption. Can you say the Welsh sound AND the English? Is each thing recognisable at phone size, on screen, and not early? If yes, add `V0274 looked clyfar` to `gifs/verdicts.txt`; if not, fix it.

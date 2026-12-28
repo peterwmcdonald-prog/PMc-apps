@@ -36,9 +36,7 @@
 0842 chase 🐌 🐇 | ffordd: FORTH. One WAY to go FORTH. The other WAY
 0843 reveal 🎩 🐙 🧙 | math: MAATH. What KIND? Do the MATHS: eight arms
 0844 pile 🎸 🥕 🥔 🧅 🍅 | grŵp: GROOP. A GROUP. GROOPies on top
-0845 multiply 🐭 🐱 | nifer: NEE-ver. NEVER count the NUMBER of mice
 0846 rain 🧔 🍝 🐙 | swm: SUM with an OO. What AMOUNT? A large SOOM
-0847 morph 🐜 🐕 🐘 | maint: MINED. What SIZE? MIND the last SIZE
 0848 tug 🔺 🟦 🟡 | siâp: SHARP. A SHARP SHAPE
 0849 domino 🐦 🐱 | llinell: HLEEN-ethl. A LINE that LEANS
 0850 morph 🐛 🦋 🛸 | newid: NEH-wid. CHANGE? NEW WIDgets
