@@ -43,7 +43,7 @@
 .btn.ghost svg.i{width:20px;height:20px}
 
 /* review screen */
-#wreview{background:var(--soft)}
+#wreview{background:var(--soft);min-height:0;height:calc(100vh - var(--safe-t, env(safe-area-inset-top, 0px)));height:calc(100dvh - env(safe-area-inset-top, 0px))}   /* the card scrolls; the answer buttons never move */
 .w-bar-top{background:#fff;border-bottom:1px solid var(--line);padding-bottom:10px;position:sticky;top:0;z-index:4}
 .w-bar-top .iconbtn:disabled{opacity:.3}
 .w-counts{flex:1;display:flex;justify-content:center;gap:16px;font-family:var(--fd);font-weight:600;font-size:20px}
@@ -51,7 +51,7 @@
 .w-counts span.on{border-bottom-color:currentColor}
 .wn{color:#08519B} .wl{color:#C9372C} .wr{color:#0B7A57}
 .w-hero .wn,.w-hero .wl,.w-hero .wr{color:#fff}
-.w-body{flex:1;padding:16px 14px 24px;overflow-y:auto}
+.w-body{flex:1;min-height:0;padding:16px 14px 24px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .w-stage{position:relative;max-width:520px;margin:0 auto;cursor:pointer}
 .w-tag{position:absolute;top:-6px;left:50%;transform:translateX(-50%);z-index:2;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:3px 10px;color:#fff}
 .w-tag-n{background:var(--blue)} .w-tag-l{background:var(--orange)}
@@ -197,7 +197,7 @@
 .snap-tick{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:700;color:var(--blue-d);flex:none}
 .snap-tick input{width:20px;height:20px;accent-color:var(--blue)}
 
-.w-img{display:block;width:100%;max-width:280px;margin:2px auto 8px;border-radius:12px}
+.w-img{display:block;width:100%;max-width:min(280px,30vh);margin:2px auto 8px;border-radius:12px}
 .w-imgwait{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.5)}
 .w-imgmiss{font-size:13px;color:var(--dim);margin:0 0 8px}
 

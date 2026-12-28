@@ -46,6 +46,7 @@ function wClean(d){
   if(obj(d.cfg)) b.cfg = Object.assign({}, WDEF, d.cfg);
   if(obj(d.extra)) b.extra = d.extra;
   b.anki = d.anki || null; b.ankiAt = d.ankiAt || null; b.nextA = Math.max(1, d.nextA|0);
+  if(d.gifClick) b.gifClick = 1;   // the 28 Dec 2026 tidy-up (gifAdopt) has run
   if(obj(d.gifd)) b.gifd = d.gifd;   // pictures a new GIF replaced: {id: old picture}
   if(Array.isArray(d.pri)) b.pri = d.pri.filter(x => typeof x === 'string');
   return b;
@@ -62,7 +63,8 @@ function wordOf(id){ return BYID[id]; }
 function rebuildWords(){
   // Words added on the phone may also be in vocab.json (copied into the master list); the phone's copy wins.
   const mine = new Set(W.add.map(a => a.id)), base = ((V && V.cards) || []).filter(b => !mine.has(b.id));
-  WORDS = base.concat(W.add).map(b => { const e = W.ed[b.id]; const w = Object.assign({}, b, e || {}); if(typeof gifAuto === 'function') w.img = gifAuto(b.id, w.img, !!(e && e.img)); w._edited = !!e; w._added = b.id[0] === 'A'; return w; });
+  WORDS = base.concat(W.add).map(b => { const e = W.ed[b.id]; const w = Object.assign({}, b, e || {}); const own = b.id[0] === 'A' ? b.img : e && e.img; w.img = own && own !== 'none' ? own : '';   // only a picture he added himself
+    w._edited = !!e; w._added = b.id[0] === 'A'; return w; });
   BYID = {}; WORDS.forEach(w => BYID[w.id] = w);
   const all = WORDS.filter(w => w.status !== 'Dropped'), pri = new Set(W.pri || []);
   const first = w => w._added || pri.has(w.id), live = all.filter(first).concat(all.filter(w => !first(w)));
@@ -359,14 +361,14 @@ function wDraw(){
   const kind = c.st === 0 ? 'n' : c.st === 2 ? 'r' : 'l', prac = wPrac();
   if(prac){ $('wcounts').innerHTML = `<span class="w-prac">${WR.mode === 'hard' ? 'Hardest words' : 'Lucky dip'} · ${WR.list.length + 1} left</span>`; $('wundo').disabled = !WR.undo.length;
     if(!w){ WR.cur = null; if(!wPick()) return wFinish(); return wDraw(); }
-    $('wbody').innerHTML = `<div class="w-stage" onclick="wFlip()"><span class="w-tag w-tag-p">Practice</span>${WR.flipped ? backHtml(w, dir) : frontHtml(w, dir)}</div>`; if(WR.flipped && typeof picFill === 'function') picFill();
+    $('wbody').innerHTML = `<div class="w-stage" onclick="wFlip()"><span class="w-tag w-tag-p">Practice</span>${WR.flipped ? backHtml(w, dir) : frontHtml(w, dir)}</div>`; $('wbody').scrollTop = 0; if(WR.flipped && typeof picFill === 'function') picFill();
     $('wfoot').innerHTML = WR.flipped ? `<div class="w-grades w-grades2"><button class="w-gr w-gr1" onclick="wAnswer(1)">Missed it</button><button class="w-gr w-gr3" onclick="wAnswer(3)">Got it</button></div>` : `<button class="btn blue" onclick="wFlip()">Show answer</button>`;
     return; }
   $('wcounts').innerHTML = `<span class="wn ${kind === 'n' ? 'on' : ''}">${rem.n + (kind === 'n' ? 1 : 0)}</span><span class="wl ${kind === 'l' ? 'on' : ''}">${rem.l}</span><span class="wr ${kind === 'r' ? 'on' : ''}">${rem.r + (kind === 'r' ? 1 : 0)}</span>`;
   $('wundo').disabled = !WR.undo.length;
   if(!w){ WR.cur = null; if(!wPick()) return wFinish(); return wDraw(); }
   const tag = c.st === 0 ? '<span class="w-tag w-tag-n">New</span>' : c.st === 2 ? (WR.mode === 'ahead' ? '<span class="w-tag w-tag-p">Early review</span>' : '') : `<span class="w-tag w-tag-l">${c.st === 3 ? 'Relearning' : 'Learning'}</span>`;
-  $('wbody').innerHTML = `<div class="w-stage" onclick="wFlip()">${tag}${WR.flipped ? backHtml(w, dir) : frontHtml(w, dir)}</div>`; if(WR.flipped && typeof picFill === 'function') picFill();
+  $('wbody').innerHTML = `<div class="w-stage" onclick="wFlip()">${tag}${WR.flipped ? backHtml(w, dir) : frontHtml(w, dir)}</div>`; $('wbody').scrollTop = 0; if(WR.flipped && typeof picFill === 'function') picFill();
   if(!WR.flipped){ $('wfoot').innerHTML = `<button class="btn blue" onclick="wFlip()">Show answer</button>`; return; }
   const now = Date.now(), o = outcomes(k, now, WR.mode === 'ahead'), lab = ['Again', 'Hard', 'Good', 'Easy'];
   $('wfoot').innerHTML = `<div class="w-grades">${o.map((x, i) => `<button class="w-gr w-gr${i + 1}" onclick="wAnswer(${i + 1})"><small>${fmtWait(x, now)}</small>${lab[i]}</button>`).join('')}</div>`;

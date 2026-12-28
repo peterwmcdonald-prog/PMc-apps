@@ -46,18 +46,20 @@ function gifSheet(id){
     ${w.img ? `<button class="btn ghost" onclick="picRemove('${id}')">Remove the current picture</button>` : ''}`, w.cy + ' · ' + w.en);
   gifFill();
 }
-// A word with one GIF shows it without anyone choosing (gifAuto, used by rebuildWords); nothing is stored for it.
-// A still picture or old GIF chosen before that is set aside once in W.gifd, so it can be put back. 'none' = he took it off.
-const gifAuto = (id, img, chosen) => img === 'none' ? '' : !chosen && (GIFS[id] || []).length === 1 ? 'gif:' + id + ':0' : img;
+// A card has a picture only if he added it (Peter, 28 Dec 2026). GIFs wait behind the "GIF ready: add it" button.
+// Once: undo 27 Dec, when every word got its GIF unasked. Words he had put a picture or GIF on himself keep the GIF
+// (he asked for stills to become GIFs; W.gifd has the old still); GIFs that went on by themselves come off.
 function gifAdopt(){
-  if(typeof V === 'undefined' || !V || !Object.keys(GIFS).length) return;
-  let n = 0;
-  Object.keys(W.ed).forEach(id => {
-    const e = W.ed[id], old = e.img; if(!old || old === 'none' || (GIFS[id] || []).length !== 1) return;
-    if(gifIs(old)) delete e.img; else if(!(id in W.gifd)){ W.gifd[id] = old; delete e.img; } else return;
-    if(!Object.keys(e).length) delete W.ed[id]; n++;
+  if(W.gifClick || typeof V === 'undefined' || !V) return;
+  const own = ['V0239', 'V0833', 'V0835', 'V0841'];   // GIFs he chose before then
+  Object.keys(W.gifd).forEach(id => {
+    const still = W.gifd[id] && !/\.svg$/.test(W.gifd[id]), e = W.ed[id];
+    if(!still) delete W.gifd[id];
+    if(!still && !own.includes(id) && e && gifIs(e.img)){ delete e.img; if(!Object.keys(e).length) delete W.ed[id]; }
+    if(still && !(e && e.img)) W.ed[id] = Object.assign({}, e || {}, {img: 'gif:' + id + ':0'});
   });
-  if(n) wSave(); rebuildWords();
+  if(Object.keys(W.gifd).length) own.forEach(id => { const e = W.ed[id]; if(!(e && e.img)) W.ed[id] = Object.assign({}, e || {}, {img: 'gif:' + id + ':0'}); });
+  W.gifClick = 1; wSave(); rebuildWords();
 }
 function gifBack(id){ wSetEdit(id, {img: W.gifd[id]}); closeSheet(); if(WR && WR.cur) wDraw(); toast('Old picture back'); }
 function gifUse(id, i){ wSetEdit(id, {img: 'gif:' + id + ':' + i}); closeSheet(); if(typeof WR !== 'undefined' && WR && WR.cur) wDraw(); toast('GIF saved'); }
@@ -196,6 +198,7 @@ Use British English. Reply only by calling the scenes tool once.`;
 /* ---------------- the picker ---------------- */
 function picOpen(id, fromList, google){
   const w = wordOf(id); if(!w) return;
+  if(!google && !fromList && !w.img && !PICS.has(id) && (gifsFor(id) || []).length === 1) return gifUse(id, 0);   // “GIF ready: add it”: one tap
   if(!google && gifsFor(id) && !PICS.has(id)) return gifSheet(id);   // free and already made, so shown first
   if(!pgKey()) return picKeySheet('', id);
   PIC_LIST = !!fromList;
@@ -289,7 +292,7 @@ async function picUse(i){
   toast('Picture saved');
   picRetry(false);
 }
-function picRemove(id){ if(!confirm('Take the picture off this card?')) return; wSetEdit(id, {img: (GIFS[id] || []).length === 1 ? 'none' : ''}); const P = PICS.get(id); if(P) picForget(P); closeSheet(); if(WR && WR.cur) wDraw(); }
+function picRemove(id){ if(!confirm('Take the picture off this card?')) return; wSetEdit(id, {img: ''}); const P = PICS.get(id); if(P) picForget(P); closeSheet(); if(WR && WR.cur) wDraw(); }
 
 /* ---------------- upload to pmc-data (waits if it can't) ---------------- */
 function picPending(){ try{ const a = JSON.parse(localStorage.getItem(PPEND)); return Array.isArray(a) ? a : []; }catch(e){ return []; } }

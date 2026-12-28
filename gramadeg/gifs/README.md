@@ -5,7 +5,7 @@ Silly looping cartoons for words in the Cymraeg app, drawn by Claude in Claude c
 ## Steps
 1. `git pull` main. `npm pack openmoji && tar xzf openmoji-*.tgz` in a scratch folder outside the repo.
 2. `python3 tools/gif_next.py 30 [path to pmc-data/cymraeg/backup.json]` prints the next words that need GIFs, in order: most missed, then not yet started, then the rest. Without the backup it goes in ID order.
-3. Write `gramadeg/gifs/src/batch-NNN.txt` (next free number). A chosen GIF is stored as `gif:<ID>:<0-2>`. To rebuild a word, take its old lines out and write ONE new line (in the newest batch file). The app then puts that GIF on the card by itself, once, even over a still picture (`gifAdopt` in pics.js; the old picture can be put back).
+3. Write `gramadeg/gifs/src/batch-NNN.txt` (next free number). A chosen GIF is stored as `gif:<ID>:<0-2>`. To rebuild a word, take its old lines out and write ONE new line (in the newest batch file). GIFs never go on a card by themselves (Peter, 28 Dec 2026): they wait behind the “GIF ready: add it” button.
 4. `node tools/gif_build.mjs <openmoji package folder>`: lists every mistake, or builds `gifs.json` and copies the drawings.
 5. `python3 tools/gif_sheet.py /tmp/sheets <IDs>` and **look at every sheet**. Fix anything unclear, tiny, off-screen, blank or not matching its caption.
 6. Raise `CACHE_NAME` in `sw.js` by one. Commit to a branch, open a pull request and merge it (`gh api`, REST only). Change nothing outside `gramadeg/gifs/` and that line.
