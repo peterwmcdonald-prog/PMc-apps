@@ -39,16 +39,56 @@ function gifFill(){ document.querySelectorAll('[data-gifcap]').forEach(el => { c
   document.querySelectorAll('[data-gif]').forEach(el => { const sp = gifSpec(el.dataset.gif); if(!sp) return; el.removeAttribute('data-gif'); try{ GIF.mount(el, sp); }catch(e){ el.className = 'w-imgmiss'; el.textContent = 'This GIF didn’t play.'; } }); }
 // Ready = it passed tools/gif_check.py (the sound-alike is close to the Welsh AND on screen) or it's one of his. The rest are rough.
 const gifReady = id => (gifsFor(id) || []).some(g => g[2]);
-const gifBinned = id => !!(gifsFor(id) && W.gifbad[id] && gifsFor(id)[0][0] === W.gifbad[id]);
-const gifBtn = id => gifBinned(id) ? 'GIF binned: waiting for a new one' : !gifReady(id) ? 'Rough GIF: look first' : gifsFor(id).length === 1 ? 'GIF ready: add it' : gifsFor(id).length + ' GIFs ready: choose one';
-// One tap: the GIF comes off, and the backup tells Claude to redraw it first.
-function gifBin(id){ const g = gifsFor(id), w = wordOf(id); if(!g || !w) return; W.gifbad[id] = g[0][0]; if(gifIs(w.img)) wSetEdit(id, {img: ''}); else wSave(); closeSheet(); if(typeof WR !== 'undefined' && WR && WR.cur) wDraw(); picStatus(); toast('Binned. It’s on the redraw list'); }
+// His ratings: W.gifrate {id: [caption, 1 or -1, why, day]}. A rating is about one drawing, so it lapses when the GIF is redrawn.
+// They ride in the GitHub backup; tools/gif_lock.py reads them: 👎 = redraw first, 👍 = never change.
+const gifRated = id => { const g = gifsFor(id), r = W.gifrate[id]; return g && r && r[0] === g[0][0] ? r[1] : 0; };
+const gifBinned = id => gifRated(id) < 0;
+const gifOk = id => gifRated(id) > 0 || (gifReady(id) && !gifBinned(id));
+const gifBtn = id => gifBinned(id) ? 'New GIF on the way' : !gifOk(id) ? 'Rough GIF: look first' : gifsFor(id).length === 1 ? 'GIF ready: add it' : gifsFor(id).length + ' GIFs ready: choose one';
+const GIF_WHY = ['Doesn’t sound like the word', 'Can’t tell what it is', 'Doesn’t show the meaning', 'Boring'];
+const gifWhyHtml = act => `<div class="p-why">${GIF_WHY.map((t, i) => `<button onclick="${act}(${i})">${t}</button>`).join('')}</div><input class="typein" id="gifNote" maxlength="200" style="font-size:16px;margin-top:10px" placeholder="Or say it in your own words" autocomplete="off">`;
+const gifWhy = i => i >= 0 ? GIF_WHY[i] : (($('gifNote') || {}).value || '').trim();
+let G_SAVE = 0;
+function gifRate(id, r, why){ const g = gifsFor(id), w = wordOf(id); if(!g || !w) return;
+  W.gifrate[id] = [g[0][0], r, why || '', today()];
+  if(r < 0 && gifIs(w.img)) wSetEdit(id, {img: ''}); else wSave();
+  clearTimeout(G_SAVE); G_SAVE = setTimeout(() => { if(typeof cloudSave === 'function') cloudSave(); }, 15000); }   // one backup when he pauses, so Claude can see them
+const gifRedraw = () => { if(typeof WR !== 'undefined' && WR && WR.cur && $('wbody')) wDraw(); picStatus(); };
+// 👍 👎 under a GIF, on the card and in the sheet
+const gifRateRow = id => `<div class="g-rate"><span>Does it stick?</span><button class="${gifRated(id) > 0 ? 'on' : ''}" aria-label="Yes, it sticks" onclick="event.stopPropagation();gifUp('${id}')">👍</button><button class="${gifRated(id) < 0 ? 'bad' : ''}" aria-label="No, make a different one" onclick="event.stopPropagation();gifDown('${id}')">👎</button></div>`;
+function gifUp(id){ gifRate(id, 1); closeSheet(); gifRedraw(); toast('Kept. This one won’t be changed'); }
+let G_DOWN = '';
+function gifDown(id){ G_DOWN = id; gifRate(id, -1); gifRedraw(); const w = wordOf(id);
+  openSheet('What’s wrong with it?', `<p class="p-sub">It’s off the card and on the redraw list. A reason helps the next one, but you can skip this.</p>${gifWhyHtml('gifDownWhy')}
+    <button class="btn blue" onclick="gifDownWhy(-1)">Done</button>`, w.cy + ' · ' + w.en); }
+function gifDownWhy(i){ const t = gifWhy(i); if(t) gifRate(G_DOWN, -1, t); closeSheet(); toast(t ? 'Thanks. Noted for the redraw' : 'On the redraw list'); }
+
+/* Rate GIFs: flick through them one at a time, the words he misses most first. Changes no card and no schedule. */
+let GR = null;
+function gifRateList(){
+  const m = {}; W.log.forEach(e => { if(e[2] === 1){ const id = e[1].slice(0, 5); m[id] = (m[id] || 0) + 1; } });
+  const st = new Set(wStartedKeys().map(k => k.slice(0, 5)));
+  return Object.keys(GIFS).filter(id => wordOf(id) && st.has(id) && !gifRated(id)).sort((a, b) => (m[b] || 0) - (m[a] || 0) || (a < b ? -1 : 1));
+}
+function gifRateStart(){ const l = gifRateList(); if(!l.length){ toast(Object.keys(GIFS).length ? 'You’ve rated them all' : 'GIFs are still loading'); return; } GR = {l, i: 0, n: 0}; gifRateShow(); }
+function gifRateShow(){
+  if(!GR) return; const id = GR.l[GR.i], w = id && wordOf(id);
+  if(!w){ const n = GR.n; GR = null; closeSheet(); toast(n + ' rated'); if(typeof renderWords === 'function') renderWords(); return; }
+  openSheet('Rate GIFs', `<div class="g-word"><b>${esc(w.cy)}</b><span>${esc(w.en)}</span></div><div class="g-big" data-gif="gif:${id}:0"></div><p class="g-cap">${esc(gifsFor(id)[0][0])}</p>
+    <div id="gifAsk"><div class="g-btns"><button onclick="gifRateGo(-1)" aria-label="Rubbish">👎</button><button class="skip" onclick="gifRateGo(0)">Skip</button><button onclick="gifRateGo(1)" aria-label="Good">👍</button></div></div>`, `${GR.n} rated · ${GR.l.length - GR.i} to go`);
+  gifFill();
+}
+function gifRateGo(r){ if(!GR) return; const id = GR.l[GR.i];
+  if(r){ gifRate(id, r); GR.n++; }
+  if(r < 0){ document.querySelector('.g-big').style.width = 'min(100%,22vh)'; $('gifAsk').innerHTML = `<p class="p-sub" style="margin-top:4px">What’s wrong? (optional)</p>${gifWhyHtml('gifRateWhy')}<button class="btn blue" onclick="gifRateWhy(-1)">Next</button>`; return; }
+  GR.i++; gifRateShow(); }
+function gifRateWhy(i){ if(!GR) return; const t = gifWhy(i); if(t) gifRate(GR.l[GR.i], -1, t); GR.i++; gifRateShow(); }
 function gifSheet(id){
   const w = wordOf(id), g = gifsFor(id); if(!w || !g) return;
-  openSheet('Memory GIF', `${w.hook ? `<div class="p-hook">${esc(w.hook)}</div>` : ''}<p class="p-sub">${gifBinned(id) ? 'You binned this one. It’s on the redraw list.' : gifReady(id) ? 'Tap the one that sticks.' : 'This one hasn’t passed the check. Tap it if it works for you.'}</p>
+  openSheet('Memory GIF', `${w.hook ? `<div class="p-hook">${esc(w.hook)}</div>` : ''}<p class="p-sub">${gifBinned(id) ? 'You gave this one a 👎. A new one is on the way.' : gifOk(id) ? 'Tap the one that sticks.' : 'This one hasn’t passed the check. Tap it if it works for you.'}</p>
     <div class="p-grid">${g.map(([c], i) => { const n = 'gif:' + id + ':' + i; return `<button class="p-cand${w.img === n ? ' on' : ''}" onclick="gifUse('${id}',${i})"><div class="p-gif" data-gif="${n}"></div><small>${esc(c)}</small></button>`; }).join('')}</div>
     <button class="btn ghost" onclick="picOpen('${id}', false, true)">None of these: draw pictures with Google (about 10p)</button>
-    ${gifBinned(id) ? '' : `<button class="btn ghost" onclick="gifBin('${id}')">👎 Rubbish: redraw it</button>`}
+    ${gifRateRow(id)}
     ${W.gifd[id] && w.img !== W.gifd[id] ? `<button class="btn ghost" onclick="gifBack('${id}')">Put my old picture back</button>` : ''}
     ${w.img ? `<button class="btn ghost" onclick="picRemove('${id}')">Remove the current picture</button>` : ''}`, w.cy + ' · ' + w.en);
   gifFill();
@@ -69,7 +109,7 @@ function gifAdopt(){
   W.gifClick = 1; wSave(); rebuildWords();
 }
 function gifBack(id){ wSetEdit(id, {img: W.gifd[id]}); closeSheet(); if(WR && WR.cur) wDraw(); toast('Old picture back'); }
-function gifUse(id, i){ delete W.gifbad[id]; wSetEdit(id, {img: 'gif:' + id + ':' + i}); closeSheet(); if(typeof WR !== 'undefined' && WR && WR.cur) wDraw(); toast('GIF saved'); }
+function gifUse(id, i){ if(gifBinned(id)) delete W.gifrate[id]; wSetEdit(id, {img: 'gif:' + id + ':' + i}); closeSheet(); if(typeof WR !== 'undefined' && WR && WR.cur) wDraw(); toast('GIF saved'); }
 timed('gifs/gifs.json', {cache: 'no-cache'}, 30000).then(r => r.ok ? r.json() : {}).then(d => { GIFS = d || {}; gifAdopt(); gifFill(); picStatus(); }).catch(() => {});
 const picReady = P => !P.busy && P.cands.some(c => c.url);
 async function picSlot(fn){
@@ -205,7 +245,7 @@ Use British English. Reply only by calling the scenes tool once.`;
 /* ---------------- the picker ---------------- */
 function picOpen(id, fromList, google){
   const w = wordOf(id); if(!w) return;
-  if(!google && !fromList && !w.img && !PICS.has(id) && (gifsFor(id) || []).length === 1 && gifReady(id) && !gifBinned(id)) return gifUse(id, 0);   // “GIF ready: add it”: one tap
+  if(!google && !fromList && !w.img && !PICS.has(id) && (gifsFor(id) || []).length === 1 && gifOk(id)) return gifUse(id, 0);   // “GIF ready: add it”: one tap
   if(!google && gifsFor(id) && !PICS.has(id)) return gifSheet(id);   // free and already made, so shown first
   if(!pgKey()) return picKeySheet('', id);
   PIC_LIST = !!fromList;

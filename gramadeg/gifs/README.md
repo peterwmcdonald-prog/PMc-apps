@@ -5,7 +5,7 @@ Silly looping cartoons for words in the Cymraeg app, drawn by Claude in Claude c
 ## The method (28 Dec 2026). Follow it in this order, every time
 Peter, 28 Dec: "Some of these gifs are rubbish… You did overwrite. You need a method for making better gifs and checking them." The bulk run of 27 Dec replaced three GIFs he had chosen, and most of it never showed the sound-alike on screen.
 
-1. **Lock.** `git pull` both repos, then `python3 tools/gif_lock.py <pmc-data/cymraeg/backup.json>`. Every GIF on his own cards goes in `gifs/locked.txt` and the build refuses to change it. It also prints the ones he binned with “👎 Rubbish: redraw it”: do those first, with a new idea, not a tidier version of the old one.
+1. **Lock.** `git pull` both repos, then `python3 tools/gif_lock.py <pmc-data/cymraeg/backup.json>`. Every GIF on his own cards goes in `gifs/locked.txt` and the build refuses to change it. It also locks everything he rated 👍 and prints every 👎 with his reason: redraw those first, with a new idea that answers the reason, not a tidier version of the old one. (He rates on the card, or with Words → Extra practice → Rate GIFs. Ratings are `words.gifrate` in his backup.)
 2. **Pick the words.** Binned first, then rough ones he misses most (`gif_next.py`). About 20 at a time, never hundreds.
 3. **Find the sound before the joke.** Write down two or three English sound-alikes. Compare each with `python3 tools/gif_sound.py cy:clyfar en:clover`: stressed vowel first. Keep one you can DRAW: a thing or an action, not an abstract word.
 4. **Write the brief in one line:** the SOUND thing does the MEANING, it gets worse, it breaks. If you can't, change the sound-alike.
