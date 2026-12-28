@@ -233,3 +233,10 @@
 .p-gif{width:52%;max-width:220px;aspect-ratio:1;border-radius:10px;overflow:hidden;flex:none;border:1px solid #E5E5EA}
 .p-cand.on{border-color:var(--blue)}
 @media (min-width:600px){.p-gif{width:100%}}
+
+/* word families: which one do I use when? (families.js) */
+.w-fam{text-align:left;border:1px solid #D1D1D6;border-radius:14px;overflow:hidden;background:#fff;color:var(--ink)}
+.f-h{font-size:15px;font-weight:700;padding:10px 12px 4px}.f-tip{font-size:14px;line-height:1.4;color:var(--dim);padding:0 12px 8px}
+.f-row{padding:9px 12px;border-top:1px solid #E5E5EA}.f-row.on{background:#E8F1FC;box-shadow:inset 4px 0 0 var(--blue)}
+.f-top{display:flex;gap:10px;align-items:baseline}.f-top b{font-size:18px;color:var(--blue-d);flex:none;max-width:50%}.f-top span{font-size:14px;line-height:1.3;color:var(--dim)}
+.f-ex{font-size:16px;line-height:1.35;margin-top:5px}.f-ex small{display:block;font-size:14px;color:var(--dim)}

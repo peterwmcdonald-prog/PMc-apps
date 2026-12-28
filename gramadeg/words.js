@@ -345,14 +345,15 @@ function backHtml(w, dir){
   // A rebuilt GIF's own words replace a sound-alike hook; a real link (word family) stays, as it is a fact.
   const hook = gifOn ? `<div class="w-hook">${picImg(w.img)}<div class="w-gifcap" data-gifcap="${esc(w.img)}"></div>${oldHook}${typeof gifRateRow === 'function' ? gifRateRow(w.id) : ''}</div>` : w.hook ? `<div class="w-hook w-hk-${esc(w.hk || 'sound')}">${w.img && typeof picImg === 'function' ? picImg(w.img) : ''}<span>${{sound:'🔊', link:'🔗', cue:'🔤'}[w.hk] || '💡'} ${esc(HOOK_NAME[w.hk] || 'Memory hook')}</span>${esc(w.hook)}</div>` : w.img && typeof picImg === 'function' ? picImg(w.img) : '';
   const ns = (w.n ? `<div class="w-ns">North: ${esc(w.n)}</div>` : '') + (w.s ? `<div class="w-ns">South: ${esc(w.s)}</div>` : '');
-  const ex = w.exCy ? `<div class="w-ex"><div>${esc(w.exCy)}</div><small>${esc(w.exEn || '')}</small></div>` : '';
+  const fam = typeof famHtml === 'function' ? famHtml(w) : '';   // the panel already holds this card's own example
+  const ex = w.exCy && !fam ? `<div class="w-ex"><div>${esc(w.exCy)}</div><small>${esc(w.exEn || '')}</small></div>` : '';
   const notes = w.notes ? `<div class="w-notes">${esc(w.notes)}</div>` : '';
   const check = w.status === 'CHECK' ? `<div class="w-check">Check this card · <button onclick="event.stopPropagation();wChecked('${w.id}')">Looks right</button></div>` : '';
   const head = dir === 'f'
     ? `<div class="w-recap"><b>${esc(w.en)}</b>${w.sense ? ' · ' + esc(w.sense) : ''}</div><hr><div class="w-big w-ans">${esc(w.cy)}</div>`
     : `<div class="w-recap"><b>${esc(w.cy)}</b></div><hr><div class="w-big w-ans">${esc(w.en)}</div>${w.sense ? `<div class="w-sense">${esc(w.sense)}</div>` : ''}${w.also ? `<div class="w-also">Also: ${esc(w.also)}</div>` : ''}`;
   const pic = typeof picOpen === 'function' ? `<button class="w-picbtn" data-picfor="${esc(w.id)}" onclick="event.stopPropagation();picOpen('${w.id}')">🖼 ${picBtnText(w)}</button>` : '';
-  return pinkWrap(w, head + hook + pic + chips + ns + ex + notes + check, true);
+  return pinkWrap(w, head + hook + pic + chips + ns + fam + ex + notes + check, true);
 }
 function frontHtml(w, dir){
   return dir === 'f'
