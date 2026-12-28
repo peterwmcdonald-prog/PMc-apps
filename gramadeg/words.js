@@ -31,7 +31,7 @@ const dNice = n => new Date(n * DAY).toLocaleDateString('en-GB', {day:'numeric',
 
 /* ---------------- state ---------------- */
 let V = null, W = wLoad(), WR = null, WQ = '';
-function wBlank(){ return {v:1, c:{}, ed:{}, add:[], log:[], day:{}, secs:{}, cfg:Object.assign({}, WDEF), extra:{}, anki:null, nextA:1, pri:[], gifd:{}, gifbad:{}}; }
+function wBlank(){ return {v:1, c:{}, ed:{}, add:[], log:[], day:{}, secs:{}, cfg:Object.assign({}, WDEF), extra:{}, anki:null, nextA:1, pri:[], gifd:{}, gifrate:{}}; }
 function wClean(d){
   const b = wBlank(); if(!d || typeof d !== 'object' || Array.isArray(d)) return b;
   const obj = x => x && typeof x === 'object' && !Array.isArray(x);
@@ -47,7 +47,8 @@ function wClean(d){
   if(obj(d.extra)) b.extra = d.extra;
   b.anki = d.anki || null; b.ankiAt = d.ankiAt || null; b.nextA = Math.max(1, d.nextA|0);
   if(d.gifClick) b.gifClick = 1;   // the 28 Dec 2026 tidy-up (gifAdopt) has run
-  if(obj(d.gifbad)) b.gifbad = d.gifbad;   // GIFs he binned: {id: its caption}. Lapses when the GIF is redrawn
+  if(obj(d.gifrate)) b.gifrate = d.gifrate;   // his 👍 and 👎 on GIFs (pics.js)
+  if(obj(d.gifbad)) Object.keys(d.gifbad).forEach(i => { if(!b.gifrate[i]) b.gifrate[i] = [d.gifbad[i], -1, '', '']; });   // v78 only
   if(obj(d.gifd)) b.gifd = d.gifd;   // pictures a new GIF replaced: {id: old picture}
   if(Array.isArray(d.pri)) b.pri = d.pri.filter(x => typeof x === 'string');
   return b;
@@ -244,7 +245,8 @@ function wPracticeHtml(){
   return `<div class="sec-h">Extra practice</div>
     ${m('repeat', '#0A66C2', 'Review ahead', `Do upcoming reviews early. ${ahead} due tomorrow.`, 'wAheadSheet()', started ? '' : 'No words started yet')}
     ${m('target', '#C9372C', 'Hardest words', 'Your 20 most-missed words. Doesn\'t change their schedule.', "wStart('hard')", started ? '' : 'No words started yet')}
-    ${m('shuffle', '#6B4FA8', 'Lucky dip', '20 random words you\'ve started. Doesn\'t change their schedule.', "wStart('dip')", started ? '' : 'No words started yet')}`;
+    ${m('shuffle', '#6B4FA8', 'Lucky dip', '20 random words you\'ve started. Doesn\'t change their schedule.', "wStart('dip')", started ? '' : 'No words started yet')}
+    ${typeof gifRateStart === 'function' ? m('star', '#0B7A55', 'Rate GIFs', '👍 or 👎, one at a time. Your most-missed words first.', 'gifRateStart()', started ? '' : 'No words started yet') : ''}`;
 }
 function wPick(){
   if(wPrac()){ const k = WR.list.shift(); if(!k) return false; WR.cur = k; WR.flipped = false; WR.t0 = performance.now(); WR.hid = 0; return true; }
@@ -341,7 +343,7 @@ function backHtml(w, dir){
   const chips = `<div class="w-chips"><span class="w-chip">${esc(TYPE_LABEL[w.type] || w.type || '')}</span>${w.g ? `<span class="w-chip w-g-${esc(w.g)}">${{m:'masculine', f:'feminine', pl:'plural noun'}[w.g] || esc(w.g)}</span>` : ''}${w.pl ? `<span class="w-chip">pl. ${esc(w.pl)}</span>` : ''}</div>`;
   const gifOn = typeof gifIs === 'function' && gifIs(w.img), oldHook = w.hook ? `<div class="w-hookold w-old-${esc(w.hk || 'sound')}"><span>${{sound:'🔊', link:'🔗', cue:'🔤'}[w.hk] || '💡'} ${esc(HOOK_NAME[w.hk] || 'Memory hook')}</span>${esc(w.hook)}</div>` : '';
   // A rebuilt GIF's own words replace a sound-alike hook; a real link (word family) stays, as it is a fact.
-  const hook = gifOn ? `<div class="w-hook">${picImg(w.img)}<div class="w-gifcap" data-gifcap="${esc(w.img)}"></div>${oldHook}</div>` : w.hook ? `<div class="w-hook w-hk-${esc(w.hk || 'sound')}">${w.img && typeof picImg === 'function' ? picImg(w.img) : ''}<span>${{sound:'🔊', link:'🔗', cue:'🔤'}[w.hk] || '💡'} ${esc(HOOK_NAME[w.hk] || 'Memory hook')}</span>${esc(w.hook)}</div>` : w.img && typeof picImg === 'function' ? picImg(w.img) : '';
+  const hook = gifOn ? `<div class="w-hook">${picImg(w.img)}<div class="w-gifcap" data-gifcap="${esc(w.img)}"></div>${oldHook}${typeof gifRateRow === 'function' ? gifRateRow(w.id) : ''}</div>` : w.hook ? `<div class="w-hook w-hk-${esc(w.hk || 'sound')}">${w.img && typeof picImg === 'function' ? picImg(w.img) : ''}<span>${{sound:'🔊', link:'🔗', cue:'🔤'}[w.hk] || '💡'} ${esc(HOOK_NAME[w.hk] || 'Memory hook')}</span>${esc(w.hook)}</div>` : w.img && typeof picImg === 'function' ? picImg(w.img) : '';
   const ns = (w.n ? `<div class="w-ns">North: ${esc(w.n)}</div>` : '') + (w.s ? `<div class="w-ns">South: ${esc(w.s)}</div>` : '');
   const ex = w.exCy ? `<div class="w-ex"><div>${esc(w.exCy)}</div><small>${esc(w.exEn || '')}</small></div>` : '';
   const notes = w.notes ? `<div class="w-notes">${esc(w.notes)}</div>` : '';
@@ -349,7 +351,7 @@ function backHtml(w, dir){
   const head = dir === 'f'
     ? `<div class="w-recap"><b>${esc(w.en)}</b>${w.sense ? ' · ' + esc(w.sense) : ''}</div><hr><div class="w-big w-ans">${esc(w.cy)}</div>`
     : `<div class="w-recap"><b>${esc(w.cy)}</b></div><hr><div class="w-big w-ans">${esc(w.en)}</div>${w.sense ? `<div class="w-sense">${esc(w.sense)}</div>` : ''}${w.also ? `<div class="w-also">Also: ${esc(w.also)}</div>` : ''}`;
-  const pic = typeof picOpen === 'function' ? `<button class="w-picbtn" data-picfor="${esc(w.id)}" onclick="event.stopPropagation();picOpen('${w.id}')">🖼 ${picBtnText(w)}</button>${gifOn ? `<button class="w-picbtn w-binbtn" onclick="event.stopPropagation();gifBin('${w.id}')">👎 Rubbish: redraw it</button>` : ''}` : '';
+  const pic = typeof picOpen === 'function' ? `<button class="w-picbtn" data-picfor="${esc(w.id)}" onclick="event.stopPropagation();picOpen('${w.id}')">🖼 ${picBtnText(w)}</button>` : '';
   return pinkWrap(w, head + hook + pic + chips + ns + ex + notes + check, true);
 }
 function frontHtml(w, dir){
