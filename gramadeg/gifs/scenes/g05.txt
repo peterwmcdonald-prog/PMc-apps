@@ -4,7 +4,6 @@
 0789 ride 🐓 🏄 🏖️ | arfordir: ar-VOR-deer. The COAST. 'AR, FOR DEAR life
 0790 march 🐒 🐘 | anifail: an-EE-vile. ANIMALS, AND THE FILE goes on
 0791 chase 🧔 🐶 | ci: KEY. The DOG has your KEY. Now he wants you
-0792 slip 🐱 🧶 🥛 | cath: KAATH. The CAT has a baaTH in milk
 0793 bounce 🐎 🎪 | ceffyl: KEFF-il. A HORSE called KEVIL. Trapeze
 0794 shout 🐄 👻 | buwch: BOO-ch. BOO! says the COW. The ghost faints
 0795 multiply 🐑 👦 | dafad: DAV-ad. DAVE HAD a SHEEP. DAVE HAD many SHEEP
@@ -44,9 +43,7 @@
 0852 tug 🐶 🐶 🍩 | dewis: DEH-wiss. CHOICE? DO WISH for two
 0853 slip 🦊 🧼 🥧 | cynllun: KUN-hlin. A CUNNING PLAN. Oh
 0854 pile 🐿️ 🌰 🌰 🌰 🌰 | tasg: TASK. One more little TASK
-0855 hammer 🔨 🥚* 🐥 | ffaith: FYTHE. FACT: FIGHT an egg, get a chick
 0856 stick 🐻 🍯 🐝 | sefyllfa: sev-UTHL-va. A sticky SITUATION. SEVEN bees
-0857 crash 🐟 🚗 👮 | trafferth: TRAFF-airth. TRAFFIC TROUBLE: the TROUT drives
 0858 bounce 🐧 🦈 | perygl: PERR-ig-l. DANGER! PERIL! WIGGLE
 0859 slip 🧔 🍷 🍾 | damwain: DAM-wine. ACCIDENT. DAMN, WINE
 0860 rush 🥁 🐸 🐘 | sŵn: SOON. SOON there'll be NOISE. SOON…
@@ -55,18 +52,12 @@
 0864 hammer 📏 🧁* 🐜 | rheol: HRAY-ol. The RULER lays down the RULE. RAY, 'OL up
 0868 grow 🥚* 🐓 ⚡ | egni: EGG-nee. An EGG full of ENERGY
 0869 launch 🐹 ⚡ | pŵer: POO-er. POWER! He'll POO-ER the town
-0870 balloon 🐑 🛏️ | breuddwyd: BRY-thwid. DREAM a BRIGHT, WEIRD one
 0871 zoom 🐘 🎂 | cof: KOVE. A MEMORY. COUGH it up
 0872 bounce 🧓 🐂 | profiad: PROV-yad. PROOF he's 'AD EXPERIENCE. Now more
 0873 spin 🧑‍🎤 🎸 📕 🧪 | pwnc: PUNK with an OO. The PUNK's best SUBJECT is chemistry
 0874 crash 🚶 🌵 📱 | tecstio: TEXT-yo. He's TEXTING. TEXT, YO… ow
-0875 launch 🤖 🔌 | troi ymlaen: TROY UM-line. SWITCH ON TROY. Oh
-0876 shout 👶 💡 | diffodd: DIFF-oth. SWITCH it OFF. DIFFerent. OFF
-0877 drop 🧑‍💻 🦛 | lawrlwytho: LOWER-HLOO-ith-o. DOWNLOAD: LOWER the hippo
 0878 swallow 📮* ✉️ 📦 🎁 🐱 | postio: POST-yo. POST it, YO. Burp
-0879 rain 🧑‍💻 📄 🦒 | argraffu: ar-GRAFF-ee. PRINT a GIRAFFE-ee. All night
 0880 tug 👵 🧔 📖 | bwcio: BOOK-yo. BOOK it, YO. I BOOKED it first
-0881 rush 🧑‍🍳 🐝 🐻 | archebu: ar-CHAY-bee. ORDER a BEE? They sent the hive
 0882 ride 🤡 🪵 🎳 | llogi: HLOG-ee. RENT a LOG. LOG-ee ride
 0883 bounce 🚗 🦛 | parcio: PARK-yo. PARK on a hippo. PARK, YO
 0884 chase 🧔 🚌 | colli: KOTHL-ee. MISS the bus, COLLIE. Then it misses you
@@ -76,7 +67,6 @@
 0888 hammer 🧅 🧥* 🩲 | tynnu: TUN-ee. TAKE OFF a TUN of coats
 0889 hammer ✊ 🚪* 🐊 | cnocio: K-NOCK-yo. KNOCK KNOCK. Say the K
 0890 grow 🔔* 🙉 👊 | canu: CAN-ee. CAN HE RING it? He CAN
-0891 pot 🥚 🥚 💧 🐻 | berwi: BEAR-wee. BOIL a BEAR? WEE bit hot
 0892 grow 🍞* 👨‍🍳 🌾 | pobi: POB-ee. BAKE it. POP-ee. POP
 0893 bounce 🍳 👨‍🍳 | ffrio: FREE-o. FRY an egg. FREE! OH
 0894 rain 🧔 🫖 🦆 | arllwys: AR-hloo-iss. POUR it ALL LOOSE

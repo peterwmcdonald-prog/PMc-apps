@@ -2,23 +2,29 @@
 
 Silly looping cartoons for words in the Cymraeg app, drawn by Claude in Claude chats. **Never use an API key or paid service for these.** Peter asked for them to be "as memorable / silly as possible".
 
-## The method (28 Dec 2026). Follow it in this order, every time
-Peter, 28 Dec: "Some of these gifs are rubbish… You did overwrite. You need a method for making better gifs and checking them." The bulk run of 27 Dec replaced three GIFs he had chosen, and most of it never showed the sound-alike on screen.
+## The method (30 Dec 2026). Follow it in this order, every time
+**Why it changed.** Peter, 30 Dec: "a lot of these GIFs are not working well… do a root and branch review". Of his first 16 ratings, the 29 stock storylines ("set pieces") got 0 👍 and 8 👎; hand-drawn ones 2 👍 and 6 👎. The old machine check had passed 11 of the 16, so it does not predict what works. His reasons split evenly: can't tell what it is, doesn't show the meaning, doesn't sound like the word. **Never use the set pieces again.**
 
-1. **Lock.** `git pull` both repos, then `python3 tools/gif_lock.py <pmc-data/cymraeg/backup.json>`. Every GIF on his own cards goes in `gifs/locked.txt` and the build refuses to change it. It also locks everything he rated 👍 and prints every 👎 with his reason: redraw those first, with a new idea that answers the reason, not a tidier version of the old one. (He rates on the card, or with Words → Extra practice → Rate GIFs. Ratings are `words.gifrate` in his backup.)
-2. **Pick the words.** Binned first, then rough ones he misses most (`tools/gif_missed.py <backup.json>`). About 20 at a time, never hundreds.
-3. **Find the sound before the joke.** Write down two or three English sound-alikes. Compare each with `python3 tools/gif_sound.py cy:clyfar en:clover`: stressed vowel first. Keep one you can DRAW: a thing or an action, not an abstract word.
-4. **Write the brief in one line:** the SOUND thing does the MEANING, it gets worse, it breaks. If you can't, change the sound-alike.
-   **Set it somewhere.** Peter, 28 Dec, on floating mouse and cat heads for *nifer*: "needs to be in a context to make it more memorable. As in lots of mice running out of a mousehole with a surprised person onlooking." So every scene has a place (a room, a bar, a street), something happening in it, and someone reacting. No heads on a blank background.
-5. **Draw it by hand** in the newest batch file (`batch-0NN.txt`; delete its line from `gifs/scenes`). The set pieces are what went wrong; don't add more.
-6. **Build**: `python3 tools/gif_put.py`, then `node tools/gif_build.mjs <openmoji package folder>`. Every GIF is now marked rough.
-7. **Watch it**: `python3 tools/gif_strip.py /tmp/out <IDs>`. Cover the caption. Can you say the Welsh sound AND the English? Is each thing recognisable at phone size, on screen, and not early? If yes, add `V0274 looked clyfar` to `gifs/verdicts.txt`; if not, fix it.
-   Verdict words: `looked`; `link` when the sound-alike is a real relative of the Welsh (awr = HOUR in *oriawr*); `rough` to fail one.
-8. **Machine check**: `python3 tools/gif_check.py <openmoji package folder>`. A GIF is ready only if its sound-alike is close to the Welsh (0.45 or more) and is on screen (found in the drawing, or someone watched it). Add IDs to see the working. It must be run after every build, or the app shows everything as rough.
-9. Raise `CACHE_NAME` in `sw.js`, branch, pull request, merge.
+1. `git pull` both repos. `python3 tools/gif_queue.py <pmc-data/cymraeg/backup.json> 15`: words he has turned down completely come first, with his reasons, then his started words, most missed first.
+2. **Three different ideas per word**, not three drawings of one idea:
+   - **A. The sound does the meaning:** RIVAL castles at WAR.
+   - **B. A different sound-alike, or the real Welsh link:** lawr = DOWN + llwytho = LOAD; diffoddwr = fire extinguisher. Never invent a link. If the card's hook is a real link, use it.
+   - **C. The meaning acted out so plainly nobody could miss it,** with the sound in the caption.
+   Never reuse an idea he turned down, and answer his reason.
+3. **Meaning first.** Cover the caption: would a stranger say the English word? A pun on the sound alone teaches nothing ("SWITCH ON TROY. Oh" was rejected). For actions, show before, the action, after: dark room, finger on switch, light.
+4. **Sound:** `python3 tools/gif_sound.py cy:clyfar en:clover`, stressed vowel first. Loose is fine if funny. The caption starts with it.
+5. **Drawing:** 2 to 4 things, the main one 40 to 60 across, in a place, with someone reacting, building up to a pay-off that holds. `len 7`. Feminine nouns: see below.
+6. Write them in a text file outside the repo, `V0866 caption || drawing`, up to three lines a word, best first.
+7. **Watch and blind test.** Draw strips of about 9 moments (tools/gif_strip.py after adding). Someone who hasn't seen the word or caption (a separate agent) says what is happening. If the English isn't in their answer, redo that version. Then check with the caption that sound and picture match, and nothing is on screen before its time.
+8. `python3 tools/gif_add.py <file> <backup.json> <openmoji package folder>` puts them in, keeps his picks, builds, checks and locks. (`npm pack openmoji && tar xzf openmoji-*.tgz` gives the folder; `pip install espeakng-loader phonemizer-fork`.)
+9. Branch, pull request, squash merge. No `sw.js` change is needed when only GIFs changed: the app fetches gifs.json afresh each time he comes back to it.
 
-In the app: ready = “GIF ready: add it” (one tap). Rough = “Rough GIF: look first” (opens it, he decides). GIFs never go on a card by themselves.
-(`npm pack openmoji && tar xzf openmoji-*.tgz` in a scratch folder gives the package folder. Phonetics: `pip install espeakng-loader phonemizer-fork`.)
+**In the app:** 👎 is about one version. The next version replaces it on the card at once. After the last one the word goes on the redraw list (`words.gifno`, `words.gifwait` in his backup), and the new versions go straight onto the card when they arrive, with a message. 👍 locks a version. GIFs never go on a card he didn't add one to.
+
+## Feminine words (30 Dec 2026)
+Peter wants a GIF to show when a word is feminine; nothing for masculine. He turned down a pink frame and outfits laid over the old GIFs: "We need to bring feminine into the gif cartoon itself."
+So for every feminine noun **the thing the word means is a SHE, and what she does is the joke**, still tied to the sound: the lady DRAGON DRIES her hair with fire; Lady EGG gets hit by the CAR and she's a STONE; the CUNNING lady RABBIT blows the fox a kiss. Vary her (bride, mother, queen, diva, mermaid, shopper), don't reuse one trick. In a masculine word's GIF, don't give the main thing these cues. Models: batch-014. The openmoji straw hat looks like a man's: use a bow, a crown or lipstick.
+He allowed redrawing the feminine ones on his cards, once (30 Dec). They are locked again.
 
 ## Lessons from Peter's feedback (27 Dec 2026). These come first
 His verdict on the first 319 words: "not great for linking the image to the Welsh word". The model to copy is `V0239 llawn` in batch-006.

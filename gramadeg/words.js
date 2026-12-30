@@ -31,7 +31,7 @@ const dNice = n => new Date(n * DAY).toLocaleDateString('en-GB', {day:'numeric',
 
 /* ---------------- state ---------------- */
 let V = null, W = wLoad(), WR = null, WQ = '';
-function wBlank(){ return {v:1, c:{}, ed:{}, add:[], log:[], day:{}, secs:{}, cfg:Object.assign({}, WDEF), extra:{}, anki:null, nextA:1, pri:[], gifd:{}, gifrate:{}}; }
+function wBlank(){ return {v:1, c:{}, ed:{}, add:[], log:[], day:{}, secs:{}, cfg:Object.assign({}, WDEF), extra:{}, anki:null, nextA:1, pri:[], gifd:{}, gifrate:{}, gifno:{}, gifwait:{}, gifnew:{}}; }
 function wClean(d){
   const b = wBlank(); if(!d || typeof d !== 'object' || Array.isArray(d)) return b;
   const obj = x => x && typeof x === 'object' && !Array.isArray(x);
@@ -48,6 +48,8 @@ function wClean(d){
   b.anki = d.anki || null; b.ankiAt = d.ankiAt || null; b.nextA = Math.max(1, d.nextA|0);
   if(d.gifClick) b.gifClick = 1;   // the 28 Dec 2026 tidy-up (gifAdopt) has run
   if(obj(d.gifrate)) b.gifrate = d.gifrate;   // his 👍 and 👎 on GIFs (pics.js)
+  if(obj(d.gifwait)) b.gifwait = d.gifwait; if(obj(d.gifnew)) b.gifnew = d.gifnew;
+  if(obj(d.gifno)) Object.keys(d.gifno).forEach(i => { if(Array.isArray(d.gifno[i])) b.gifno[i] = d.gifno[i].filter(x => Array.isArray(x) && x[0]); });   // versions he turned down
   if(obj(d.gifbad)) Object.keys(d.gifbad).forEach(i => { if(!b.gifrate[i]) b.gifrate[i] = [d.gifbad[i], -1, '', '']; });   // v78 only
   if(obj(d.gifd)) b.gifd = d.gifd;   // pictures a new GIF replaced: {id: old picture}
   if(Array.isArray(d.pri)) b.pri = d.pri.filter(x => typeof x === 'string');
@@ -663,7 +665,7 @@ function wLoadVocab(){
   timed('vocab.json', {cache:'no-cache'}).then(r => { if(!r.ok) throw 0; return r.json(); }).then(d => {
     if(!d || !Array.isArray(d.cards)) throw 0; V = d; rebuildWords();
     return timed('anki-history.json', {cache:'no-cache'}).then(r => r.ok ? r.json() : null).then(wApplyAnki).catch(() => {});
-  }).then(() => { rebuildWords(); if(typeof gifAdopt === 'function') gifAdopt(); wBadge(); if(document.querySelector('#home.on') && ['today', 'words', 'progress'].includes(TAB)) renderTab(); if(typeof tPrefetch === 'function') tPrefetch(); })
+  }).then(() => { rebuildWords(); if(typeof gifAdopt === 'function'){ gifAdopt(); gifArrived(); } wBadge(); if(document.querySelector('#home.on') && ['today', 'words', 'progress'].includes(TAB)) renderTab(); if(typeof tPrefetch === 'function') tPrefetch(); })
     .catch(() => { const el = $('tab-words'); if(el && TAB === 'words') el.innerHTML = '<p style="text-align:center;margin-top:40px">Could not load the words.</p><button class="btn" onclick="wLoadVocab()">Try again</button>'; });
 }
 function wBadge(){ try{ const b = document.querySelector('#nav button[data-tab="words"]'); if(!b || !V) return; const q = counts(), n = q.fresh.length + q.learn.length + q.rev.length; b.dataset.badge = n ? (n > 99 ? '99+' : n) : ''; }catch(e){} }

@@ -88,7 +88,7 @@ for i in ids:
         if sc>=.65 and sn: best=max(best,(sc,w,sn),key=lambda x:(x[2] and x[0]>=.45,x[0]))
     ok=best[2] and best[0]>=.45
     if verd.get(i)=='looked': ok=best[0]>=.45
-    if verd.get(i)=='link': ok=True
+    if verd.get(i) in('link','pass'): ok=True      # pass = meaning and sound both came through in the blind test (README, step 7)
     if verd.get(i)=='rough': ok=False
     if i in lock: ok=True
     rep.append((i,V[i]['cy'],WI[i].strip(),round(best[0],2),best[1],best[2],ok,verd.get(i,''),G[i][0][0]))
