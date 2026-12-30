@@ -9,7 +9,7 @@ def his(i):    # before the 28 Dec 2026 tidy-up the app put GIFs on by itself: t
 pick={i for i,e in W['ed'].items() if re.match(r'gif:',e.get('img') or '') and i in G and his(i)}
 f=top+'gifs/locked.txt'; old={}
 if os.path.exists(f): old={l.split()[0]:l.rstrip() for l in open(f) if re.match(r'[VA]\d{4} ',l)}
-live={i:r for i,r in rate.items() if i in G and r[0]==G[i][0][0]}   # a rating lapses when the GIF is redrawn
+live={i:r for i,r in rate.items() if i in G and r[0]==G[i][0][0]}   # a rating is about one version; the lock covers version 1, where gif_add.py keeps his pick
 binned={i for i,r in live.items() if r[1]<0}; pick|={i for i,r in live.items() if r[1]>0}
 for i in binned: old.pop(i,None)
 for i in pick-set(old)-binned: old[i]=f"{i} {hashlib.sha1((G[i][0][0]+'||'+G[i][0][1]).encode()).hexdigest()[:12]} {V[i]}"

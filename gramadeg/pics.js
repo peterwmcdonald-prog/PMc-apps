@@ -39,54 +39,70 @@ function gifFill(){ document.querySelectorAll('[data-gifcap]').forEach(el => { c
   document.querySelectorAll('[data-gif]').forEach(el => { const sp = gifSpec(el.dataset.gif); if(!sp) return; el.removeAttribute('data-gif'); try{ GIF.mount(el, sp); }catch(e){ el.className = 'w-imgmiss'; el.textContent = 'This GIF didn’t play.'; } }); }
 // Ready = it passed tools/gif_check.py (the sound-alike is close to the Welsh AND on screen) or it's one of his. The rest are rough.
 const gifReady = id => (gifsFor(id) || []).some(g => g[2]);
-// His ratings: W.gifrate {id: [caption, 1 or -1, why, day]}. A rating is about one drawing, so it lapses when the GIF is redrawn.
-// They ride in the GitHub backup; tools/gif_lock.py reads them: 👎 = redraw first, 👍 = never change.
-const gifRated = id => { const g = gifsFor(id), r = W.gifrate[id]; return g && r && r[0] === g[0][0] ? r[1] : 0; };
+// Up to three versions of each word (30 Dec 2026). 👎 is about ONE version: it's remembered in W.gifno and the next version takes its place at once.
+//   W.gifno   {id: [[caption, why, day], …]}   versions he turned down     W.gifrate {id: [caption, 1 or -1, why, day]}   his latest rating
+// Both ride in the GitHub backup. When every version is turned down the word is on the redraw list: tools/gif_queue.py reads it.
+const gifNo = id => W.gifno[id] || [];
+const gifIsNo = (id, i) => { const g = (gifsFor(id) || [])[i], r = W.gifrate[id]; return !!g && (gifNo(id).some(x => x[0] === g[0]) || !!(r && r[1] < 0 && r[0] === g[0])); };
+const gifLive = id => (gifsFor(id) || []).findIndex((g, i) => !gifIsNo(id, i));   // the first version he hasn't turned down, or -1
+const gifLeft = id => (gifsFor(id) || []).filter((g, i) => !gifIsNo(id, i)).length;
+const gifUpOn = (id, i) => { const g = (gifsFor(id) || [])[i], r = W.gifrate[id]; return !!(g && r && r[1] > 0 && r[0] === g[0]); };
+const gifRated = id => { const g = gifsFor(id); return !g ? 0 : g.some((x, i) => gifUpOn(id, i)) ? 1 : gifLive(id) < 0 ? -1 : 0; };
 const gifBinned = id => gifRated(id) < 0;
-const gifOk = id => gifRated(id) > 0 || (gifReady(id) && !gifBinned(id));
-const gifBtn = id => gifBinned(id) ? 'New GIF on the way' : !gifOk(id) ? 'Rough GIF: look first' : gifsFor(id).length === 1 ? 'GIF ready: add it' : gifsFor(id).length + ' GIFs ready: choose one';
+const gifOk = id => { const g = gifsFor(id), n = gifLive(id); return gifRated(id) > 0 || (n >= 0 && !!g[n][2]); };
+const gifBtn = id => gifBinned(id) ? 'New GIFs on the way' : !gifOk(id) ? 'Rough GIF: look first' : gifLeft(id) === 1 ? 'GIF ready: add it' : gifLeft(id) + ' GIFs ready: add one';
+const gifNow = id => { const w = wordOf(id), m = /^gif:[VA]\d{4}:(\d)$/.exec((w && w.img) || ''), g = gifsFor(id) || []; const n = m ? (g[+m[1]] ? +m[1] : 0) : gifLive(id); return Math.max(0, n); };   // the version on show
 const GIF_WHY = ['Doesn’t sound like the word', 'Can’t tell what it is', 'Doesn’t show the meaning', 'Boring'];
 const gifWhyHtml = act => `<div class="p-why">${GIF_WHY.map((t, i) => `<button onclick="${act}(${i})">${t}</button>`).join('')}</div><input class="typein" id="gifNote" maxlength="200" style="font-size:16px;margin-top:10px" placeholder="Or say it in your own words" autocomplete="off">`;
 const gifWhy = i => i >= 0 ? GIF_WHY[i] : (($('gifNote') || {}).value || '').trim();
 let G_SAVE = 0;
-function gifRate(id, r, why){ const g = gifsFor(id), w = wordOf(id); if(!g || !w) return;
-  W.gifrate[id] = [g[0][0], r, why || '', today()];
-  if(r < 0 && gifIs(w.img)) wSetEdit(id, {img: ''}); else wSave();
-  clearTimeout(G_SAVE); G_SAVE = setTimeout(() => { if(typeof cloudSave === 'function') cloudSave(); }, 15000); }   // one backup when he pauses, so Claude can see them
+function gifRate(id, r, why, i){ const g = gifsFor(id), w = wordOf(id); if(!g || !w) return; if(i == null) i = gifNow(id); const c = g[i][0];
+  W.gifrate[id] = [c, r, why || '', today()];
+  if(r < 0){ const l = gifNo(id).filter(x => x[0] !== c); l.push([c, why || '', today()]); W.gifno[id] = l.slice(-12); }
+  else if(W.gifno[id]) W.gifno[id] = gifNo(id).filter(x => x[0] !== c);
+  if(r < 0 && w.img === 'gif:' + id + ':' + i){ const n = gifLive(id); if(n < 0) W.gifwait[id] = 1; wSetEdit(id, {img: n < 0 ? '' : 'gif:' + id + ':' + n}); }
+  else { if(r < 0 && gifLive(id) < 0 && !W.gifwait[id]) W.gifwait[id] = 2; wSave(); }
+  gifSaveSoon(); }
+function gifSaveSoon(){ clearTimeout(G_SAVE); G_SAVE = setTimeout(() => { if(typeof cloudSave === 'function') cloudSave(); }, 15000); }   // one backup when he pauses, so Claude can see them
 const gifRedraw = () => { if(typeof WR !== 'undefined' && WR && WR.cur && $('wbody')) wDraw(); picStatus(); };
 // 👍 👎 under a GIF, on the card and in the sheet
-const gifRateRow = id => `<div class="g-rate"><span>Does it stick?</span><button class="${gifRated(id) > 0 ? 'on' : ''}" aria-label="Yes, it sticks" onclick="event.stopPropagation();gifUp('${id}')">👍</button><button class="${gifRated(id) < 0 ? 'bad' : ''}" aria-label="No, make a different one" onclick="event.stopPropagation();gifDown('${id}')">👎</button></div>`;
+const gifRateRow = id => `<div class="g-rate"><span>${gifsFor(id) && gifsFor(id).length > 1 && !gifBinned(id) ? 'Version ' + (gifNow(id) + 1) + ' of ' + gifsFor(id).length : 'Does it stick?'}</span><button class="${gifUpOn(id, gifNow(id)) ? 'on' : ''}" aria-label="Yes, it sticks" onclick="event.stopPropagation();gifUp('${id}')">👍</button><button class="${gifBinned(id) ? 'bad' : ''}" aria-label="No, show me a different one" onclick="event.stopPropagation();gifDown('${id}')">👎</button></div>`;
 function gifUp(id){ gifRate(id, 1); closeSheet(); gifRedraw(); toast('Kept. This one won’t be changed'); }
-let G_DOWN = '';
-function gifDown(id){ G_DOWN = id; gifRate(id, -1); gifRedraw(); const w = wordOf(id);
-  openSheet('What’s wrong with it?', `<p class="p-sub">It’s off the card and on the redraw list. A reason helps the next one, but you can skip this.</p>${gifWhyHtml('gifDownWhy')}
+let G_DOWN = null;
+function gifDown(id){ const i = gifNow(id), g = gifsFor(id); if(!g) return; G_DOWN = [id, g[i][0]]; gifRate(id, -1, '', i); closeSheet(); gifRedraw(); const w = wordOf(id);
+  if(gifLive(id) >= 0){ if(!gifIs(w.img)) gifSheet(id); toast('Here’s a different one'); return; }   // swapped at once: no questions
+  openSheet('That was the last one', `<p class="p-sub">New versions are on the order list. What should they do better? You can skip this.</p>${gifWhyHtml('gifDownWhy')}
     <button class="btn blue" onclick="gifDownWhy(-1)">Done</button>`, w.cy + ' · ' + w.en); }
-function gifDownWhy(i){ const t = gifWhy(i); if(t) gifRate(G_DOWN, -1, t); closeSheet(); toast(t ? 'Thanks. Noted for the redraw' : 'On the redraw list'); }
+function gifWhySave(id, c, t){ if(!t) return; (gifNo(id).find(x => x[0] === c) || [])[1] = t; if(W.gifrate[id] && W.gifrate[id][0] === c) W.gifrate[id][2] = t; wSave(); gifSaveSoon(); }
+function gifDownWhy(i){ const t = gifWhy(i); if(G_DOWN) gifWhySave(G_DOWN[0], G_DOWN[1], t); closeSheet(); toast('New versions ordered'); }
 
 /* Rate GIFs: flick through them one at a time, the words he misses most first. Changes no card and no schedule. */
 let GR = null;
+const gifFresh = id => W.gifnew[id] || (W.gifrate[id] && W.gifrate[id][1] < 0) || gifNo(id).length ? 1 : 0;   // redrawn since he turned one down: show these first
 function gifRateList(){
   const m = {}; W.log.forEach(e => { if(e[2] === 1){ const id = e[1].slice(0, 5); m[id] = (m[id] || 0) + 1; } });
   const st = new Set(wStartedKeys().map(k => k.slice(0, 5)));
-  return Object.keys(GIFS).filter(id => wordOf(id) && st.has(id) && !gifRated(id)).sort((a, b) => (m[b] || 0) - (m[a] || 0) || (a < b ? -1 : 1));
+  return Object.keys(GIFS).filter(id => wordOf(id) && st.has(id) && !gifRated(id)).sort((a, b) => gifFresh(b) - gifFresh(a) || (m[b] || 0) - (m[a] || 0) || (a < b ? -1 : 1));
 }
 function gifRateStart(){ const l = gifRateList(); if(!l.length){ toast(Object.keys(GIFS).length ? 'You’ve rated them all' : 'GIFs are still loading'); return; } GR = {l, i: 0, n: 0}; gifRateShow(); }
 function gifRateShow(){
   if(!GR) return; const id = GR.l[GR.i], w = id && wordOf(id);
   if(!w){ const n = GR.n; GR = null; closeSheet(); toast(n + ' rated'); if(typeof renderWords === 'function') renderWords(); return; }
-  openSheet('Rate GIFs', `<div class="g-word"><b>${esc(w.cy)}</b><span>${esc(w.en)}</span></div><div class="g-big" data-gif="gif:${id}:0"></div><p class="g-cap">${esc(gifsFor(id)[0][0])}</p>
-    <div id="gifAsk"><div class="g-btns"><button onclick="gifRateGo(-1)" aria-label="Rubbish">👎</button><button class="skip" onclick="gifRateGo(0)">Skip</button><button onclick="gifRateGo(1)" aria-label="Good">👍</button></div></div>`, `${GR.n} rated · ${GR.l.length - GR.i} to go`);
+  const i = gifNow(id), g = gifsFor(id);
+  openSheet('Rate GIFs', `<div class="g-word"><b>${esc(w.cy)}</b><span>${esc(w.en)}</span></div><div class="g-big" data-gif="gif:${id}:${i}"></div><p class="g-cap">${esc(g[i][0])}</p>
+    <div id="gifAsk"><div class="g-btns"><button onclick="gifRateGo(-1)" aria-label="Rubbish">👎</button><button class="skip" onclick="gifRateGo(0)">Skip</button><button onclick="gifRateGo(1)" aria-label="Good">👍</button></div></div>`, `${g.length > 1 ? 'Version ' + (i + 1) + ' of ' + g.length + ' · ' : ''}${GR.l.length - GR.i} words to go`);
   gifFill();
 }
-function gifRateGo(r){ if(!GR) return; const id = GR.l[GR.i];
-  if(r){ gifRate(id, r); GR.n++; }
-  if(r < 0){ document.querySelector('.g-big').style.width = 'min(100%,22vh)'; $('gifAsk').innerHTML = `<p class="p-sub" style="margin-top:4px">What’s wrong? (optional)</p>${gifWhyHtml('gifRateWhy')}<button class="btn blue" onclick="gifRateWhy(-1)">Next</button>`; return; }
+function gifRateGo(r){ if(!GR) return; const id = GR.l[GR.i], i = gifNow(id), c = gifsFor(id)[i][0];
+  if(r){ gifRate(id, r, '', i); GR.n++; }
+  if(r < 0 && gifLive(id) >= 0){ gifRateShow(); return; }   // same word, next version
+  if(r < 0){ GR.c = c; document.querySelector('.g-big').style.width = 'min(100%,22vh)'; $('gifAsk').innerHTML = `<p class="p-sub" style="margin-top:4px">New versions ordered. What should they do better? (optional)</p>${gifWhyHtml('gifRateWhy')}<button class="btn blue" onclick="gifRateWhy(-1)">Next</button>`; return; }
   GR.i++; gifRateShow(); }
-function gifRateWhy(i){ if(!GR) return; const t = gifWhy(i); if(t) gifRate(GR.l[GR.i], -1, t); GR.i++; gifRateShow(); }
+function gifRateWhy(i){ if(!GR) return; gifWhySave(GR.l[GR.i], GR.c, gifWhy(i)); GR.i++; gifRateShow(); }
 function gifSheet(id){
   const w = wordOf(id), g = gifsFor(id); if(!w || !g) return;
-  openSheet('Memory GIF', `${w.hook ? `<div class="p-hook">${esc(w.hook)}</div>` : ''}<p class="p-sub">${gifBinned(id) ? 'You gave this one a 👎. A new one is on the way.' : gifOk(id) ? 'Tap the one that sticks.' : 'This one hasn’t passed the check. Tap it if it works for you.'}</p>
-    <div class="p-grid">${g.map(([c], i) => { const n = 'gif:' + id + ':' + i; return `<button class="p-cand${w.img === n ? ' on' : ''}" onclick="gifUse('${id}',${i})"><div class="p-gif" data-gif="${n}"></div><small>${esc(c)}</small></button>`; }).join('')}</div>
+  openSheet('Memory GIF', `${w.hook ? `<div class="p-hook">${esc(w.hook)}</div>` : ''}<p class="p-sub">${gifBinned(id) ? 'You turned these down. New versions are on the order list.' : gifOk(id) ? 'Tap the one that sticks.' : 'This one hasn’t passed the check. Tap it if it works for you.'}</p>
+    <div class="p-grid">${g.map(([c], i) => { const n = 'gif:' + id + ':' + i; return gifIsNo(id, i) && !gifBinned(id) ? '' : `<button class="p-cand${w.img === n ? ' on' : ''}" onclick="gifUse('${id}',${i})"><div class="p-gif" data-gif="${n}"></div><small>${esc(c)}</small></button>`; }).join('')}</div>
     <button class="btn ghost" onclick="picOpen('${id}', false, true)">None of these: draw pictures with Google (about 10p)</button>
     ${gifRateRow(id)}
     ${W.gifd[id] && w.img !== W.gifd[id] ? `<button class="btn ghost" onclick="gifBack('${id}')">Put my old picture back</button>` : ''}
@@ -109,8 +125,16 @@ function gifAdopt(){
   W.gifClick = 1; wSave(); rebuildWords();
 }
 function gifBack(id){ wSetEdit(id, {img: W.gifd[id]}); closeSheet(); if(WR && WR.cur) wDraw(); toast('Old picture back'); }
-function gifUse(id, i){ if(gifBinned(id)) delete W.gifrate[id]; wSetEdit(id, {img: 'gif:' + id + ':' + i}); closeSheet(); if(typeof WR !== 'undefined' && WR && WR.cur) wDraw(); toast('GIF saved'); }
-timed('gifs/gifs.json', {cache: 'no-cache'}, 30000).then(r => r.ok ? r.json() : {}).then(d => { GIFS = d || {}; gifAdopt(); gifFill(); picStatus(); }).catch(() => {});
+function gifUse(id, i){ if(gifIsNo(id, i)){ const c = gifsFor(id)[i][0]; W.gifno[id] = gifNo(id).filter(x => x[0] !== c); if(W.gifrate[id] && W.gifrate[id][0] === c) delete W.gifrate[id]; } wSetEdit(id, {img: 'gif:' + id + ':' + i}); closeSheet(); if(typeof WR !== 'undefined' && WR && WR.cur) wDraw(); toast('GIF saved'); }
+// New versions arrive by themselves: the file is fetched again each time he comes back to the app. W.gifwait {id: 1 it was on his card, so the new one goes straight on; 2 it wasn't}
+let G_AT = 0;
+function gifLoad(){ G_AT = Date.now();
+  return timed('gifs/gifs.json', {cache: 'no-cache'}, 30000).then(r => r.ok ? r.json() : null).then(d => { if(!d) return; GIFS = d; gifAdopt(); gifArrived(); gifFill(); picStatus(); }).catch(() => {}); }
+function gifArrived(){ if(typeof V === 'undefined' || !V) return; const got = Object.keys(W.gifwait).filter(id => wordOf(id) && gifLive(id) >= 0); if(!got.length) return;
+  got.forEach(id => { const w = wordOf(id); if(W.gifwait[id] === 1 && !w.img) wSetEdit(id, {img: 'gif:' + id + ':' + gifLive(id)}); delete W.gifwait[id]; W.gifnew[id] = today(); });
+  wSave(); toast('New GIFs: ' + got.slice(0, 3).map(id => wordOf(id).cy).join(', ') + (got.length > 3 ? ' and ' + (got.length - 3) + ' more' : '')); }
+gifLoad();
+document.addEventListener('visibilitychange', () => { if(!document.hidden && Date.now() - G_AT > 120000) gifLoad(); });
 const picReady = P => !P.busy && P.cands.some(c => c.url);
 async function picSlot(fn){
   if(P_ON >= P_MAXDRAW) await new Promise(go => P_WAIT.push(go)); else P_ON++;
@@ -245,7 +269,7 @@ Use British English. Reply only by calling the scenes tool once.`;
 /* ---------------- the picker ---------------- */
 function picOpen(id, fromList, google){
   const w = wordOf(id); if(!w) return;
-  if(!google && !fromList && !w.img && !PICS.has(id) && (gifsFor(id) || []).length === 1 && gifOk(id)) return gifUse(id, 0);   // “GIF ready: add it”: one tap
+  if(!google && !fromList && !w.img && !PICS.has(id) && gifOk(id)) return gifUse(id, gifLive(id));   // “GIF ready: add it”: one tap
   if(!google && gifsFor(id) && !PICS.has(id)) return gifSheet(id);   // free and already made, so shown first
   if(!pgKey()) return picKeySheet('', id);
   PIC_LIST = !!fromList;
